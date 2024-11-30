@@ -35,7 +35,7 @@ public class Pilot extends Player {
     //place the dice on the wheels
 
     public void place_wheels(int index) {
-        if (placedDice.get(DiceSelected_index) == false) {
+        if (placedDice.get(DiceSelected_index) == false  && DiceSelected_index != -1)  {
 
             if (diceValues.get(DiceSelected_index) == 1 || diceValues.get(DiceSelected_index) == 2) {
                 if (index == 0 && wheels[index] == false) {
@@ -72,7 +72,7 @@ public class Pilot extends Player {
 
 
     public void place_brakes(int index) {
-        if (placedDice.get(DiceSelected_index) == false) {
+        if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1) {
 
             if (diceValues.get(DiceSelected_index) == 2)
             {

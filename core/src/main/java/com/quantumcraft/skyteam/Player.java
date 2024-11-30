@@ -14,6 +14,12 @@ public class Player {
     private ArrayList<Vector2> Pilot_PossiblePositions;// possible position where pilot kann place dice
     private ArrayList<Vector2>CoPilot_PossiblePositions;// possible position where copilot can place dice
 
+    private ArrayList<Vector2>Coffee_PossiblePositions;// possible position where copilot can place dice
+    private boolean[] coffee;
+
+    private ArrayList<Vector2>Radio_PossiblePositions;// possible position where copilot can place dice
+    private boolean[] radio;
+
 
 
 
@@ -21,19 +27,30 @@ public class Player {
 
         this.diceValues = new ArrayList<>(4);
         this.placedDice = new ArrayList<>(Arrays.asList(false, false, false, false));
+
         this.Pilot_PossiblePositions=new ArrayList<>();
         Pilot_PossiblePositions.add(new Vector2(32f,32f)); // can be considered as position of placing dice for ORIENTATION by pilot
         Pilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for ENGINE by pilot
-        Pilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for COFFEE by pilot(need two more)
         Pilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for ROCKET by pilot
 
 
         this.CoPilot_PossiblePositions=new ArrayList<>();
         CoPilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for ORIENTATION by copilot
         CoPilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for ENGINE by copilot
-        CoPilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for COFFEE by copilot(need two more)
-        CoPilot_PossiblePositions.add(new Vector2(32f,32f)); // can be considered as position of placing dice for ROCKET by copilot(need one more)
-dice= new Dice();
+
+        this.coffee=new boolean[]{false,false,false};
+        this.Coffee_PossiblePositions= new ArrayList<>();
+       Coffee_PossiblePositions.add(new Vector2(343f,32f));
+       Coffee_PossiblePositions.add(new Vector2(343f,32f));
+       Coffee_PossiblePositions.add(new Vector2(343f,32f));
+
+
+        this.radio=new boolean[]{false,false};
+        this.Radio_PossiblePositions= new ArrayList<>();
+        Radio_PossiblePositions.add(new Vector2(343f,32f));
+        Radio_PossiblePositions.add(new Vector2(343f,32f));
+
+        dice= new Dice();
     }
 
         public void roll_dice() {
@@ -87,36 +104,62 @@ dice= new Dice();
             }
         }
 
-        public void place_coffee () {
+        public void place_coffee (int index) {
             if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1) {
-
+                Vector2 position = Coffee_PossiblePositions.get(index);
                 if (role) {
-                    Vector2 position = Pilot_PossiblePositions.get(2);
-                    dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);//pass the index and  new postions of the dice
+                    if (index == 0 && coffee[index] == false) {
+                        dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                        coffee[index] = true;
+                    } else if (index == 1 && coffee[index] == false) {
+                        dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                        coffee[index] = true;
+                    } else if (index == 2 && coffee[index] == false) {
+                        dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                        coffee[index] = true;
+                    }
+
                 } else {
-                    Vector2 position = CoPilot_PossiblePositions.get(2);
 
-                    dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                    if (index == 0 && coffee[index] == false) {
+                        dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                        coffee[index] = true;
+                    } else if (index == 1 && coffee[index] == false) {
+                        dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                        coffee[index] = true;
+                    } else if (index == 2 && coffee[index] == false) {
+                        dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                        coffee[index] = true;
+                    }
                 }
-
                 placedDice.set(DiceSelected_index, true);
                 DiceSelected_index = -1;
             }
 
-        }
+
+            }
 
 
-        public void place_rocket () {
+        public void place_rocket (int index) {
             if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1) {
 
-                if (role) {
-                    Vector2 position = Pilot_PossiblePositions.get(3);
+                if (role && index==-1) {
+                    Vector2 position = Pilot_PossiblePositions.get(2);
                     dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);//pass the index and  new postions of the dice
-                } else {
-                    Vector2 position = CoPilot_PossiblePositions.get(3);
-
-                    dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
                 }
+
+                if(!role){
+                 if(index==0 && radio[index]==false){
+                    Vector2 position = Radio_PossiblePositions.get(index);
+                 dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                 radio[index]=true;
+                }else if(index==1&& radio[index]==false){
+                     Vector2 position = Radio_PossiblePositions.get(index);
+                     dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                     radio[index]=true;
+                 }
+                }
+
                 placedDice.set(DiceSelected_index, true);
                 DiceSelected_index = -1;
 
