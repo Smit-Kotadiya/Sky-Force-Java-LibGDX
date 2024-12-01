@@ -5,14 +5,12 @@ import com.badlogic.gdx.math.Vector2;
 import java.util.ArrayList;
 
 public class Dice {
-    protected ArrayList<Integer> diceValues;  // it stores the values of dices
     protected ArrayList<Vector2> Pilot_DicePositions;
     protected ArrayList<Vector2> CoPilot_DicePositions;
 
     public Dice() {
-        this.diceValues = new ArrayList<>(4);
-        this.Pilot_DicePositions = new ArrayList<>(4);
-        this.CoPilot_DicePositions=new ArrayList<>(4);
+        Pilot_DicePositions = new ArrayList<>(4);
+        CoPilot_DicePositions=new ArrayList<>(4);
 
         for (int i = 0; i < 4; i++) {
             Pilot_DicePositions.add(new Vector2(50 + i * 100, 50)); // Example default positions
@@ -25,14 +23,9 @@ public class Dice {
     }
 
 
-        public ArrayList<Integer> rolldice() {
-        diceValues.clear();
-        for (int i = 0; i < 4; i++) {
-            diceValues.add((int) (Math.random() * 6) + 1);
-            System.out.println(diceValues.get(i));
+        public int rolldice() {
 
-        }
-        return diceValues;
+         return (int)((Math.random() * 6) + 1);
     }
 
     public void setPilot_DicePositions(int index, float x, float y) {

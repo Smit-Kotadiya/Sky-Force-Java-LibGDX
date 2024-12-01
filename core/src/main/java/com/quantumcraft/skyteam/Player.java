@@ -9,10 +9,13 @@ public class Player {
     protected boolean role;  // + for pilot and vice versa
     protected ArrayList<Integer> diceValues; // Current values of dice
     protected ArrayList<Boolean> placedDice;
-    protected int DiceSelected_index=-1 ;//
+    protected int DiceSelected_index ;//
+    protected ArrayList<Boolean> RerollState;
+
     protected Dice dice;
-    private ArrayList<Vector2> Pilot_PossiblePositions;// possible position where pilot kann place dice
-    private ArrayList<Vector2>CoPilot_PossiblePositions;// possible position where copilot can place dice
+    protected ArrayList<Vector2> Pilot_PossiblePositions;// possible position where pilot kann place dice
+
+    protected ArrayList<Vector2>CoPilot_PossiblePositions;// possible position where copilot can place dice
 
     private ArrayList<Vector2>Coffee_PossiblePositions;// possible position where copilot can place dice
     private boolean[] coffee;
@@ -25,18 +28,6 @@ public class Player {
 
     public Player() {
 
-        this.diceValues = new ArrayList<>(4);
-        this.placedDice = new ArrayList<>(Arrays.asList(false, false, false, false));
-
-        this.Pilot_PossiblePositions=new ArrayList<>();
-        Pilot_PossiblePositions.add(new Vector2(32f,32f)); // can be considered as position of placing dice for ORIENTATION by pilot
-        Pilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for ENGINE by pilot
-        Pilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for ROCKET by pilot
-
-
-        this.CoPilot_PossiblePositions=new ArrayList<>();
-        CoPilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for ORIENTATION by copilot
-        CoPilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for ENGINE by copilot
 
         this.coffee=new boolean[]{false,false,false};
         this.Coffee_PossiblePositions= new ArrayList<>();
@@ -53,8 +44,13 @@ public class Player {
         dice= new Dice();
     }
 
-        public void roll_dice() {
-          diceValues=dice.rolldice();
+
+        public ArrayList<Integer> roll_dice() {
+         ArrayList<Integer> values=new ArrayList<>();
+          for(int i=0;i<4;i++){
+               values.add(dice.rolldice());
+          }
+          return values;
         }
 
 
@@ -166,6 +162,41 @@ public class Player {
             }
 
         }
+
+    public ArrayList<Integer> getDiceValues() {
+        return diceValues;
+    }
+
+
+
+    public void RerollState(ArrayList<Integer> indices) {
+        for (int index : indices) {
+            if (index >= 0 && index < RerollState.size()) {
+                RerollState.set(index, !RerollState.get(index)); // Toggle the flag for each die
+            }
+
+        }
+    }
+
+
+    // Reroll the selected dice
+    public void rerollSelectedDice() {
+        for (int i = 0; i < RerollState.size(); i++) {
+            if (RerollState.get(i)) { // If reroll flag is true
+                diceValues.set(i, dice.rolldice()); // Reroll the die
+               RerollState.set(i, false); // Reset the reroll flag after rerolling
+            }
+        }
+    }
+
+
+    // Get whether a dice is flagged for reroll
+    public boolean isDiceFlaggedForReroll(int index) {
+        if (index >= 0 && index < RerollState.size()) {
+            return RerollState.get(index);
+        }
+        return false;
+    }
 
     }
 

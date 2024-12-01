@@ -10,26 +10,49 @@ import java.util.Arrays;
 public class Pilot extends Player {
      private boolean[] wheels;
      private boolean[] brakes;
-    protected ArrayList<Vector2> Wheels_PossiblePositions;// possible position of wheels can place dice
-    protected ArrayList<Vector2> Brakes_PossiblePositions;// possible position of brakes can place dice
+    private ArrayList<Vector2> Wheels_PossiblePositions;// possible position of wheels can place dice
+    private ArrayList<Vector2> Brakes_PossiblePositions;// possible position of brakes can place dice
 
 
     public Pilot(){
+        super();
         this.role= true;
-        this.wheels=new boolean[]{false,false,false};
-        this.Wheels_PossiblePositions= new ArrayList<>();
+        this.diceValues=new ArrayList<>();
+        this.placedDice = new ArrayList<>(Arrays.asList(false, false, false, false));
+        this.DiceSelected_index=-1 ;
+this.rerollFlags=new ArrayList<>(Arrays.asList(false, false, false, false));
+        this.Pilot_PossiblePositions=new ArrayList<>();
+        Pilot_PossiblePositions.add(new Vector2(32f,32f)); // can be considered as position of placing dice for ORIENTATION by pilot
+        Pilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for ENGINE by pilot
+        Pilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for ROCKET by pilot
+
+        wheels=new boolean[]{false,false,false};
+        Wheels_PossiblePositions= new ArrayList<>();
         Wheels_PossiblePositions.add(new Vector2(343f,32f));
         Wheels_PossiblePositions.add(new Vector2(343f,32f));
         Wheels_PossiblePositions.add(new Vector2(343f,32f));
 
 
-        this.brakes=new boolean[]{false,false,false};
-        this.Brakes_PossiblePositions= new ArrayList<>();
+        brakes=new boolean[]{false,false,false};
+        Brakes_PossiblePositions= new ArrayList<>();
         Brakes_PossiblePositions.add(new Vector2(22f,32f));
         Brakes_PossiblePositions.add(new Vector2(22f,32f));
         Brakes_PossiblePositions.add(new Vector2(22f,32f));
 
         //this.brakes_seq = new ArrayList<>(Arrays.asList(false,false,false));
+    }
+
+
+    public void Roll_PilotDices() {
+   diceValues.clear();
+  diceValues.addAll(super.roll_dice());
+   System.out.println("get the pilot specific values");
+    }
+
+
+    public void Select_PilotDices(int index) {
+        super.select_dice(index);  // Use the inherited select_dice method to update DiceSelected_index for Pilot
+        System.out.println("Pilot selected dice index: " + DiceSelected_index);
     }
 
     //place the dice on the wheels
@@ -76,7 +99,7 @@ public class Pilot extends Player {
 
             if (diceValues.get(DiceSelected_index) == 2)
             {
-                if (index == 0 && wheels[index] == false) {
+                if (index == 0 && brakes[index] == false) {
                     Vector2 position = Brakes_PossiblePositions.get(index);
                     dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
                     wheels[index] = true;
@@ -86,7 +109,7 @@ public class Pilot extends Player {
             else if ( diceValues.get(DiceSelected_index) == 4)
             {
                 if (index == 1 && brakes[index] == false && brakes[index-1] == true) {
-                    Vector2 position = Wheels_PossiblePositions.get(index);
+                    Vector2 position = Brakes_PossiblePositions.get(index);
                     dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
                     brakes[index] = true;
                 } else {System.out.println("mistake");}
@@ -95,7 +118,7 @@ public class Pilot extends Player {
             else if ( diceValues.get(DiceSelected_index) == 6)
             {
                 if (index == 2 && brakes[index] == false && brakes[index-1]==true) {
-                    Vector2 position = Wheels_PossiblePositions.get(index);
+                    Vector2 position = Brakes_PossiblePositions.get(index);
                     dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
                     brakes[index] = true;
                 } else {System.out.println("mistake");}
