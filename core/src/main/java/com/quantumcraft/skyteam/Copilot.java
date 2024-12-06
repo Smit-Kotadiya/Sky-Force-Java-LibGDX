@@ -14,7 +14,7 @@ private ArrayList<Vector2> Flaps_PossiblePositions;
         this.diceValues=new ArrayList<>();
         this.placedDice = new ArrayList<>(Arrays.asList(false, false, false, false));
         this.DiceSelected_index=-1 ;
-        this.rerollFlags=new ArrayList<>(Arrays.asList(false, false, false, false));
+        this.RerollState =new ArrayList<>(Arrays.asList(false, false, false, false));
 
         this.CoPilot_PossiblePositions=new ArrayList<>();
         CoPilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for ORIENTATION by copilot

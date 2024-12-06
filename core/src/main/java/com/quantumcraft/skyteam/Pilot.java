@@ -1,15 +1,14 @@
 package com.quantumcraft.skyteam;
 
 import com.badlogic.gdx.math.Vector2;
-import com.quantumcraft.skyteam.Main;
 import com.quantumcraft.skyteam.Player;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Pilot extends Player {
-     private boolean[] wheels;
-     private boolean[] brakes;
+     protected boolean[] wheels;
+     protected boolean[] brakes;
     private ArrayList<Vector2> Wheels_PossiblePositions;// possible position of wheels can place dice
     private ArrayList<Vector2> Brakes_PossiblePositions;// possible position of brakes can place dice
 
@@ -20,7 +19,7 @@ public class Pilot extends Player {
         this.diceValues=new ArrayList<>();
         this.placedDice = new ArrayList<>(Arrays.asList(false, false, false, false));
         this.DiceSelected_index=-1 ;
-this.rerollFlags=new ArrayList<>(Arrays.asList(false, false, false, false));
+this.RerollState=new ArrayList<>(Arrays.asList(false, false, false, false));
         this.Pilot_PossiblePositions=new ArrayList<>();
         Pilot_PossiblePositions.add(new Vector2(32f,32f)); // can be considered as position of placing dice for ORIENTATION by pilot
         Pilot_PossiblePositions.add(new Vector2(32f,32f));// can be considered as position of placing dice for ENGINE by pilot

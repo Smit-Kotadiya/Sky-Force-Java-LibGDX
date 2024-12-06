@@ -2,7 +2,6 @@ package com.quantumcraft.skyteam;
 import com.badlogic.gdx.math.Vector2;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class Player {
 
@@ -17,8 +16,8 @@ public class Player {
 
     protected ArrayList<Vector2>CoPilot_PossiblePositions;// possible position where copilot can place dice
 
-    private ArrayList<Vector2>Coffee_PossiblePositions;// possible position where copilot can place dice
-    private boolean[] coffee;
+    protected ArrayList<Vector2>Coffee_PossiblePositions;// possible position where copilot can place dice
+    protected boolean[] coffee;
 
     private ArrayList<Vector2>Radio_PossiblePositions;// possible position where copilot can place dice
     private boolean[] radio;
@@ -163,9 +162,7 @@ public class Player {
 
         }
 
-    public ArrayList<Integer> getDiceValues() {
-        return diceValues;
-    }
+
 
 
 
@@ -197,6 +194,12 @@ public class Player {
         }
         return false;
     }
+
+
+    public ArrayList<Integer> getDiceValues() {
+        return diceValues;
+    }
+
 
     }
 
