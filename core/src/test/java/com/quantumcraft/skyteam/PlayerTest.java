@@ -115,7 +115,9 @@ class PlayerTest {
         indices.add(2);
 
         player.RerollState(indices); // Reroll the third dice (index 2)
+        System.out.println(player.RerollState);
         player.rerollSelectedDice();
+        System.out.println(player.diceValues);
 
         // Check that the rerolled dice has a new value
         assertNotEquals(5, player.diceValues.get(2), "The rerolled dice value should not be the same.");

@@ -101,7 +101,9 @@ this.RerollState=new ArrayList<>(Arrays.asList(false, false, false, false));
                 if (index == 0 && brakes[index] == false) {
                     Vector2 position = Brakes_PossiblePositions.get(index);
                     dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
-                    wheels[index] = true;
+                    brakes[index] = true;
+                    placedDice.set(DiceSelected_index, true);
+                    DiceSelected_index = -1;
                 } else {System.out.println("wrong input");}
             }
 
@@ -111,6 +113,8 @@ this.RerollState=new ArrayList<>(Arrays.asList(false, false, false, false));
                     Vector2 position = Brakes_PossiblePositions.get(index);
                     dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
                     brakes[index] = true;
+                    placedDice.set(DiceSelected_index, true);
+                    DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
             }
 
@@ -120,12 +124,13 @@ this.RerollState=new ArrayList<>(Arrays.asList(false, false, false, false));
                     Vector2 position = Brakes_PossiblePositions.get(index);
                     dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
                     brakes[index] = true;
+                    placedDice.set(DiceSelected_index, true);
+                    DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
 
             }
 
-            placedDice.set(DiceSelected_index, true);
-            DiceSelected_index = -1;
+
         }
 
     }

@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Copilot extends Player {
-     private boolean[] flaps;
-private ArrayList<Vector2> Flaps_PossiblePositions;
+     protected boolean[] flaps;
+protected ArrayList<Vector2> Flaps_PossiblePositions;
     public Copilot(){
         super();
         this.role= false;
@@ -53,6 +53,8 @@ private ArrayList<Vector2> Flaps_PossiblePositions;
 
                     dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
                     flaps[index] = true;
+                    placedDice.set(DiceSelected_index, true);
+                    DiceSelected_index = -1;
                 } else {System.out.println("wrong input");}
             }
 
@@ -62,6 +64,8 @@ private ArrayList<Vector2> Flaps_PossiblePositions;
 
                     dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
                     flaps[index] = true;
+                    placedDice.set(DiceSelected_index, true);
+                    DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
             }
 
@@ -71,6 +75,8 @@ private ArrayList<Vector2> Flaps_PossiblePositions;
 
                     dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
                     flaps[index] = true;
+                    placedDice.set(DiceSelected_index, true);
+                    DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
 
             }
@@ -81,12 +87,13 @@ private ArrayList<Vector2> Flaps_PossiblePositions;
 
                     dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
                     flaps[index] = true;
+                    placedDice.set(DiceSelected_index, true);
+                    DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
 
             }
 
-            placedDice.set(DiceSelected_index, true);
-            DiceSelected_index = -1;
+
         }
 
     }
