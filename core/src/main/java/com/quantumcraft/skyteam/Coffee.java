@@ -1,4 +1,78 @@
 package com.quantumcraft.skyteam;
+import java.util.Arrays;
 
 public class Coffee {
+    private boolean[] coffeeSlots;
+    private Field[] fields;
+
+    public Coffee(){
+        this.coffeeSlots = new boolean[3];
+        this.fields = new Field[3];
+        initializeSlots();
+        initializeFields();
+    }
+
+    private void initializeSlots(){
+        coffeeSlots[0] = false;
+        coffeeSlots[1] = false;
+        coffeeSlots[2] = false;
+    }
+
+    private void initializeFields(){
+        fields[0] = new Field(1, 6, null, null);
+        fields[1] = new Field(1, 6, null, null);
+        fields[2] = new Field(1, 6, null, null);
+    }
+
+    public boolean placeDiceOnField(int fieldIndex, int diceValue) {
+        if (fieldIndex < 0 || fieldIndex >= fields.length) return false;
+
+        Field field = fields[fieldIndex];
+
+        if (field.canPlaceDice(diceValue, null)) {
+            activateCoffee();
+            return true;
+        }
+        return false;
+    }
+
+    public boolean activateCoffee(){
+        for(int i = 0; i < coffeeSlots.length; i++){
+            if(!coffeeSlots[i]){
+                coffeeSlots[i] = true;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int useCoffee(int diceValue, boolean increase){
+        if(diceValue == 1 && !increase || diceValue == 6 && increase) return -1;
+
+        if(coffeeSlots[0]){
+            for(int i = 2; i >= 0; i--){
+                if(coffeeSlots[i]){
+                    coffeeSlots[i] = false;
+                    if(increase) return diceValue+1;
+                    return diceValue-1;
+                }
+            }
+        }
+        return -1;
+    }
+
+    public boolean hasActiveCoffeeSlot() {
+        for (boolean slot : coffeeSlots) {
+            if (slot) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean[] getCoffeeSlotsStatus(){
+        return Arrays.copyOf(coffeeSlots, coffeeSlots.length);
+    }
+
+    public Field[] getFields(){ return fields; }
 }
