@@ -42,51 +42,54 @@ this.RerollState=new ArrayList<>(Arrays.asList(false, false, false, false));
     }
 
 
-    public void Roll_PilotDices() {
-   diceValues.clear();
-  diceValues.addAll(super.roll_dice());
+    public ArrayList<Integer> Roll_PilotDices() {
+   this.diceValues.clear();
+  this.diceValues.addAll(super.roll_dice());
    System.out.println("get the pilot specific values");
+   return this.diceValues;
     }
 
 
     public void Select_PilotDices(int index) {
-        super.select_dice(index);  // Use the inherited select_dice method to update DiceSelected_index for Pilot
-        System.out.println("Pilot selected dice index: " + DiceSelected_index);
+        if (index < this.diceValues.size() && index >= 0) {
+        this.DiceSelected_index= index;
+        }  // Use the inherited select_dice method to update DiceSelected_index for Pilot
+        System.out.println("Pilot selected dice index: " + this.DiceSelected_index);
     }
 
     //place the dice on the wheels
 
     public void place_wheels(int index) {
-        if (placedDice.get(DiceSelected_index) == false  && DiceSelected_index != -1)  {
+        if (this.placedDice.get(this.DiceSelected_index) == false  && this.DiceSelected_index != -1)  {
 
-            if (diceValues.get(DiceSelected_index) == 1 || diceValues.get(DiceSelected_index) == 2) {
+            if (this.diceValues.get(this.DiceSelected_index) == 1 || this.diceValues.get(this.DiceSelected_index) == 2) {
                 if (index == 0 && wheels[index] == false) {
                     Vector2 position = Wheels_PossiblePositions.get(index);
-                    dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                    dice.setPilot_DicePositions(this.DiceSelected_index, position.x, position.y);
                     wheels[index] = true;
                 } else {
                     System.out.println("mistake");
                 }
-            } else if (diceValues.get(DiceSelected_index) == 3 || diceValues.get(DiceSelected_index) == 4) {
+            } else if (this.diceValues.get(this.DiceSelected_index) == 3 || this.diceValues.get(this.DiceSelected_index) == 4) {
                 if (index == 1 && wheels[index] == false) {
                     Vector2 position = Wheels_PossiblePositions.get(index);
-                    dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                    dice.setPilot_DicePositions(this.DiceSelected_index, position.x, position.y);
                     wheels[index] = true;
                 } else {
                     System.out.println("mistake");
                 }
-            } else if (diceValues.get(DiceSelected_index) == 5 || diceValues.get(DiceSelected_index) == 5) {
+            } else if (this.diceValues.get(this.DiceSelected_index) == 5 || this.diceValues.get(this.DiceSelected_index) == 5) {
                 if (index == 2 && wheels[index] == false) {
                     Vector2 position = Wheels_PossiblePositions.get(index);
-                    dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                    dice.setPilot_DicePositions(this.DiceSelected_index, position.x, position.y);
                     wheels[index] = true;
                 } else {
                     System.out.println("mistake");
                 }
 
             }
-            placedDice.set(DiceSelected_index, true);
-            DiceSelected_index = -1;
+            placedDice.set(this.DiceSelected_index, true);
+            this.DiceSelected_index = -1;
 
         }
     }
@@ -94,38 +97,38 @@ this.RerollState=new ArrayList<>(Arrays.asList(false, false, false, false));
 
 
     public void place_brakes(int index) {
-        if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1) {
+        if (this.placedDice.get(this.DiceSelected_index) == false && this.DiceSelected_index != -1) {
 
-            if (diceValues.get(DiceSelected_index) == 2)
+            if (this.diceValues.get(this.DiceSelected_index) == 2)
             {
                 if (index == 0 && brakes[index] == false) {
                     Vector2 position = Brakes_PossiblePositions.get(index);
-                    dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                    dice.setPilot_DicePositions(this.DiceSelected_index, position.x, position.y);
                     brakes[index] = true;
-                    placedDice.set(DiceSelected_index, true);
-                    DiceSelected_index = -1;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("wrong input");}
             }
 
-            else if ( diceValues.get(DiceSelected_index) == 4)
+            else if ( this.diceValues.get(this.DiceSelected_index) == 4)
             {
                 if (index == 1 && brakes[index] == false && brakes[index-1] == true) {
                     Vector2 position = Brakes_PossiblePositions.get(index);
-                    dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                    dice.setPilot_DicePositions(this.DiceSelected_index, position.x, position.y);
                     brakes[index] = true;
-                    placedDice.set(DiceSelected_index, true);
-                    DiceSelected_index = -1;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
             }
 
-            else if ( diceValues.get(DiceSelected_index) == 6)
+            else if ( this.diceValues.get(this.DiceSelected_index) == 6)
             {
                 if (index == 2 && brakes[index] == false && brakes[index-1]==true) {
                     Vector2 position = Brakes_PossiblePositions.get(index);
-                    dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                    dice.setPilot_DicePositions(this.DiceSelected_index, position.x, position.y);
                     brakes[index] = true;
-                    placedDice.set(DiceSelected_index, true);
-                    DiceSelected_index = -1;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
 
             }
@@ -133,6 +136,15 @@ this.RerollState=new ArrayList<>(Arrays.asList(false, false, false, false));
 
         }
 
+    }
+
+
+    public ArrayList<Integer> getDiceValues() {
+        return this.diceValues;
+    }
+
+    public int getSelectedDice(){
+        return this.DiceSelected_index;
     }
 
 }

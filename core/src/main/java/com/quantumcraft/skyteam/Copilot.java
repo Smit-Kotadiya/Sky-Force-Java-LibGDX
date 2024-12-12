@@ -31,64 +31,64 @@ protected ArrayList<Vector2> Flaps_PossiblePositions;
 
 
     public void Roll_CoPilotDices() {
-        diceValues.clear();
-        diceValues.addAll(super.roll_dice());
+        this.diceValues.clear();
+        this.diceValues.addAll(super.roll_dice());
         System.out.println("get the copilot specific values");
     }
 
     public void Select_CoPilotDices(int index) {
-        super.select_dice(index);  // Use the inherited select_dice method to update DiceSelected_index for Pilot
-        System.out.println("Pilot selected dice index: " + DiceSelected_index);
+        this.DiceSelected_index=index;  // Use the inherited select_dice method to update DiceSelected_index for Pilot
+        System.out.println("Pilot selected dice index: " + this.DiceSelected_index);
     }
 
 
 
     public void place_flaps(int index) {
-        if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1) {
+        if (placedDice.get(DiceSelected_index) == false && this.DiceSelected_index != -1) {
             Vector2 position = Flaps_PossiblePositions.get(index);
 
-            if (diceValues.get(DiceSelected_index) == 1 || diceValues.get(DiceSelected_index) == 2)
+            if (this.diceValues.get(this.DiceSelected_index) == 1 || this.diceValues.get(this.DiceSelected_index) == 2)
             {
                 if (index == 0 && flaps[index] == false) {
 
-                    dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                    dice.setCoPilot_DicePositions(this.DiceSelected_index, position.x, position.y);
                     flaps[index] = true;
-                    placedDice.set(DiceSelected_index, true);
-                    DiceSelected_index = -1;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("wrong input");}
             }
 
-            else if ( diceValues.get(DiceSelected_index) == 2 || diceValues.get(DiceSelected_index) == 3)
+            else if ( this.diceValues.get(this.DiceSelected_index) == 2 || this.diceValues.get(this.DiceSelected_index) == 3)
             {
                 if (index == 1 && flaps[index] == false && flaps[index-1] == true) {
 
-                    dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                    dice.setCoPilot_DicePositions(this.DiceSelected_index, position.x, position.y);
                     flaps[index] = true;
-                    placedDice.set(DiceSelected_index, true);
-                    DiceSelected_index = -1;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
             }
 
-            else if (  diceValues.get(DiceSelected_index) == 4 || diceValues.get(DiceSelected_index) == 5)
+            else if (  this.diceValues.get(this.DiceSelected_index) == 4 || this.diceValues.get(this.DiceSelected_index) == 5)
             {
                 if (index == 2 && flaps[index] == false && flaps[index-1]==true) {
 
                     dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
                     flaps[index] = true;
-                    placedDice.set(DiceSelected_index, true);
-                    DiceSelected_index = -1;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
 
             }
 
-            else if (  diceValues.get(DiceSelected_index) == 5 || diceValues.get(DiceSelected_index) == 6)
+            else if (  this.diceValues.get(this.DiceSelected_index) == 5 || this.diceValues.get(this.DiceSelected_index) == 6)
             {
                 if (index == 3 && flaps[index] == false && flaps[index-1]==true) {
 
-                    dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
+                    dice.setCoPilot_DicePositions(this.DiceSelected_index, position.x, position.y);
                     flaps[index] = true;
-                    placedDice.set(DiceSelected_index, true);
-                    DiceSelected_index = -1;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
 
             }

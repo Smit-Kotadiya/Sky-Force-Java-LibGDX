@@ -54,11 +54,12 @@ public class Player {
 
 
         //select the dice
-        public void select_dice ( int index){
+      /*  public int select_dice ( int index){
             if (index < diceValues.size() && index >= 0) {
-                DiceSelected_index = index;
+                return index;
             }
-        }
+            return -1;
+        }*/
 
         //place the dice on the orientation
         public void place_orientation () {
