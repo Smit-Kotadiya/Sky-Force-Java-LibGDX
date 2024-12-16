@@ -12,9 +12,9 @@ public class Breaks {
     }
 
     private void initializeFields(){
-        fields[0] = new Field(1, 2, new Switch(), Role.PILOT);
-        fields[1] = new Field(3, 4, new Switch(), Role.PILOT);
-        fields[2] = new Field(5, 6, new Switch(), Role.PILOT);
+        fields[0] = new Field(2, 2, new Switch(), Role.PILOT);
+        fields[1] = new Field(4, 4, new Switch(), Role.PILOT);
+        fields[2] = new Field(6, 6, new Switch(), Role.PILOT);
     }
 
     public boolean placeDice(int fieldIndex, int diceValue, Role playerRole) {
