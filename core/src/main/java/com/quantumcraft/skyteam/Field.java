@@ -2,18 +2,20 @@ package com.quantumcraft.skyteam;
 
 public class Field {
     private int minDiceValue, maxDiceValue;
+    private Integer diceValue;
     private Switch fieldSwitch;
     private Role role;
 
     public Field(int minValue, int maxValue, Switch fieldSwitch, Role role) {
         this.minDiceValue = minValue;
         this.maxDiceValue = maxValue;
+        this.diceValue = null;
         this.fieldSwitch = fieldSwitch;
         this.role = role;
     }
 
     public boolean canPlaceDice(int diceValue, Role playerRole) {
-        return dice.getValue() >= minDiceValue && dice.getValue() <= maxDiceValue && playerRole == role;
+        return diceValue >= minDiceValue && diceValue <= maxDiceValue && playerRole == role && !isOccupied();
     }
 
     public boolean checkValue(int diceValue) {
@@ -31,4 +33,12 @@ public class Field {
     public Role getRole(){ return role; }
 
     public boolean isSwitchActive(){ return this.fieldSwitch.isActive(); }
+
+    public boolean isOccupied(){ return diceValue == null; }
+
+    public int getFieldDiceValue(){ return diceValue;}
+
+    public void setFieldDiceValue(int diceValue){ this.diceValue = diceValue; }
+
+    public void unsetFieldDiceValue(){ diceValue = null; }
 }

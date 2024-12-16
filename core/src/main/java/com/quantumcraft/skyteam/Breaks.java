@@ -24,6 +24,7 @@ public class Breaks {
 
         if (!field.isSwitchActive() && field.canPlaceDice(diceValue, playerRole)) {
             field.activateSwitch();
+            field.setFieldDiceValue(diceValue);
             movePart();
             return true;
         }

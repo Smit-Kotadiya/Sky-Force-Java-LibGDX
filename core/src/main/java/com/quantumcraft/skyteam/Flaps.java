@@ -24,6 +24,7 @@ public class Flaps {
 
         if (!field.isSwitchActive() && field.canPlaceDice(diceValue, playerRole)) {
             field.activateSwitch();
+            field.setFieldDiceValue(diceValue);
             movePart();
             return true;
         }
@@ -31,15 +32,9 @@ public class Flaps {
         return false;
     }
 
-    private void movePart() {
-        if (currentPosition < 4) currentPosition++;
-    }
+    private void movePart(){ if (currentPosition < 4) currentPosition++; }
 
-    public int getCurrentPosition() {
-        return currentPosition;
-    }
+    public int getCurrentPosition(){ return currentPosition; }
 
-    public Field[] getFields() {
-        return fields;
-    }
+    public Field[] getFields(){ return fields; }
 }

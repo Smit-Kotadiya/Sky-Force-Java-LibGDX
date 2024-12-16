@@ -31,6 +31,7 @@ public class Coffee {
 
         if (field.canPlaceDice(diceValue, null)) {
             activateCoffee();
+            field.setFieldDiceValue(diceValue);
             return true;
         }
         return false;
