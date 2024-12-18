@@ -34,6 +34,7 @@ public class DiceTest {
         // Act
         dice.setPilot_DicePositions(index, expectedX, expectedY);
         Vector2 position = dice.getPilot_DicePositions(index);
+        System.out.println(position.x +"and"+ position.y);
 
         // Assert
         assertNotNull(position, "The position should not be null.");

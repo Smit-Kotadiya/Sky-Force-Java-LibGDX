@@ -27,16 +27,7 @@ class PlayerTest {
         }
     }
 
-    @Test
-    void testSelectDice() {
-        // Test if select_dice sets the index correctly
-        player.diceValues = new ArrayList<>();
-        player.diceValues.add(3);  // Simulate dice values being set
-        player.diceValues.add(5);
 
-        player.select_dice(1);
-        assertEquals(1, player.DiceSelected_index, "Selected dice index should be 1.");
-    }
 
     @Test
     void testPlaceOrientation() {
@@ -50,8 +41,12 @@ class PlayerTest {
         player.Pilot_PossiblePositions.add(new Vector2(100f, 200f)); // set possible position for pilot
         player.CoPilot_PossiblePositions = new ArrayList<>();
         player.CoPilot_PossiblePositions.add(new Vector2(100f, 200f));
-        player.select_dice(0);
+player.DiceSelected_index=0;
+Vector2 pos= dice.getPilot_DicePositions(0);
+        System.out.println(pos.x +"and "+ pos.y);
         player.place_orientation();
+        Vector2 npos= dice.getPilot_DicePositions(0);
+        System.out.println(npos.x +"and "+ npos.y);
 
         // Check if dice has been placed
         assertTrue(player.placedDice.get(0), "Dice should be placed.");
@@ -71,7 +66,7 @@ class PlayerTest {
         player.CoPilot_PossiblePositions.add(new Vector2(150f, 250f));
         player.CoPilot_PossiblePositions.add(new Vector2(150f, 250f));
 
-        player.select_dice(0);
+
         player.place_engine();
 
         assertTrue(player.placedDice.get(0), "Dice should be placed on engine.");
@@ -88,7 +83,7 @@ class PlayerTest {
         player.Coffee_PossiblePositions = new ArrayList<>();
         player.Coffee_PossiblePositions.add(new Vector2(200f, 300f));
 
-        player.select_dice(0);
+
         player.place_coffee(0);
 
         // Check that coffee has been placed

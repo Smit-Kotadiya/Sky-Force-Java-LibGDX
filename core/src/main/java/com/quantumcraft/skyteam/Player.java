@@ -1,25 +1,21 @@
 package com.quantumcraft.skyteam;
+import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.math.Vector2;
 
 import java.util.ArrayList;
 
-public class Player {
+public class Player{
 
     protected boolean role;  // + for pilot and vice versa
     protected ArrayList<Integer> diceValues; // Current values of dice
     protected ArrayList<Boolean> placedDice;
     protected int DiceSelected_index ;//
     protected ArrayList<Boolean> RerollState;
+protected int orientationState;
 
+    protected int engineState;
     protected Dice dice;
-    protected ArrayList<Vector2> Pilot_PossiblePositions;// possible position where pilot kann place dice
-
-    protected ArrayList<Vector2>CoPilot_PossiblePositions;// possible position where copilot can place dice
-
-    protected ArrayList<Vector2>Coffee_PossiblePositions;// possible position where copilot can place dice
     protected boolean[] coffee;
-
-    private ArrayList<Vector2>Radio_PossiblePositions;// possible position where copilot can place dice
     private boolean[] radio;
 
 
@@ -27,20 +23,10 @@ public class Player {
 
     public Player() {
 
-
         this.coffee=new boolean[]{false,false,false};
-        this.Coffee_PossiblePositions= new ArrayList<>();
-       Coffee_PossiblePositions.add(new Vector2(343f,32f));
-       Coffee_PossiblePositions.add(new Vector2(343f,32f));
-       Coffee_PossiblePositions.add(new Vector2(343f,32f));
-
-
         this.radio=new boolean[]{false,false};
-        this.Radio_PossiblePositions= new ArrayList<>();
-        Radio_PossiblePositions.add(new Vector2(343f,32f));
-        Radio_PossiblePositions.add(new Vector2(343f,32f));
-
         dice= new Dice();
+
     }
 
 
@@ -62,109 +48,53 @@ public class Player {
         }*/
 
         //place the dice on the orientation
-        public void place_orientation () {
 
-        if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1) {
+    public void place_orientation () {
 
-            //
-                if(role) {
-                    Vector2 position = Pilot_PossiblePositions.get(0);
-               dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
-           }
-           else{
-                    Vector2 position = CoPilot_PossiblePositions.get(0);
-
-               dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
-                }
-
-                placedDice.set(DiceSelected_index, true);
-                DiceSelected_index = -1;
-            }
+        if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1 && orientationState==0) {
+            System.out.println(DiceSelected_index);
+            orientationState=1;
+            placedDice.set(DiceSelected_index, true);
+            DiceSelected_index = -1;
         }
+    }
 
 
-        //place teh dice on the engines
+
+
+
+     //place teh dice on the engines
         public void place_engine () {
-            if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1) {
-
-                if (role) {
-                    Vector2 position = Pilot_PossiblePositions.get(1);
-                    dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);//pass the index and  new postions of the dice
-                } else {
-                    Vector2 position = CoPilot_PossiblePositions.get(1);
-
-                    dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
-                }
+            if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1  && engineState==0) {
+             engineState=1;
                 placedDice.set(DiceSelected_index, true);
                 DiceSelected_index = -1;
             }
         }
 
-        public void place_coffee (int index) {
-            if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1) {
-                Vector2 position = Coffee_PossiblePositions.get(index);
-                if (role) {
-                    if (index == 0 && coffee[index] == false) {
-                        dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
-                        coffee[index] = true;
-                    } else if (index == 1 && coffee[index] == false) {
-                        dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
-                        coffee[index] = true;
-                    } else if (index == 2 && coffee[index] == false) {
-                        dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);
-                        coffee[index] = true;
-                    }
+        public void place_coffee (int field) {
+            if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1 && coffee[field] == false) {
+                if( field==1){
+                    coffee[field]=true;
+                } else if (field==2) {
+                    coffee[field]=true;
 
-                } else {
+                } else if (field==3) {
+                    coffee[field]=true;
 
-                    if (index == 0 && coffee[index] == false) {
-                        dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
-                        coffee[index] = true;
-                    } else if (index == 1 && coffee[index] == false) {
-                        dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
-                        coffee[index] = true;
-                    } else if (index == 2 && coffee[index] == false) {
-                        dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
-                        coffee[index] = true;
-                    }
                 }
                 placedDice.set(DiceSelected_index, true);
                 DiceSelected_index = -1;
             }
-
-
+            return;
             }
 
 
-        public void place_rocket (int index) {
-            if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1) {
-
-                if (role && index==-1) {
-                    Vector2 position = Pilot_PossiblePositions.get(2);
-                    dice.setPilot_DicePositions(DiceSelected_index, position.x, position.y);//pass the index and  new postions of the dice
+            public void useCoffee(int field) {
+                if (coffee[field] == true) {
+                    coffee[field] = false;
                 }
-
-                if(!role){
-                 if(index==0 && radio[index]==false){
-                    Vector2 position = Radio_PossiblePositions.get(index);
-                 dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
-                 radio[index]=true;
-                }else if(index==1&& radio[index]==false){
-                     Vector2 position = Radio_PossiblePositions.get(index);
-                     dice.setCoPilot_DicePositions(DiceSelected_index, position.x, position.y);
-                     radio[index]=true;
-                 }
-                }
-
-                placedDice.set(DiceSelected_index, true);
-                DiceSelected_index = -1;
-
             }
-
-        }
-
-
-
 
 
     public void RerollState(ArrayList<Integer> indices) {
@@ -200,6 +130,7 @@ public class Player {
     public ArrayList<Integer> getDiceValues() {
         return diceValues;
     }
+
 
 
     }
