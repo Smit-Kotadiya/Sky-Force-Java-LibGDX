@@ -11,10 +11,13 @@ public class Player{
     protected ArrayList<Boolean> placedDice;
     protected int DiceSelected_index ;//
     protected ArrayList<Boolean> RerollState;
-protected int orientationState;
+
+    protected int orientationState;// both pilot and co pilot have their own values for orientationState and engineState
 
     protected int engineState;
+
     protected Dice dice;
+
     protected boolean[] coffee;
     private boolean[] radio;
 
@@ -38,14 +41,6 @@ protected int orientationState;
           return values;
         }
 
-
-        //select the dice
-      /*  public int select_dice ( int index){
-            if (index < diceValues.size() && index >= 0) {
-                return index;
-            }
-            return -1;
-        }*/
 
         //place the dice on the orientation
 
@@ -74,19 +69,13 @@ protected int orientationState;
 
         public void place_coffee (int field) {
             if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1 && coffee[field] == false) {
-                if( field==1){
+                if( field <3 && field >= 0){
                     coffee[field]=true;
-                } else if (field==2) {
-                    coffee[field]=true;
-
-                } else if (field==3) {
-                    coffee[field]=true;
-
                 }
+
                 placedDice.set(DiceSelected_index, true);
                 DiceSelected_index = -1;
             }
-            return;
             }
 
 
@@ -132,6 +121,9 @@ protected int orientationState;
     }
 
 
+    public int getSelectedDice(){
+        return this.DiceSelected_index;
+    }
 
     }
 

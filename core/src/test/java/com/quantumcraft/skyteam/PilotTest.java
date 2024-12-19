@@ -88,20 +88,20 @@ class PilotTest {
         pilot.place_brakes(0);
 
         assertTrue(pilot.placedDice.get(0), "Dice should be placed");
-        assertTrue(pilot.brakes[0], "Brake at index 0 should be set");
+        assertTrue(pilot.brakesState[0], "Brake at index 0 should be set");
 
         // Test sequential placement of brakes
         pilot.DiceSelected_index = 1;
         pilot.diceValues.set(1, 4);
         pilot.place_brakes(1);
 
-        assertTrue(pilot.brakes[1], "Brake at index 1 should be set after brake 0");
+        assertTrue(pilot.brakesState[1], "Brake at index 1 should be set after brake 0");
 
         pilot.DiceSelected_index = 2;
         pilot.diceValues.set(2, 6);
         pilot.place_brakes(2);
 
-        assertTrue(pilot.brakes[2], "Brake at index 2 should be set after brake 1");
+        assertTrue(pilot.brakesState[2], "Brake at index 2 should be set after brake 1");
     }
 
     @Test
@@ -111,7 +111,7 @@ class PilotTest {
         pilot.diceValues.set(1, 4);
         pilot.place_brakes(1);
 
-        assertFalse(pilot.brakes[1], "Brake at index 1 should not be set without brake 0");
+        assertFalse(pilot.brakesState[1], "Brake at index 1 should not be set without brake 0");
     }
 
     @Test
@@ -120,6 +120,6 @@ class PilotTest {
         pilot.diceValues.set(0, 3); // Invalid value for brakes
         pilot.place_brakes(0);
 
-        assertFalse(pilot.brakes[0], "Brake at index 0 should not be set for invalid dice value");
+        assertFalse(pilot.brakesState[0], "Brake at index 0 should not be set for invalid dice value");
     }
 }

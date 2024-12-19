@@ -26,20 +26,19 @@ rocketState= new boolean[]{false,false};
     }
 
 
-    public void Roll_CoPilotDices() {
+    public void makeCoPilotValues() {
         this.diceValues.clear();
-        this.diceValues.addAll(super.roll_dice());
-        System.out.println("get the copilot specific values");
+        for(int i=0;i<4;i++){
+            this.diceValues.add(dice.rolldice());
+        }
     }
 
     public void Select_CoPilotDices(int index) {
-        this.DiceSelected_index=index;  // Use the inherited select_dice method to update DiceSelected_index for Pilot
-        System.out.println("Pilot selected dice index: " + this.DiceSelected_index);
+        if (index < this.diceValues.size() && index >= 0) {
+            this.DiceSelected_index = index;
+        }
+        System.out.println("Co-Pilot selected dice index: " + this.DiceSelected_index);
     }
-
-
-
-
 
 
 
@@ -50,45 +49,38 @@ rocketState= new boolean[]{false,false};
 
             if (this.diceValues.get(this.DiceSelected_index) == 1 || this.diceValues.get(this.DiceSelected_index) == 2)
             {
-                if (field == 0 && flaps[field] == false) {
+                if (field == 0) {
                     flaps[field] = true;
-                    this.placedDice.set(this.DiceSelected_index, true);
-                    this.DiceSelected_index = -1;
                 } else {System.out.println("wrong input");}
             }
 
             else if ( this.diceValues.get(this.DiceSelected_index) == 2 || this.diceValues.get(this.DiceSelected_index) == 3)
             {
-                if (field == 1 && flaps[field] == false && flaps[field-1] == true) {
+                if (field == 1  && flaps[field-1] == true) {
 
                     flaps[field] = true;
-                    this.placedDice.set(this.DiceSelected_index, true);
-                    this.DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
             }
 
             else if (  this.diceValues.get(this.DiceSelected_index) == 4 || this.diceValues.get(this.DiceSelected_index) == 5)
             {
-                if (field == 2 && flaps[field] == false && flaps[field-1]==true) {
+                if (field == 2 && flaps[field-1]==true) {
 
                     flaps[field] = true;
-                    this.placedDice.set(this.DiceSelected_index, true);
-                    this.DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
 
             }
 
             else if (  this.diceValues.get(this.DiceSelected_index) == 5 || this.diceValues.get(this.DiceSelected_index) == 6)
             {
-                if (field == 3 && flaps[field] == false && flaps[field-1]==true) {
+                if (field == 3 && flaps[field-1]==true) {
 
                     flaps[field] = true;
-                    this.placedDice.set(this.DiceSelected_index, true);
-                    this.DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
 
             }
-
+            this.placedDice.set(this.DiceSelected_index, true);
+            this.DiceSelected_index = -1;
 
         }
 
