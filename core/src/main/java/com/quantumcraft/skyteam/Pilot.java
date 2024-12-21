@@ -52,15 +52,15 @@ this.rollState=false;
     public void place_wheels(int field) {
         if (this.placedDice.get(this.DiceSelected_index) == false && this.DiceSelected_index != -1 && wheelsState[field] == false) {
 
-            if (field == 0 && this.diceValues.get(this.DiceSelected_index) == 1 || this.diceValues.get(this.DiceSelected_index) == 2)
+            if (field == 0 && (this.diceValues.get(this.DiceSelected_index) == 1 || this.diceValues.get(this.DiceSelected_index) == 2))
             {
                 wheelsState[0] = true;
             }
-            else if (field == 1 && this.diceValues.get(this.DiceSelected_index) == 3 || this.diceValues.get(this.DiceSelected_index) == 4)
+            else if (field == 1 && (this.diceValues.get(this.DiceSelected_index) == 3 || this.diceValues.get(this.DiceSelected_index) == 4))
             {
             wheelsState[1] = true;
             }
-            else if (field==2&&this.diceValues.get(this.DiceSelected_index)==5||this.diceValues.get(this.DiceSelected_index)==5)
+            else if (field==2 && (this.diceValues.get(this.DiceSelected_index)==5 || this.diceValues.get(this.DiceSelected_index)==6))
             {
               wheelsState[2] = true;
            }
@@ -78,7 +78,7 @@ this.rollState=false;
             if (this.diceValues.get(this.DiceSelected_index) == 2)
             {
                 if (field == 0 ) {
-                    brakesState[0]=true;
+                    brakesState[field]=true;
                 } else {System.out.println("wrong input");}
             }
 

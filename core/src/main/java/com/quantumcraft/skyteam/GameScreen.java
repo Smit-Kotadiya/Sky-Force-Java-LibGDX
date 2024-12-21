@@ -77,7 +77,6 @@ public class GameScreen implements Screen {
     private ArrayList<Integer> currentDiceValues;
     private ArrayList<Rectangle> pilotDiceRegions;
     private ArrayList<Rectangle> possiblePilotRegions;
-    private Rectangle orientationRegion;
 
     private ArrayList<Vector2> pilotDicePositions;
     private ArrayList<Vector2> copilotDicePositions;
@@ -160,15 +159,18 @@ public class GameScreen implements Screen {
         possiblePilotRegions= new ArrayList<Rectangle>();
         possiblePilotRegions.add(new Rectangle(3.38f,7.01f,0.7f,0.7f));  //index 0 for orientation
         possiblePilotRegions.add(new Rectangle(4.13f,3.79f,0.7f,0.7f));  // index 1 for engine
+
         possiblePilotRegions.add(new Rectangle(2.29f,7.15f,0.7f,0.7f));  // index 2 for rocket
+
         possiblePilotRegions.add(new Rectangle(2.29f,5.11f,0.7f,0.7f));  // index 3 for wheel1
         possiblePilotRegions.add(new Rectangle(2.29f,3.68f,0.7f,0.7f));  // index 2 for wheel2
         possiblePilotRegions.add(new Rectangle(2.29f,2.25f,0.7f,0.7f));  // index 2 for wheel3
 
+        possiblePilotRegions.add(new Rectangle(4.15f,1.89f,0.7f,0.7f));  // index 2 for brake1
+        possiblePilotRegions.add(new Rectangle(5.22f,1.89f,0.7f,0.7f));  // index 2 for brake2
+        possiblePilotRegions.add(new Rectangle(6.29f,1.89f,0.7f,0.7f));  // index 2 for brake3
 
 
-
-        orientationRegion = new Rectangle(-0.5f, 5.5f, 1.1f, 1.1f);
         turn = true;
         //initial pilot dice positions
 
@@ -236,7 +238,7 @@ public class GameScreen implements Screen {
             }
         }
 
-        if (Gdx.input.justTouched() && pilot.rollState) {
+        if (Gdx.input.justTouched() && pilot.rollState ) {
             System.out.println("touch works");
             touchPos = new Vector2(Gdx.input.getX(), Gdx.input.getY());
             viewport.unproject(touchPos); // Convert the units to the world units of the viewport
@@ -256,7 +258,7 @@ public class GameScreen implements Screen {
 
         }
 
-        if (Gdx.input.justTouched() && pilot.DiceSelected_index != -1) {
+        if (Gdx.input.justTouched() && pilot.DiceSelected_index != -1 && pilot.placedDice.get(pilot.DiceSelected_index)==false) {
             int selected = pilot.DiceSelected_index;
             touchPos = new Vector2(Gdx.input.getX(), Gdx.input.getY());
             viewport.unproject(touchPos); // Convert the units to the world units of the viewport
@@ -266,7 +268,7 @@ public class GameScreen implements Screen {
                 System.out.println(pilot.orientationState);
                 controller.pilotorientation();
                 System.out.println(pilot.orientationState);
-                pilotDicePositions.get(selected).set(3.38f,7.01f);
+                    pilotDicePositions.get(selected).set(3.38f, 7.01f);
             }
             if (possiblePilotRegions.get(1).contains(touchPos.x, touchPos.y) && pilot.engineState == 0) {
                 System.out.println("engine selected");
@@ -278,9 +280,13 @@ public class GameScreen implements Screen {
             if (possiblePilotRegions.get(2).contains(touchPos.x, touchPos.y) && pilot.rocketState == 0) {
                 System.out.println("rocket selected");
                 System.out.println(pilot.rocketState);
+
+
                 controller.pilotrocket();
                 System.out.println(pilot.engineState);
                 pilotDicePositions.get(selected).set(2.29f,7.15f);
+
+
             }
 
             for(int i=0;i<3;i++) {
@@ -289,32 +295,24 @@ public class GameScreen implements Screen {
                     System.out.println(pilot.wheelsState[i]);
                     controller.pilotwheels(i);
                     System.out.println(pilot.wheelsState[i]);
-                    pilotDicePositions.get(selected).set(2.29f, 5.11f - (i * 1.43f));
+                    if(pilot.wheelsState[i]) {
+                        pilotDicePositions.get(selected).set(2.29f, 5.11f - (i * 1.43f));
+                    }
                 }
             }
-          /*  if (possiblePilotRegions.get(2).contains(touchPos.x, touchPos.y) && pilot.rocketState == 0) {
-                System.out.println("rocket selected");
-                System.out.println(pilot.rocketState);
-                controller.pilotrocket();
-                System.out.println(pilot.engineState);
-                pilotDicePositions.get(selected).set(2.29f,7.15f);
+
+           for(int i=0;i<3;i++) {
+                if (possiblePilotRegions.get(i+6).contains(touchPos.x, touchPos.y) && pilot.brakesState[i] == false) {
+                    System.out.println("brake"+i+" selected");
+                    System.out.println(pilot.brakesState[i]);
+                    controller.pilotbrakes(i);
+                    System.out.println(pilot.brakesState[i]);
+                    if(pilot.brakesState[i]) {
+                        pilotDicePositions.get(selected).set(4.15f + (i * 1.07f), 1.89f);
+                    }
+                }
             }
-            if (possiblePilotRegions.get(2).contains(touchPos.x, touchPos.y) && pilot.rocketState == 0) {
-                System.out.println("rocket selected");
-                System.out.println(pilot.rocketState);
-                controller.pilotrocket();
-                System.out.println(pilot.engineState);
-                pilotDicePositions.get(selected).set(2.29f,7.15f);
-            }*/
 
-
-
-
-
-            //2.29f,7.15f
-            //2.29f,5.11f
-            //2.29f,3.68f
-            //2.29f,2.25f
 
         }
 
@@ -393,9 +391,7 @@ public class GameScreen implements Screen {
         spriteBatch.draw(newboard1,2f,0f,7f,9f);
 spriteBatch.draw(pilotim,-5.7f, 2.1f,3f,3.5f);
 spriteBatch.draw(ptag,-3.1f,7.7f,3.1f,1.8f);
-        spriteBatch.draw(diceOne,4.15f,1.89f,0.6f,0.6f);
-        spriteBatch.draw(diceOne,5.22f,1.89f,0.6f,0.6f);
-        spriteBatch.draw(diceOne,6.29f,1.89f,0.6f,0.6f);
+
 /*
         spriteBatch.draw(diceOne,4.15f,0.3f,0.6f,0.6f);
         spriteBatch.draw(diceOne,5.22f,0.3f,0.6f,0.6f);

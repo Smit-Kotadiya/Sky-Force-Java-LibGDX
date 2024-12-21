@@ -64,6 +64,10 @@ private Copilot copilot;
         pilot.place_wheels(field);
     }
 
+    public void pilotbrakes(int field){
+        pilot.place_brakes(field);
+    }
+
 
 
     // Handle game logic and inputs during the GameScreen
