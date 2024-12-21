@@ -22,7 +22,7 @@ protected ArrayList<Vector2> Flaps_PossiblePositions;
       this.engineState=0;
            flaps = new boolean[]{false,false,false,false};
 rocketState= new boolean[]{false,false};
-
+this.rollState=false;
     }
 
 
@@ -31,6 +31,7 @@ rocketState= new boolean[]{false,false};
         for(int i=0;i<4;i++){
             this.diceValues.add(dice.rolldice());
         }
+        this.rollState=true;
     }
 
     public void Select_CoPilotDices(int index) {

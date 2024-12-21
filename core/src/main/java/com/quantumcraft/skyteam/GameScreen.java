@@ -2,47 +2,450 @@ package com.quantumcraft.skyteam;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import org.w3c.dom.css.Rect;
+
+import java.util.ArrayList;
+
+import static com.badlogic.gdx.scenes.scene2d.utils.TiledDrawable.draw;
 
 public class GameScreen implements Screen {
-    private SpriteBatch batch;  // Local SpriteBatch
-    private FitViewport viewport;  // Local Viewport
-Controller controller;
+    Controller controller;
+    Player player;
+    Pilot pilot;
+    Copilot copilot;
+
+
+    public Texture pilotim;
+    public Texture ptag;
+    public Texture copilotim;
+    public Texture cotag;
+
+    private SpriteBatch spriteBatch;
+    public Texture newboard1;
+    public Texture strip_1;
+    public Texture strip_2;
+    public Texture cup;
+    public Texture plane;
+    public Texture general;
+    public Texture diceOne;
+    public Texture diceTwo;
+    public Texture diceThree;
+    public Texture diceFour;
+    public Texture diceFive;
+    public Texture diceSix;
+    private Texture[] diceTextures;
+
+    //sprites for textures
+    Sprite dice1sprite;
+    Sprite dice2sprite;
+    Sprite dice3sprite;
+    Sprite dice4sprite;
+    Sprite dice5sprite;
+    Sprite dice6sprite;
+    Sprite plane2sprite;
+    Sprite cupsprite;
+    Sprite strip1sprite;
+    Sprite strip2sprite;
+    private Sprite[] diceSprite;
+
+    FitViewport viewport;
+    Sprite boardSprite;
+    OrthographicCamera camera;  // Camera for movement
+    Vector2 touchPos;
+    private final float scrollSpeed = 15f;
+
+    // Camera boundaries
+    private final float maxCameraX = 9f; // Right limit of camera
+    private final float maxCameraY = 11f; // Top limit of camera
+    private final float minCameraX = 2f;  // Left limit of camera
+    private final float minCameraY = 4f;
+
+    private ArrayList<Integer> currentDiceValues;
+    private ArrayList<Rectangle> pilotDiceRegions;
+    private ArrayList<Rectangle> possiblePilotRegions;
+    private Rectangle orientationRegion;
+
+    private ArrayList<Vector2> pilotDicePositions;
+    private ArrayList<Vector2> copilotDicePositions;
+
+
+    //  turn variable temporary;
+    private boolean turn;
+
+
     public GameScreen(Controller controller) {
-this.controller= controller;
-        batch = new SpriteBatch();
+
+        this.controller = controller;
         viewport = new FitViewport(800, 600); // Adjust to your game's world size
+        controller.setPilot(this.pilot);
     }
+
 
     @Override
     public void show() {
-        // Called when this screen becomes the current screen
+        pilot = new Pilot();
+        copilot = new Copilot();
+        player = new Player();
+
+        controller.setPilot(this.pilot);
+        newboard1 = new Texture("newboard1.png");
+
+        pilotim = new Texture("pilot.png");
+        copilotim = new Texture("copilot.png");
+        ptag = new Texture("ptag.png");
+        cotag = new Texture("cotag.png");
+
+
+        strip_1 = new Texture("strip1.png");
+        strip1sprite = new Sprite(strip_1);
+        strip1sprite.setSize(1.8f, 7f); // Set the size (world units)
+        strip1sprite.setPosition(3.3f, 7.9f);
+
+
+        strip_2 = new Texture("strip2.png");
+        strip2sprite = new Sprite(strip_2);
+        strip2sprite.setSize(2.2f, 7f); // Set the size (world units)
+        strip2sprite.setPosition(5.7f, 7.8f);
+
+
+        cup = new Texture("cup.png");
+        //   part = new Texture("part.png");
+        plane = new Texture("plane.png");
+
+
+        general = new Texture("general.png");
+        diceOne = new Texture("diceOne.png");
+        diceTwo = new Texture("diceTwo.png");
+        diceThree = new Texture("diceThree.png");
+        diceFour = new Texture("diceFour.png");
+        diceFive = new Texture("diceFive.png");
+        diceSix = new Texture("diceSix.png");
+
+        diceTextures = new Texture[]{diceOne, diceTwo, diceThree, diceFour, diceFive, diceSix};
+
+        dice1sprite = new Sprite(diceOne);
+        dice2sprite = new Sprite(diceTwo);
+        dice3sprite = new Sprite(diceThree);
+        dice4sprite = new Sprite(diceFour);
+        dice5sprite = new Sprite(diceFive);
+        dice6sprite = new Sprite(diceSix);
+        diceSprite = new Sprite[]{dice1sprite, dice2sprite, dice3sprite, dice4sprite, dice5sprite, dice6sprite};
+
+        /*dice1sprite.setPosition(-4.2f,5.5f);
+        dice1sprite.setSize(1.1f,1.1f);*/
+
+
+        touchPos = new Vector2();
+
+        spriteBatch = new SpriteBatch(); // Create SpriteBatch for rendering
+        camera = new OrthographicCamera();  // Create OrthographicCamera
+        viewport = new FitViewport(16, 9, camera);  // Set the world size (e.g., 16:9 aspect ratio)
+
+        currentDiceValues = new ArrayList<>(4);
+        pilotDiceRegions = new ArrayList<Rectangle>(4);
+        possiblePilotRegions= new ArrayList<Rectangle>();
+        possiblePilotRegions.add(new Rectangle(3.38f,7.01f,0.7f,0.7f));  //index 0 for orientation
+        possiblePilotRegions.add(new Rectangle(4.13f,3.79f,0.7f,0.7f));  // index 1 for engine
+        possiblePilotRegions.add(new Rectangle(2.29f,7.15f,0.7f,0.7f));  // index 2 for rocket
+        possiblePilotRegions.add(new Rectangle(2.29f,5.11f,0.7f,0.7f));  // index 3 for wheel1
+        possiblePilotRegions.add(new Rectangle(2.29f,3.68f,0.7f,0.7f));  // index 2 for wheel2
+        possiblePilotRegions.add(new Rectangle(2.29f,2.25f,0.7f,0.7f));  // index 2 for wheel3
+
+
+
+
+        orientationRegion = new Rectangle(-0.5f, 5.5f, 1.1f, 1.1f);
+        turn = true;
+        //initial pilot dice positions
+
+
+        pilotDicePositions = new ArrayList<>(4);
+
+
+        for (int i = 0; i < 4; i++) {
+            pilotDicePositions.add(new Vector2(-2.0f, 5.5f - (i * 1.4f))); // Example default positions
+        }
+
+        //initial copilot dice positions
+        /*  copilotDicePositions= new ArrayList<>(4);
+        for (int i = 0; i < 4; i++) {
+            CoPilot_DicePositions.add(new Vector2(50 + i * 100, 50)); // Example default positions
+        }*/
+
+
     }
 
-    @Override
-    public void render(float delta) {
-        // Clear the screen
-        com.badlogic.gdx.Gdx.gl.glClearColor(0, 0, 0, 1);
-        com.badlogic.gdx.Gdx.gl.glClear(com.badlogic.gdx.graphics.GL20.GL_COLOR_BUFFER_BIT);
-
-        // Apply the viewport and begin drawing
-        viewport.apply();
-        batch.setProjectionMatrix(viewport.getCamera().combined);
-
-        batch.begin();
-        // Add your drawing code here (e.g., draw textures or sprites)
-        batch.end();
-    }
 
     @Override
     public void resize(int width, int height) {
         // Update the viewport when the window is resized
         viewport.update(width, height, true);
+
     }
+
+
+    @Override
+    public void render(float delta) {
+        input();
+        draw();
+
+    }
+
+
+    public void input() {
+
+        float delta = Gdx.graphics.getDeltaTime();
+        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+            camera.translate(scrollSpeed * delta, 0);  // Move camera to the right
+
+        }
+        if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
+            camera.translate(-scrollSpeed * delta, 0);  // Move camera to the left
+        }
+        if (Gdx.input.isKeyPressed(Input.Keys.UP)) {
+            camera.translate(0, scrollSpeed * delta);  // Move camera upwards
+        }
+        if (Gdx.input.isKeyPressed(Input.Keys.DOWN)) {
+            camera.translate(0, -scrollSpeed * delta);  // Move camera downwards
+        }
+
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.R)) {
+
+            if (turn == true) {
+                System.out.println("controllerrolldice called from screen");
+                controller.rollPilotDice();
+                setRegions();
+                System.out.println(pilot.rollState);
+            } else {
+                controller.rollCopilotDice();
+            }
+        }
+
+        if (Gdx.input.justTouched() && pilot.rollState) {
+            System.out.println("touch works");
+            touchPos = new Vector2(Gdx.input.getX(), Gdx.input.getY());
+            viewport.unproject(touchPos); // Convert the units to the world units of the viewport
+            // Check if the touch is inside any dice region
+            for (int i = 0; i < pilotDiceRegions.size(); i++) {
+                Rectangle diceRegion = pilotDiceRegions.get(i);
+                if (diceRegion.contains(touchPos.x, touchPos.y)) {
+                    // Handle dice selection
+                    controller.selectPilotDices(i);
+                    System.out.println("Selected dice: " + pilot.diceValues.get(i));
+                    System.out.println("selcted_pilotdice_index " + pilot.getSelectedDice());
+
+                    // Set flag to prevent further touch handling
+                }
+            }
+
+
+        }
+
+        if (Gdx.input.justTouched() && pilot.DiceSelected_index != -1) {
+            int selected = pilot.DiceSelected_index;
+            touchPos = new Vector2(Gdx.input.getX(), Gdx.input.getY());
+            viewport.unproject(touchPos); // Convert the units to the world units of the viewport
+            // Check if the touch is inside any board region
+            if (possiblePilotRegions.get(0).contains(touchPos.x, touchPos.y) && pilot.orientationState == 0) {
+                System.out.println("orientation selected");
+                System.out.println(pilot.orientationState);
+                controller.pilotorientation();
+                System.out.println(pilot.orientationState);
+                pilotDicePositions.get(selected).set(3.38f,7.01f);
+            }
+            if (possiblePilotRegions.get(1).contains(touchPos.x, touchPos.y) && pilot.engineState == 0) {
+                System.out.println("engine selected");
+                System.out.println(pilot.engineState);
+                controller.pilotengine();
+                System.out.println(pilot.engineState);
+                pilotDicePositions.get(selected).set(4.13f,3.79f);
+            }
+            if (possiblePilotRegions.get(2).contains(touchPos.x, touchPos.y) && pilot.rocketState == 0) {
+                System.out.println("rocket selected");
+                System.out.println(pilot.rocketState);
+                controller.pilotrocket();
+                System.out.println(pilot.engineState);
+                pilotDicePositions.get(selected).set(2.29f,7.15f);
+            }
+
+            for(int i=0;i<3;i++) {
+                if (possiblePilotRegions.get(i+3).contains(touchPos.x, touchPos.y) && pilot.wheelsState[i] == false) {
+                    System.out.println("wheel"+i+" selected");
+                    System.out.println(pilot.wheelsState[i]);
+                    controller.pilotwheels(i);
+                    System.out.println(pilot.wheelsState[i]);
+                    pilotDicePositions.get(selected).set(2.29f, 5.11f - (i * 1.43f));
+                }
+            }
+          /*  if (possiblePilotRegions.get(2).contains(touchPos.x, touchPos.y) && pilot.rocketState == 0) {
+                System.out.println("rocket selected");
+                System.out.println(pilot.rocketState);
+                controller.pilotrocket();
+                System.out.println(pilot.engineState);
+                pilotDicePositions.get(selected).set(2.29f,7.15f);
+            }
+            if (possiblePilotRegions.get(2).contains(touchPos.x, touchPos.y) && pilot.rocketState == 0) {
+                System.out.println("rocket selected");
+                System.out.println(pilot.rocketState);
+                controller.pilotrocket();
+                System.out.println(pilot.engineState);
+                pilotDicePositions.get(selected).set(2.29f,7.15f);
+            }*/
+
+
+
+
+
+            //2.29f,7.15f
+            //2.29f,5.11f
+            //2.29f,3.68f
+            //2.29f,2.25f
+
+        }
+
+
+    }
+
+
+
+
+
+
+        public void setRegions() {
+            System.out.println("regions made");
+            pilotDiceRegions.clear();
+            for (int i = 0; i < pilot.diceValues.size(); i++) {
+                float diceY = 5.5f- (i * 1.4f); // Space between dice
+                Rectangle diceRegion = new Rectangle(-2.0f ,diceY, 0.7f, 0.7f);
+                pilotDiceRegions.add(diceRegion);
+
+            }
+        }
+
+
+
+
+    public void drawPilotdice(){
+        for (int i = 0; i < pilot.diceValues.size(); i++) {
+            int val = pilot.diceValues.get(i);
+            Sprite diceSprite = this.diceSprite[val - 1];
+            Vector2 position = pilotDicePositions.get(i);
+
+            diceSprite.setPosition(position.x, position.y);
+            diceSprite.setSize(0.6f, 0.6f);
+            diceSprite.draw(spriteBatch);
+
+        }
+
+
+
+    }
+
+
+    public void drawCopilotdice(){
+
+
+    }
+
+
+
+
+    public void draw(){
+        // Clear the screen
+
+        camera.zoom = 1.0f;
+        ScreenUtils.clear(0.2f, 0.2f, 0.25f, 1f);
+
+        if(turn) {
+            camera.position.x = Math.max(minCameraX, Math.min(maxCameraX-9f, camera.position.x));
+            camera.position.y = Math.max(minCameraY, Math.min(maxCameraY, camera.position.y));
+        }
+        else {
+            camera.position.x = Math.max(minCameraX+7f, Math.min(maxCameraX, camera.position.x));
+            camera.position.y = Math.max(minCameraY, Math.min(maxCameraY, camera.position.y));
+        }
+
+
+
+        camera.update();
+        viewport.apply();
+        spriteBatch.setProjectionMatrix(viewport.getCamera().combined);
+
+
+        spriteBatch.begin();
+        strip1sprite.draw(spriteBatch);
+        strip2sprite.draw(spriteBatch);
+        spriteBatch.draw(newboard1,2f,0f,7f,9f);
+spriteBatch.draw(pilotim,-5.7f, 2.1f,3f,3.5f);
+spriteBatch.draw(ptag,-3.1f,7.7f,3.1f,1.8f);
+        spriteBatch.draw(diceOne,4.15f,1.89f,0.6f,0.6f);
+        spriteBatch.draw(diceOne,5.22f,1.89f,0.6f,0.6f);
+        spriteBatch.draw(diceOne,6.29f,1.89f,0.6f,0.6f);
+/*
+        spriteBatch.draw(diceOne,4.15f,0.3f,0.6f,0.6f);
+        spriteBatch.draw(diceOne,5.22f,0.3f,0.6f,0.6f);
+        spriteBatch.draw(diceOne,6.29f,0.3f,0.6f,0.6f);
+
+*/
+
+      if(pilot.rollState==true){
+          drawPilotdice();
+      }
+
+        if(copilot.rollState==true){
+            drawCopilotdice();
+        }
+
+        spriteBatch.end();
+
+    }
+
+
+
+
+
+
+    @Override
+    public void dispose() {
+        // Dispose of the resources specific to this screen
+        spriteBatch.dispose();
+        newboard1.dispose();
+        strip_1.dispose();
+        strip_2.dispose();
+        cup.dispose();
+        //part.dispose();
+        diceOne.dispose();
+        diceTwo.dispose();
+        diceThree.dispose();
+        diceFour.dispose();
+        diceFive.dispose();
+        diceSix.dispose();
+    }
+
+
+
+
+
+
+
+
+
+
 
     @Override
     public void pause() {}
@@ -53,9 +456,4 @@ this.controller= controller;
     @Override
     public void hide() {}
 
-    @Override
-    public void dispose() {
-        // Dispose of the resources specific to this screen
-        batch.dispose();  // Dispose of the SpriteBatch
-    }
 }

@@ -7,7 +7,7 @@ public class Pilot extends Player {
     protected boolean[] wheelsState;
     protected boolean[] brakesState;
 
-    private int rocketState;
+    protected int rocketState;
 
     public Pilot() {
         super();
@@ -19,7 +19,7 @@ public class Pilot extends Player {
         this.orientationState = 0;
         this.engineState = 0;
         this.rocketState = 0;
-
+this.rollState=false;
         wheelsState = new boolean[]{false, false, false};
 
 
@@ -31,10 +31,12 @@ public class Pilot extends Player {
 
 
     public void makePilotValues() {
-        this.diceValues.clear();
+       if(this.rollState==false){ this.diceValues.clear();
         for(int i=0;i<4;i++){
             this.diceValues.add(dice.rolldice());
         }
+
+        this.rollState=true;}
     }
 
 
@@ -103,7 +105,7 @@ public class Pilot extends Player {
 
 
 
-    public void place_rocket (int field) {
+    public void place_rocket () {
         if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1 && rocketState==0) {
 
             rocketState=1;

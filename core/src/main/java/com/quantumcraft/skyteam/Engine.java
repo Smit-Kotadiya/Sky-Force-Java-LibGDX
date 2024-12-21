@@ -14,7 +14,7 @@ public class Engine {
         this.fields = new Field[2];
         this.wheels = wheels;
         this.flaps = flaps;
-        this.breaks = breaks;if(Value < wheels_piece) Speed = 0; return true;
+        this.breaks = breaks; //if(Value < wheels_piece) Speed = 0; return true;
         initialize();
     }
 
@@ -44,10 +44,10 @@ public class Engine {
         int flaps_piece = flaps.getCurrentPosition();
         int breaks_piece = breaks.getCurrentPosition();
 
-        if(isLastRound()){
+       /* if(isLastRound()){
             if(Value < breaks_piece) return true;
             return false;
-        }
+        }*/
         if(Value < wheels_piece){ Speed = 0; return true; }
         if(Value < flaps_piece){ Speed = 1; return true; }
         if(Value > flaps_piece){ Speed = 2; return true; }

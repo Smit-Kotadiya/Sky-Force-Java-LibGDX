@@ -19,8 +19,8 @@ public class Player{
     protected Dice dice;
 
     protected boolean[] coffee;
-    private boolean[] radio;
-
+    protected boolean[] radio;
+protected boolean rollState;
 
 
 
@@ -47,7 +47,6 @@ public class Player{
     public void place_orientation () {
 
         if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1 && orientationState==0) {
-            System.out.println(DiceSelected_index);
             orientationState=1;
             placedDice.set(DiceSelected_index, true);
             DiceSelected_index = -1;
@@ -68,9 +67,9 @@ public class Player{
         }
 
         public void place_coffee (int field) {
-            if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1 && coffee[field] == false) {
+            if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1 && this.coffee[field] == false) {
                 if( field <3 && field >= 0){
-                    coffee[field]=true;
+                    this.coffee[field]=true;
                 }
 
                 placedDice.set(DiceSelected_index, true);
@@ -80,8 +79,8 @@ public class Player{
 
 
             public void useCoffee(int field) {
-                if (coffee[field] == true) {
-                    coffee[field] = false;
+                if (this.coffee[field] == true) {
+                    this.coffee[field] = false;
                 }
             }
 
@@ -123,6 +122,10 @@ public class Player{
 
     public int getSelectedDice(){
         return this.DiceSelected_index;
+    }
+
+    public void resetAll(){    //after every round
+
     }
 
     }
