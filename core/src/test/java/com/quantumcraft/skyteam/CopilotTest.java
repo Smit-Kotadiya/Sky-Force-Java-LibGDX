@@ -41,7 +41,7 @@ public class CopilotTest {
         int index = 2;
 
         // Act
-        copilot.Select_CoPilotDices(index);
+        copilot.Select_CopilotDices(index);
 
         // Assert
         assertEquals(index, copilot.DiceSelected_index, "DiceSelected_index should be set to the selected index.");

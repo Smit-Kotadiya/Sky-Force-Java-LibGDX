@@ -31,7 +31,8 @@ this.rollState=false;
 
 
     public void makePilotValues() {
-       if(this.rollState==false){ this.diceValues.clear();
+       if(this.rollState==false){
+           this.diceValues.clear();
         for(int i=0;i<4;i++){
             this.diceValues.add(dice.rolldice());
         }
@@ -55,17 +56,22 @@ this.rollState=false;
             if (field == 0 && (this.diceValues.get(this.DiceSelected_index) == 1 || this.diceValues.get(this.DiceSelected_index) == 2))
             {
                 wheelsState[0] = true;
+                placedDice.set(this.DiceSelected_index, true);
+                this.DiceSelected_index = -1;
             }
             else if (field == 1 && (this.diceValues.get(this.DiceSelected_index) == 3 || this.diceValues.get(this.DiceSelected_index) == 4))
             {
             wheelsState[1] = true;
+                placedDice.set(this.DiceSelected_index, true);
+                this.DiceSelected_index = -1;
             }
             else if (field==2 && (this.diceValues.get(this.DiceSelected_index)==5 || this.diceValues.get(this.DiceSelected_index)==6))
             {
               wheelsState[2] = true;
+                placedDice.set(this.DiceSelected_index, true);
+                this.DiceSelected_index = -1;
            }
-            placedDice.set(this.DiceSelected_index, true);
-            this.DiceSelected_index = -1;
+
 
         }
     }
@@ -79,6 +85,8 @@ this.rollState=false;
             {
                 if (field == 0 ) {
                     brakesState[field]=true;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("wrong input");}
             }
 
@@ -86,6 +94,8 @@ this.rollState=false;
             {
                 if (field == 1 && brakesState[field-1] == true) {
                     brakesState[field] = true;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
             }
 
@@ -93,11 +103,12 @@ this.rollState=false;
             {
                 if (field == 2 &&  brakesState[field-1]==true) {
                     brakesState[field] = true;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
 
                 } else {System.out.println("mistake");}
             }
-            this.placedDice.set(this.DiceSelected_index, true);
-            this.DiceSelected_index = -1;
+
 
         }
 

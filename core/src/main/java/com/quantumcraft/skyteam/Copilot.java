@@ -9,7 +9,7 @@ import java.util.Arrays;
 public class Copilot extends Player {
      protected boolean[] flaps;
 protected ArrayList<Vector2> Flaps_PossiblePositions;
-    private boolean[] rocketState;
+    protected boolean[] rocketState;
 
     public Copilot(){
         super();
@@ -27,14 +27,16 @@ this.rollState=false;
 
 
     public void makeCoPilotValues() {
-        this.diceValues.clear();
+        if(this.rollState==false){
+            this.diceValues.clear();
         for(int i=0;i<4;i++){
             this.diceValues.add(dice.rolldice());
         }
         this.rollState=true;
+        }
     }
 
-    public void Select_CoPilotDices(int index) {
+    public void Select_CopilotDices(int index) {
         if (index < this.diceValues.size() && index >= 0) {
             this.DiceSelected_index = index;
         }
@@ -52,6 +54,8 @@ this.rollState=false;
             {
                 if (field == 0) {
                     flaps[field] = true;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("wrong input");}
             }
 
@@ -60,6 +64,8 @@ this.rollState=false;
                 if (field == 1  && flaps[field-1] == true) {
 
                     flaps[field] = true;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
             }
 
@@ -68,6 +74,8 @@ this.rollState=false;
                 if (field == 2 && flaps[field-1]==true) {
 
                     flaps[field] = true;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
 
             }
@@ -77,11 +85,12 @@ this.rollState=false;
                 if (field == 3 && flaps[field-1]==true) {
 
                     flaps[field] = true;
+                    this.placedDice.set(this.DiceSelected_index, true);
+                    this.DiceSelected_index = -1;
                 } else {System.out.println("mistake");}
 
             }
-            this.placedDice.set(this.DiceSelected_index, true);
-            this.DiceSelected_index = -1;
+
 
         }
 

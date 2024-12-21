@@ -24,6 +24,10 @@ private Copilot copilot;
         this.pilot = pilot;
     }
 
+    public void setCopilot(Copilot copilot) {
+        this.copilot = copilot;
+    }
+
 
     public void rollPilotDice() {
         if (pilot != null) {
@@ -35,33 +39,65 @@ private Copilot copilot;
 
 }
 
+    public void rollcopilotDice(){
+        copilot.makeCoPilotValues();
+
+    }
+
+
    public void selectPilotDices(int index){
         pilot.Select_PilotDices(index);
 
    }
 
-    public void rollCopilotDice(){
-        copilot.makeCoPilotValues();
+    public void selectCopilotDices(int index){
 
+        copilot.Select_CopilotDices(index);
     }
+
+
 
     public void pilotorientation(){
         pilot.place_orientation();
 
     }
 
+    public void copilotorientation(){
+        copilot.place_orientation();
+
+    }
+
+
     public void pilotengine(){
 
         pilot.place_engine();
     }
+
+
+    public void copilotengine(){
+
+        copilot.place_engine();
+    }
+
 
     public void pilotrocket(){
 
         pilot.place_rocket();
     }
 
+    public void copilotrocket(int field){
+
+        copilot.place_rocket(field);
+    }
+
+
+
     public void pilotwheels(int field){
         pilot.place_wheels(field);
+    }
+
+    public void copilotflaps(int field){
+        copilot.place_flaps(field);
     }
 
     public void pilotbrakes(int field){
