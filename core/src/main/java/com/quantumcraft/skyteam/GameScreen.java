@@ -89,6 +89,9 @@ public class GameScreen implements Screen {
     //  turn variable temporary;
     private boolean turn;
 
+    //reroll temporaray
+    private boolean replace;
+
 
     public GameScreen(Controller controller) {
 
@@ -196,8 +199,9 @@ public class GameScreen implements Screen {
 
 
 
-        turn = false;
+        turn = true;
         //initial pilot dice positions
+        replace= false;
 
 
         pilotDicePositions = new ArrayList<>(4);
@@ -268,17 +272,23 @@ if(turn==true) {
         // Check if the touch is inside any dice region
         for (int i = 0; i < pilotDiceRegions.size(); i++) {
             Rectangle diceRegion = pilotDiceRegions.get(i);
-            if (diceRegion.contains(touchPos.x, touchPos.y)) {
+            if (diceRegion != null && diceRegion.contains(touchPos.x, touchPos.y)) {
                 // Handle dice selection
-                controller.selectPilotDices(i);
-                System.out.println("Selected dice: " + pilot.diceValues.get(i));
-                System.out.println("selcted_pilotdice_index " + pilot.getSelectedDice());
+                if (replace == false) {
+                    controller.selectPilotDices(i);
+                    System.out.println("Selected dice: " + pilot.diceValues.get(i));
+                    System.out.println("selcted_pilotdice_index " + pilot.getSelectedDice());
 
-                // Set flag to prevent further touch handling
+                    // Set flag to prevent further touch handling
+                } else if (replace && pilot.placedDice.get(i) == false){
+           controller.addreroll(i);
+                }
             }
         }
+    }
 
-
+    if(Gdx.input.isKeyJustPressed(Input.Keys.N) && replace  ){
+        controller.reroll();
     }
 
     if (Gdx.input.justTouched() && pilot.DiceSelected_index != -1 && pilot.placedDice.get(pilot.DiceSelected_index) == false) {
@@ -290,24 +300,37 @@ if(turn==true) {
             System.out.println("orientation selected");
             System.out.println(pilot.orientationState);
             controller.pilotorientation();
+
             System.out.println(pilot.orientationState);
-            pilotDicePositions.get(selected).set(3.38f, 7.01f);
+            if(pilot.orientationState==1){
+                pilotDiceRegions.set(selected, null);
+            pilotDicePositions.get(selected).set(3.38f, 7.01f);}
+
+
         }
         if (possiblePilotRegions.get(1).contains(touchPos.x, touchPos.y) && pilot.engineState == 0) {
             System.out.println("engine selected");
             System.out.println(pilot.engineState);
             controller.pilotengine();
+
             System.out.println(pilot.engineState);
-            pilotDicePositions.get(selected).set(4.13f, 3.79f);
+            if(pilot.engineState==1){
+            pilotDiceRegions.set(selected, null);
+            pilotDicePositions.get(selected).set(4.13f, 3.79f);}
         }
+
         if (possiblePilotRegions.get(2).contains(touchPos.x, touchPos.y) && pilot.rocketState == 0) {
             System.out.println("rocket selected");
             System.out.println(pilot.rocketState);
 
 
             controller.pilotrocket();
+
+
             System.out.println(pilot.engineState);
-            pilotDicePositions.get(selected).set(2.29f, 7.15f);
+            if(pilot.rocketState==1){
+            pilotDiceRegions.set(selected, null);
+            pilotDicePositions.get(selected).set(2.29f, 7.15f);}
 
 
         }
@@ -317,8 +340,11 @@ if(turn==true) {
                 System.out.println("wheel" + i + " selected");
                 System.out.println(pilot.wheelsState[i]);
                 controller.pilotwheels(i);
+
                 System.out.println(pilot.wheelsState[i]);
                 if (pilot.wheelsState[i]) {
+                    pilotDiceRegions.set(selected, null);
+
                     pilotDicePositions.get(selected).set(2.29f, 5.11f - (i * 1.43f));
                 }
             }
@@ -329,8 +355,11 @@ if(turn==true) {
                 System.out.println("brake" + i + " selected");
                 System.out.println(pilot.brakesState[i]);
                 controller.pilotbrakes(i);
+
                 System.out.println(pilot.brakesState[i]);
                 if (pilot.brakesState[i]) {
+                    pilotDiceRegions.set(selected, null);
+
                     pilotDicePositions.get(selected).set(4.15f + (i * 1.07f), 1.89f);
                 }
             }
@@ -361,12 +390,12 @@ if(turn==true) {
                 // Check if the touch is inside any dice region
                 for (int i = 0; i < copilotDiceRegions.size(); i++) {
                     Rectangle diceRegion = copilotDiceRegions.get(i);
-                    if (diceRegion.contains(touchPos.x, touchPos.y)) {
+                    if (diceRegion!=null && diceRegion.contains(touchPos.x, touchPos.y)) {
                         // Handle dice selection
                         System.out.println("function called");
                         controller.selectCopilotDices(i);
                         System.out.println("Selected dice: " + copilot.diceValues.get(i));
-                        System.out.println("selcted_pilotdice_index " + copilot.getSelectedDice());
+                        System.out.println("selcted copilotdice_index " + copilot.getSelectedDice());
 
                         // Set flag to prevent further touch handling
                     }
@@ -385,13 +414,19 @@ if(turn==true) {
                     System.out.println("orientation selected");
                     System.out.println(copilot.orientationState);
                     controller.copilotorientation();
+
+
                     System.out.println(copilot.orientationState);
-                    copilotDicePositions.get(selected).set(7.03f,7.01f);
+                    if(copilot.orientationState==1){
+                    copilotDiceRegions.set(selected, null);
+                    copilotDicePositions.get(selected).set(7.03f,7.01f);}
                 }
                 if (possibleCopilotRegions.get(1).contains(touchPos.x, touchPos.y) && copilot.engineState == 0) {
                     System.out.println("engine selected");
                     System.out.println(copilot.engineState);
                     controller.copilotengine();
+                    copilotDiceRegions.set(selected, null);
+
                     System.out.println(copilot.engineState);
                     copilotDicePositions.get(selected).set(6.28f,3.79f);
                 }
@@ -403,8 +438,12 @@ if(turn==true) {
 
 
                     controller.copilotrocket(i);
+
+
                     System.out.println(copilot.rocketState[i]);
-                    copilotDicePositions.get(selected).set(8.13f, 8.12f - (i*0.97f)); //8.13f,7.15f
+                    if(copilot.rocketState[i]){
+                        copilotDiceRegions.set(selected, null);
+                    copilotDicePositions.get(selected).set(8.13f, 8.12f - (i*0.97f));} //8.13f,7.15f
 
                 }
                 }
@@ -415,8 +454,11 @@ if(turn==true) {
                     System.out.println("flaps" + i + " selected");
                     System.out.println(copilot.flaps[i]);
                     controller.copilotflaps(i);
+
+
                     System.out.println(copilot.flaps[i]);
                     if (copilot.flaps[i]) {
+                        copilotDiceRegions.set(selected, null);
                         copilotDicePositions.get(selected).set(8.13f, 5.11f - (i * 1.43f));
 
                     }

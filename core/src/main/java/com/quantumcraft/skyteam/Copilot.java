@@ -59,7 +59,7 @@ this.rollState=false;
                 } else {System.out.println("wrong input");}
             }
 
-            else if ( this.diceValues.get(this.DiceSelected_index) == 2 || this.diceValues.get(this.DiceSelected_index) == 3)
+            else if ((this.diceValues.get(this.DiceSelected_index) == 3) ||( this.diceValues.get(this.DiceSelected_index) == 2))
             {
                 if (field == 1  && flaps[field-1] == true) {
 
@@ -80,7 +80,7 @@ this.rollState=false;
 
             }
 
-            else if (  this.diceValues.get(this.DiceSelected_index) == 5 || this.diceValues.get(this.DiceSelected_index) == 6)
+            else if ( ( this.diceValues.get(this.DiceSelected_index) == 5) || (this.diceValues.get(this.DiceSelected_index) == 6))
             {
                 if (field == 3 && flaps[field-1]==true) {
 

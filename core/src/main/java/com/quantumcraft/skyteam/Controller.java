@@ -8,15 +8,18 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 
+import java.util.ArrayList;
+
 public class Controller {
 
     private GameScreen gameScreen;
 private Player player;
 private Pilot pilot;
 private Copilot copilot;
+protected ArrayList<Integer> indices;
     public Controller() {
 
-
+indices= new ArrayList<>();
     }
 
 
@@ -105,6 +108,16 @@ private Copilot copilot;
     }
 
 
+    public void addreroll(int index){
+        indices.add(index);
+        System.out.println("reroll added");
+    }
+
+    public void reroll(){
+        pilot.RerollState(indices);
+        System.out.println("reroll called");
+        indices.clear();
+    }
 
     // Handle game logic and inputs during the GameScreen
 //    public void handleGameInput() {

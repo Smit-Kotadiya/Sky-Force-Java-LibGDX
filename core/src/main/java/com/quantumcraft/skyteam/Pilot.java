@@ -19,7 +19,7 @@ public class Pilot extends Player {
         this.orientationState = 0;
         this.engineState = 0;
         this.rocketState = 0;
-this.rollState=false;
+       this.rollState=false;
         wheelsState = new boolean[]{false, false, false};
 
 
