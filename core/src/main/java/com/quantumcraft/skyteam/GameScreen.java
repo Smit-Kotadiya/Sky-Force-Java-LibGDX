@@ -199,7 +199,7 @@ public class GameScreen implements Screen {
 
 
 
-        turn = false;
+        turn = true;
         //initial pilot dice positions
         replace= false;
 
@@ -305,6 +305,7 @@ if(turn==true) {
             if(pilot.orientationState==1){
                 pilotDiceRegions.set(selected, null);
             pilotDicePositions.get(selected).set(3.38f, 7.01f);}
+            turn=false;
 
 
         }
@@ -316,7 +317,8 @@ if(turn==true) {
             System.out.println(pilot.engineState);
             if(pilot.engineState==1){
             pilotDiceRegions.set(selected, null);
-            pilotDicePositions.get(selected).set(4.13f, 3.79f);}
+            pilotDicePositions.get(selected).set(4.13f, 3.79f);
+            turn =false;}
         }
 
         if (possiblePilotRegions.get(2).contains(touchPos.x, touchPos.y) && pilot.rocketState == 0) {
@@ -330,7 +332,9 @@ if(turn==true) {
             System.out.println(pilot.engineState);
             if(pilot.rocketState==1){
             pilotDiceRegions.set(selected, null);
-            pilotDicePositions.get(selected).set(2.29f, 7.15f);}
+            pilotDicePositions.get(selected).set(2.29f, 7.15f);
+                turn =false;
+            }
 
 
         }
@@ -346,6 +350,7 @@ if(turn==true) {
                     pilotDiceRegions.set(selected, null);
 
                     pilotDicePositions.get(selected).set(2.29f, 5.11f - (i * 1.43f));
+                    turn =false;
                 }
             }
         }
@@ -361,6 +366,7 @@ if(turn==true) {
                     pilotDiceRegions.set(selected, null);
 
                     pilotDicePositions.get(selected).set(4.15f + (i * 1.07f), 1.89f);
+                    turn =false;
                 }
             }
         }
@@ -427,6 +433,7 @@ if(turn==true) {
                     if(copilot.orientationState==1){
                     copilotDiceRegions.set(selected, null);
                     copilotDicePositions.get(selected).set(7.03f,7.01f);}
+                    turn =true;
                 }
                 if (possibleCopilotRegions.get(1).contains(touchPos.x, touchPos.y) && copilot.engineState == 0) {
                     System.out.println("engine selected");
@@ -436,6 +443,8 @@ if(turn==true) {
 
                     System.out.println(copilot.engineState);
                     copilotDicePositions.get(selected).set(6.28f,3.79f);
+                    turn =true;
+
                 }
 
                 for (int i = 0; i < 2; i++) {
@@ -451,6 +460,7 @@ if(turn==true) {
                     if(copilot.rocketState[i]){
                         copilotDiceRegions.set(selected, null);
                     copilotDicePositions.get(selected).set(8.13f, 8.12f - (i*0.97f));} //8.13f,7.15f
+                    turn =true;
 
                 }
                 }
@@ -467,6 +477,7 @@ if(turn==true) {
                     if (copilot.flaps[i]) {
                         copilotDiceRegions.set(selected, null);
                         copilotDicePositions.get(selected).set(8.13f, 5.11f - (i * 1.43f));
+                        turn =true;
 
                     }
                 }
@@ -596,13 +607,13 @@ spriteBatch.draw(cotag,10.6f,7.7f,3.1f,1.8f);
 
 */
 
-      if(pilot.rollState==true){
-          drawPilotDice();
-      }
 
-        if(copilot.rollState==true){
+          drawPilotDice();
+
+
+
             drawCopilotDice();
-        }
+
 
         spriteBatch.end();
 
