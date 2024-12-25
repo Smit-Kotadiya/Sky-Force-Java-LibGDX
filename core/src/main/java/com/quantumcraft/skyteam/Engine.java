@@ -19,15 +19,15 @@ public class Engine {
     }
 
     private void initialize(){
-        fields[0] = new Field(1, 6, null, Role.PILOT);
-        fields[1] = new Field(1, 6, null, Role.COPILOT);
+        fields[0] = new Field(1, 6, null, true);
+        fields[1] = new Field(1, 6, null, false);
     }
 
     private boolean fieldsFilled(){
         return fields[0].isOccupied() && fields[1].isOccupied();
     }
 
-    public boolean placeDice(int fieldIndex, int diceValue, Role playerRole){
+    public boolean placeDice(int fieldIndex, int diceValue, Boolean playerRole){
         Field field = fields[fieldIndex];
 
         if(field.canPlaceDice(diceValue, playerRole)){

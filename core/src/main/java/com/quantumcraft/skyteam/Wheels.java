@@ -14,18 +14,24 @@ public class Wheels {
     }
 
     private void initializeFields(){
-        fields[0] = new Field(1, 2, new Switch(), Role.PILOT);
-        fields[1] = new Field(3, 4, new Switch(), Role.PILOT);
-        fields[2] = new Field(5, 6, new Switch(), Role.PILOT);
+        fields[0] = new Field(1, 2, new Switch(), true);
+        fields[1] = new Field(3, 4, new Switch(), true);
+        fields[2] = new Field(5, 6, new Switch(), true);
     }
 
-    public boolean placeDice(int fieldIndex, int diceValue, Role playerRole){
+    public boolean placeDice(int fieldIndex, int diceValue, Boolean playerRole){
         if (fieldIndex < 0 || fieldIndex >= fields.length) return false;
-
+        System.out.println("succesfullyrun wheels");
+        System.out.println(fieldIndex);
+        System.out.println(diceValue);
+        System.out.println(playerRole);
         Field field = fields[fieldIndex];
 
-        if (!field.isSwitchActive() && field.canPlaceDice(diceValue, playerRole)) {
+        if (field.isSwitchActive()==false /*&& field.canPlaceDice(diceValue, playerRole)*/) {
+            System.out.println("activate switch");
+
             field.activateSwitch();
+            System.out.println(field.isSwitchActive());
             field.setFieldDiceValue(diceValue);
             movePart();
             return true;
@@ -33,7 +39,10 @@ public class Wheels {
         return false;
     }
 
-    private void movePart(){ if(currentPosition < 3 && currentPosition+1 < flaps.getCurrentPosition()) currentPosition++; }
+    private void movePart(){ if(currentPosition < 3 /*&& currentPosition+1 < flaps.getCurrentPosition()*/){
+        System.out.println("movepart");
+        currentPosition++;}
+    }
 
     public int getCurrentPosition(){ return currentPosition; }
 

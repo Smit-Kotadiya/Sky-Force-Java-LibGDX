@@ -19,6 +19,7 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import org.w3c.dom.css.Rect;
 
 import java.util.ArrayList;
+import java.util.Vector;
 
 import static com.badlogic.gdx.scenes.scene2d.utils.TiledDrawable.draw;
 
@@ -27,7 +28,8 @@ public class GameScreen implements Screen {
     Player player;
     Pilot pilot;
     Copilot copilot;
-
+    Wheels wheels;
+Flaps flaps;
 
     public Texture pilotim;
     public Texture ptag;
@@ -47,6 +49,11 @@ public class GameScreen implements Screen {
     public Texture diceFour;
     public Texture diceFive;
     public Texture diceSix;
+    public Texture part;
+ public Texture mark3;
+ public Texture mark2;
+ public Texture mark1;
+
     private Texture[] diceTextures;
 
     //sprites for textures
@@ -61,6 +68,23 @@ public class GameScreen implements Screen {
     Sprite strip1sprite;
     Sprite strip2sprite;
     private Sprite[] diceSprite;
+
+     Sprite wheelswitch1;
+     Sprite   wheelswitch2;
+    Sprite wheelswitch3;
+    private Sprite[] wheelsprite;
+    private ArrayList<Vector2> wheelswitchposition;
+    Sprite mark3sprite;
+    private ArrayList<Vector2> mark3positions;
+
+    Sprite flapswitch1;
+    Sprite   flapswitch2;
+    Sprite flapswitch3;
+    Sprite flapswitch4;
+private Sprite[] flapsprite;
+    private ArrayList<Vector2> flapswitchposition;
+Sprite mark2sprite;
+
 
     FitViewport viewport;
     Sprite boardSprite;
@@ -107,10 +131,12 @@ public class GameScreen implements Screen {
         pilot = new Pilot();
         copilot = new Copilot();
         player = new Player();
-
+        wheels = new Wheels();
+        flaps = new Flaps();
         controller.setPilot(this.pilot);
         controller.setCopilot(this.copilot);
-
+        controller.setWheels(this.wheels);
+       controller.setFlaps(this.flaps);
         newboard1 = new Texture("newboard1.png");
 
         pilotim = new Texture("pilot.png");
@@ -143,8 +169,44 @@ public class GameScreen implements Screen {
         diceFour = new Texture("diceFour.png");
         diceFive = new Texture("diceFive.png");
         diceSix = new Texture("diceSix.png");
-
+        part = new Texture("part.png");
+        mark3 = new Texture("mark3.png");
+        mark2= new Texture("mark2.png");
         diceTextures = new Texture[]{diceOne, diceTwo, diceThree, diceFour, diceFive, diceSix};
+
+        wheelswitch1 = new Sprite(part);
+        wheelswitch2 = new Sprite(part);
+        wheelswitch3 = new Sprite(part);
+        wheelsprite = new Sprite[]{wheelswitch1, wheelswitch2, wheelswitch3};
+
+        flapswitch1 = new Sprite(part);
+        flapswitch2 = new Sprite(part);
+        flapswitch3 = new Sprite(part);
+        flapswitch4 = new Sprite(part);
+        flapsprite = new Sprite[]{flapswitch1, flapswitch2, flapswitch3, flapswitch4};
+
+        mark3sprite = new Sprite(mark3);
+        mark3sprite.setPosition(4.11f, 4.83f);
+        mark3sprite.setSize(0.25f, 0.4f);
+        mark3sprite.setOrigin(mark3sprite.getWidth() / 2, mark3sprite.getHeight() / 2);
+        mark3sprite.setRotation(-40);
+
+//4.11f, 4.83f //amgle -40
+//4.6f, 4.55f // -25
+//5.1f, 4.43f// -13
+// 5.7f, 4.45f //9
+
+        mark2sprite= new Sprite(mark2);
+        mark2sprite.setPosition(6.2f,4.58f);
+        mark2sprite.setSize(0.25f,0.4f);
+        mark2sprite.setOrigin(mark2sprite.getWidth() / 2, mark2sprite.getHeight() / 2);
+        mark2sprite.setRotation(27);
+
+        //6.2f,4.58f   27
+        //6.7f,4.87f   36
+       // 7.1f,5.26f  50
+        //7.29f,5.75f 69
+        //7.37f,6.27f  87
 
         dice1sprite = new Sprite(diceOne);
         dice2sprite = new Sprite(diceTwo);
@@ -169,39 +231,35 @@ public class GameScreen implements Screen {
         copilotDiceRegions = new ArrayList<Rectangle>(4);
 
 
-        possiblePilotRegions= new ArrayList<Rectangle>();
-        possiblePilotRegions.add(new Rectangle(3.38f,7.01f,0.7f,0.7f));  //index 0 for orientation
-        possiblePilotRegions.add(new Rectangle(4.13f,3.79f,0.7f,0.7f));  // index 1 for engine
+        possiblePilotRegions = new ArrayList<Rectangle>();
+        possiblePilotRegions.add(new Rectangle(3.38f, 7.01f, 0.7f, 0.7f));  //index 0 for orientation
+        possiblePilotRegions.add(new Rectangle(4.13f, 3.79f, 0.7f, 0.7f));  // index 1 for engine
 
-        possiblePilotRegions.add(new Rectangle(2.29f,7.15f,0.7f,0.7f));  // index 2 for rocket
+        possiblePilotRegions.add(new Rectangle(2.29f, 7.15f, 0.7f, 0.7f));  // index 2 for rocket
 
-        possiblePilotRegions.add(new Rectangle(2.29f,5.11f,0.7f,0.7f));  // index 3 for wheel1
-        possiblePilotRegions.add(new Rectangle(2.29f,3.68f,0.7f,0.7f));  // index 2 for wheel2
-        possiblePilotRegions.add(new Rectangle(2.29f,2.25f,0.7f,0.7f));  // index 2 for wheel3
+        possiblePilotRegions.add(new Rectangle(2.29f, 5.11f, 0.7f, 0.7f));  // index 3 for wheel1
+        possiblePilotRegions.add(new Rectangle(2.29f, 3.68f, 0.7f, 0.7f));  // index 2 for wheel2
+        possiblePilotRegions.add(new Rectangle(2.29f, 2.25f, 0.7f, 0.7f));  // index 2 for wheel3
 
-        possiblePilotRegions.add(new Rectangle(4.15f,1.89f,0.7f,0.7f));  // index 2 for brake1
-        possiblePilotRegions.add(new Rectangle(5.22f,1.89f,0.7f,0.7f));  // index 2 for brake2
-        possiblePilotRegions.add(new Rectangle(6.29f,1.89f,0.7f,0.7f));  // index 2 for brake3
-
-
-        possibleCopilotRegions= new ArrayList<Rectangle>();
-        possibleCopilotRegions.add(new Rectangle(7.03f,7.01f,0.7f,0.7f));  //index 0 for orientation
-        possibleCopilotRegions.add(new Rectangle(6.28f,3.79f,0.7f,0.7f));  // index 1 for engine
-        possibleCopilotRegions.add(new Rectangle(8.13f,8.12f,0.7f,0.7f));  // index 2 for rocket1
-        possibleCopilotRegions.add(new Rectangle(8.13f,7.15f,0.7f,0.7f));  // index 3 for rocket2
-        possibleCopilotRegions.add(new Rectangle(8.13f,5.11f,0.7f,0.7f));  // index 4 for flap1
-        possibleCopilotRegions.add(new Rectangle(8.13f,3.68f,0.7f,0.7f));  // index 5 for flap2
-        possibleCopilotRegions.add(new Rectangle(8.13f,2.25f,0.7f,0.7f));  // index 6 for flap3
-        possibleCopilotRegions.add(new Rectangle(8.13f,0.81f,0.7f,0.7f));  // index 7 for flap4
+        possiblePilotRegions.add(new Rectangle(4.15f, 1.89f, 0.7f, 0.7f));  // index 2 for brake1
+        possiblePilotRegions.add(new Rectangle(5.22f, 1.89f, 0.7f, 0.7f));  // index 2 for brake2
+        possiblePilotRegions.add(new Rectangle(6.29f, 1.89f, 0.7f, 0.7f));  // index 2 for brake3
 
 
-
-
+        possibleCopilotRegions = new ArrayList<Rectangle>();
+        possibleCopilotRegions.add(new Rectangle(7.03f, 7.01f, 0.7f, 0.7f));  //index 0 for orientation
+        possibleCopilotRegions.add(new Rectangle(6.28f, 3.79f, 0.7f, 0.7f));  // index 1 for engine
+        possibleCopilotRegions.add(new Rectangle(8.13f, 8.12f, 0.7f, 0.7f));  // index 2 for rocket1
+        possibleCopilotRegions.add(new Rectangle(8.13f, 7.15f, 0.7f, 0.7f));  // index 3 for rocket2
+        possibleCopilotRegions.add(new Rectangle(8.13f, 5.11f, 0.7f, 0.7f));  // index 4 for flap1
+        possibleCopilotRegions.add(new Rectangle(8.13f, 3.68f, 0.7f, 0.7f));  // index 5 for flap2
+        possibleCopilotRegions.add(new Rectangle(8.13f, 2.25f, 0.7f, 0.7f));  // index 6 for flap3
+        possibleCopilotRegions.add(new Rectangle(8.13f, 0.81f, 0.7f, 0.7f));  // index 7 for flap4
 
 
         turn = true;
         //initial pilot dice positions
-        replace= false;
+        replace = false;
 
 
         pilotDicePositions = new ArrayList<>(4);
@@ -212,12 +270,21 @@ public class GameScreen implements Screen {
         }
 
         //initial copilot dice positions
-          copilotDicePositions= new ArrayList<>(4);
+        copilotDicePositions = new ArrayList<>(4);
         for (int i = 0; i < 4; i++) {
             copilotDicePositions.add(new Vector2(11.8f, 5.5f - (i * 1.4f))); // Example default positions
         }
 
+        wheelswitchposition = new ArrayList<>(3);
+        for (int i = 0; i < 3; i++) {
+            wheelswitchposition.add(new Vector2(2.53f, 4.52f - (i * 1.42f)));
+        }
 
+        flapswitchposition = new ArrayList<>(4);
+        for (int i = 0; i < 4; i++) {
+            flapswitchposition.add(new Vector2(8.4f, 4.54f - (i * 1.43f)));
+
+        }
     }
 
 
@@ -344,12 +411,30 @@ if(turn==true) {
                 System.out.println("wheel" + i + " selected");
                 System.out.println(pilot.wheelsState[i]);
                 controller.pilotwheels(i);
-
                 System.out.println(pilot.wheelsState[i]);
-                if (pilot.wheelsState[i]) {
-                    pilotDiceRegions.set(selected, null);
 
+
+
+                if (pilot.wheelsState[i]) {
+                    controller.partwheels(i,pilot.diceValues.get(selected),turn);
+                    pilotDiceRegions.set(selected, null);
                     pilotDicePositions.get(selected).set(2.29f, 5.11f - (i * 1.43f));
+                    Vector2 position= wheelswitchposition.get(i);
+                    wheelswitchposition.get(i).set(position.x-0.3f,position.y);
+                    if(wheels.getCurrentPosition()==1){
+                        mark3sprite.setPosition(4.6f,4.55f);
+                        mark3sprite.setRotation(-25);
+                    }
+                    if(wheels.getCurrentPosition()==2){
+                        mark3sprite.setPosition(5.1f,4.43f);
+                        mark3sprite.setRotation(-13);
+                    }
+
+                    if(wheels.getCurrentPosition()==3){
+                        mark3sprite.setPosition(5.7f,4.45f);
+                        mark3sprite.setRotation(9);
+                    }
+
                     turn =false;
                 }
             }
@@ -475,6 +560,26 @@ if(turn==true) {
 
                     System.out.println(copilot.flaps[i]);
                     if (copilot.flaps[i]) {
+                        controller.partflaps(i,copilot.diceValues.get(selected),false);
+                        Vector2 position= flapswitchposition.get(i);
+                        flapswitchposition.get(i).set(position.x-0.3f,position.y);
+                        if(flaps.getCurrentPosition()==1){
+                            mark2sprite.setPosition(6.7f,4.87f);
+                            mark2sprite.setRotation(36);
+                        }
+                        if(flaps.getCurrentPosition()==2){
+                            mark2sprite.setPosition(7.1f,5.26f);
+                            mark2sprite.setRotation(50);
+                        }
+                        if(flaps.getCurrentPosition()==3){
+                            mark2sprite.setPosition(7.29f,5.75f);
+                            mark2sprite.setRotation(69);
+                        }
+                        if(flaps.getCurrentPosition()==4){
+                            mark2sprite.setPosition(7.37f,6.27f);
+                            mark2sprite.setRotation(87);
+                        }
+
                         copilotDiceRegions.set(selected, null);
                         copilotDicePositions.get(selected).set(8.13f, 5.11f - (i * 1.43f));
                         turn =true;
@@ -552,8 +657,29 @@ if(turn==true) {
             }
         }
 
+        public void drawwheelswitch(){
+        for(int i=0;i<wheelswitchposition.size();i++){
+            Sprite sprite=this.wheelsprite[i];
+            sprite.setSize(0.4f,0.4f);
+            Vector2 position= wheelswitchposition.get(i);
+            sprite.setPosition(position.x,position.y);
+            sprite.draw(spriteBatch);
+
+        }
+
+        }
 
 
+    public void drawflapswitch(){
+        for(int i=0;i<flapswitchposition.size();i++){
+            Sprite sprite=this.flapsprite[i];
+            sprite.setSize(0.4f,0.4f);
+            Vector2 position= flapswitchposition.get(i);
+            sprite.setPosition(position.x,position.y);
+            sprite.draw(spriteBatch);
+        }
+
+    }
 
 
 
@@ -593,17 +719,16 @@ spriteBatch.draw(ptag,-3.1f,7.7f,3.1f,1.8f);
 spriteBatch.draw(copilotim,13.3f, 2.1f,3f,3.5f);
 spriteBatch.draw(cotag,10.6f,7.7f,3.1f,1.8f);
 
-/*
+drawwheelswitch();
+drawflapswitch();
+mark3sprite.draw(spriteBatch);
+mark2sprite.draw(spriteBatch);
 
-
-2.29f,5.11f,0.7f,0.7f));  // index 3 for wheel1
-2.29f,3.68f,0.7f,0.7f));  // index 2 for wheel2
-2.29f,2.25f,0.7f,0.7f));  // index 2 for wheel3
-
-
-        spriteBatch.draw(diceOne,4.15f,0.3f,0.6f,0.6f);
+/*        spriteBatch.draw(diceOne,4.15f,0.3f,0.6f,0.6f);
         spriteBatch.draw(diceOne,5.22f,0.3f,0.6f,0.6f);
         spriteBatch.draw(diceOne,6.29f,0.3f,0.6f,0.6f);
+
+4.52f- (i*1.42f
 
 */
 

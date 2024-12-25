@@ -16,7 +16,14 @@ public class Controller {
 private Player player;
 private Pilot pilot;
 private Copilot copilot;
+private Wheels wheels;
+private Engine engine;
+private Flaps flaps;
+
+
+
 protected ArrayList<Integer> indices;
+
     public Controller() {
 
 indices= new ArrayList<>();
@@ -30,6 +37,10 @@ indices= new ArrayList<>();
     public void setCopilot(Copilot copilot) {
         this.copilot = copilot;
     }
+    public void setWheels(Wheels wheels) {
+        this.wheels = wheels;
+    }
+   public void setFlaps(Flaps flaps){  this.flaps=flaps; }
 
 
     public void rollPilotDice() {
@@ -124,6 +135,32 @@ indices= new ArrayList<>();
         System.out.println("reroll called");
         indices.clear();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+    public void partwheels(int field, int value, Boolean role){
+
+        wheels.placeDice(field,value,role);
+
+    }
+
+    public void partflaps(int field,int value, Boolean role){
+
+        flaps.placeDice(field,value,role);
+        System.out.println("flapin controller");
+    }
+
+
+
 
     // Handle game logic and inputs during the GameScreen
 //    public void handleGameInput() {

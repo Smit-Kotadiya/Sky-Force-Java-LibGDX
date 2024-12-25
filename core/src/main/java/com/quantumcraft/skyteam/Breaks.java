@@ -12,12 +12,12 @@ public class Breaks {
     }
 
     private void initializeFields(){
-        fields[0] = new Field(2, 2, new Switch(), Role.PILOT);
-        fields[1] = new Field(4, 4, new Switch(), Role.PILOT);
-        fields[2] = new Field(6, 6, new Switch(), Role.PILOT);
+        fields[0] = new Field(2, 2, new Switch(), true);
+        fields[1] = new Field(4, 4, new Switch(), true);
+        fields[2] = new Field(6, 6, new Switch(), true);
     }
 
-    public boolean placeDice(int fieldIndex, int diceValue, Role playerRole) {
+    public boolean placeDice(int fieldIndex, int diceValue, Boolean playerRole) {
         if (fieldIndex < 0 || fieldIndex >= fields.length) return false;
 
         Field field = fields[fieldIndex];

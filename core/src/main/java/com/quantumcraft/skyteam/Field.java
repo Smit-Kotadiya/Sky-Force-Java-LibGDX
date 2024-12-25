@@ -4,9 +4,9 @@ public class Field {
     private int minDiceValue, maxDiceValue;
     private Integer diceValue;
     private Switch fieldSwitch;
-    private Role role;
+    private Boolean role;
 
-    public Field(int minValue, int maxValue, Switch fieldSwitch, Role role) {
+    public Field(int minValue, int maxValue, Switch fieldSwitch, Boolean role) {
         this.minDiceValue = minValue;
         this.maxDiceValue = maxValue;
         this.diceValue = null;
@@ -14,7 +14,7 @@ public class Field {
         this.role = role;
     }
 
-    public boolean canPlaceDice(int diceValue, Role playerRole) {
+    public boolean canPlaceDice(int diceValue, Boolean playerRole) {
         return diceValue >= minDiceValue && diceValue <= maxDiceValue && playerRole == role && !isOccupied();
     }
 
@@ -30,7 +30,7 @@ public class Field {
 
     public Switch getSwitch(){ return fieldSwitch; }
 
-    public Role getRole(){ return role; }
+    public Boolean getRole(){ return role; }
 
     public boolean isSwitchActive(){ return this.fieldSwitch.isActive(); }
 
