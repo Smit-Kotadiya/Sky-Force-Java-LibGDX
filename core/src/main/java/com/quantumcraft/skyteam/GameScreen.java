@@ -199,7 +199,7 @@ public class GameScreen implements Screen {
 
 
 
-        turn = true;
+        turn = false;
         //initial pilot dice positions
         replace= false;
 
@@ -391,17 +391,24 @@ if(turn==true) {
                 for (int i = 0; i < copilotDiceRegions.size(); i++) {
                     Rectangle diceRegion = copilotDiceRegions.get(i);
                     if (diceRegion!=null && diceRegion.contains(touchPos.x, touchPos.y)) {
-                        // Handle dice selection
-                        System.out.println("function called");
-                        controller.selectCopilotDices(i);
-                        System.out.println("Selected dice: " + copilot.diceValues.get(i));
-                        System.out.println("selcted copilotdice_index " + copilot.getSelectedDice());
+                        if (replace == false) {
+                            controller.selectCopilotDices(i);
+                            System.out.println("Selected dice: " + copilot.diceValues.get(i));
+                            System.out.println("selcted_copilotdice_index " + copilot.getSelectedDice());
 
-                        // Set flag to prevent further touch handling
+                            // Set flag to prevent further touch handling
+                        } else if (replace && copilot.placedDice.get(i) == false){
+                            controller.addreroll(i);
+                        }
                     }
                 }
 
 
+            }
+
+
+            if(Gdx.input.isKeyJustPressed(Input.Keys.N) && replace){
+                controller.creroll();
             }
 
 

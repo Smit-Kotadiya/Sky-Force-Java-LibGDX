@@ -119,6 +119,12 @@ indices= new ArrayList<>();
         indices.clear();
     }
 
+    public void creroll(){
+        copilot.RerollState(indices);
+        System.out.println("reroll called");
+        indices.clear();
+    }
+
     // Handle game logic and inputs during the GameScreen
 //    public void handleGameInput() {
         // Example: Handle pause input (like pressing the 'P' key to pause the game)
