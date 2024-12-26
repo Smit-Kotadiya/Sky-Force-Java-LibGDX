@@ -19,7 +19,7 @@ private Copilot copilot;
 private Wheels wheels;
 private Engine engine;
 private Flaps flaps;
-
+private Breaks breaks;
 
 
 protected ArrayList<Integer> indices;
@@ -41,7 +41,7 @@ indices= new ArrayList<>();
         this.wheels = wheels;
     }
    public void setFlaps(Flaps flaps){  this.flaps=flaps; }
-
+public void setBreaks(Breaks breaks){  this.breaks=breaks;}
 
     public void rollPilotDice() {
         if (pilot != null) {
@@ -157,6 +157,12 @@ indices= new ArrayList<>();
 
         flaps.placeDice(field,value,role);
         System.out.println("flapin controller");
+    }
+
+    public void partbreaks(int field,int value, Boolean role){
+
+        breaks.placeDice(field,value,role);
+        System.out.println("breaks in controller");
     }
 
 

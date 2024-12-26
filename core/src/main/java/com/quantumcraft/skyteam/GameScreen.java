@@ -30,6 +30,7 @@ public class GameScreen implements Screen {
     Copilot copilot;
     Wheels wheels;
 Flaps flaps;
+Breaks breaks;
 
     public Texture pilotim;
     public Texture ptag;
@@ -85,6 +86,14 @@ private Sprite[] flapsprite;
     private ArrayList<Vector2> flapswitchposition;
 Sprite mark2sprite;
 
+    Sprite breakswitch1;
+    Sprite breakswitch2;
+    Sprite breakswitch3;
+    Sprite breakswitch4;
+    private Sprite[] breaksprite;
+    private ArrayList<Vector2> breakswitchposition;
+    Sprite mark1sprite;
+
 
     FitViewport viewport;
     Sprite boardSprite;
@@ -133,10 +142,13 @@ Sprite mark2sprite;
         player = new Player();
         wheels = new Wheels();
         flaps = new Flaps();
+        breaks=new Breaks();
         controller.setPilot(this.pilot);
         controller.setCopilot(this.copilot);
         controller.setWheels(this.wheels);
        controller.setFlaps(this.flaps);
+       controller.setBreaks(this.breaks);
+
         newboard1 = new Texture("newboard1.png");
 
         pilotim = new Texture("pilot.png");
@@ -172,6 +184,7 @@ Sprite mark2sprite;
         part = new Texture("part.png");
         mark3 = new Texture("mark3.png");
         mark2= new Texture("mark2.png");
+        mark1= new Texture("mark1.png");
         diceTextures = new Texture[]{diceOne, diceTwo, diceThree, diceFour, diceFive, diceSix};
 
         wheelswitch1 = new Sprite(part);
@@ -207,6 +220,21 @@ Sprite mark2sprite;
        // 7.1f,5.26f  50
         //7.29f,5.75f 69
         //7.37f,6.27f  87
+        breakswitch1 = new Sprite(part);
+        breakswitch2 = new Sprite(part);
+        breakswitch3 = new Sprite(part);
+        breaksprite = new Sprite[]{breakswitch1, breakswitch2, breakswitch3};
+
+        mark1sprite= new Sprite(mark1);
+        mark1sprite.setPosition(4.12f,3.10f);
+        mark1sprite.setSize(0.25f,0.4f);
+        mark1sprite.setOrigin(mark2sprite.getWidth() / 2, mark2sprite.getHeight() / 2);
+        mark1sprite.setRotation(-40);
+
+        //4.12f,3.10f -40
+        //4.6f,2.8f   -27
+        //5.72f,2.69f  12
+        //6.71f,3.14f  45
 
         dice1sprite = new Sprite(diceOne);
         dice2sprite = new Sprite(diceTwo);
@@ -284,6 +312,11 @@ Sprite mark2sprite;
         for (int i = 0; i < 4; i++) {
             flapswitchposition.add(new Vector2(8.4f, 4.54f - (i * 1.43f)));
 
+        }
+
+        breakswitchposition = new ArrayList<>(4);
+        for (int i = 0; i < 3; i++) {
+            breakswitchposition.add(new Vector2(4.41f +(i*1.06f), 1.33f));
         }
     }
 
@@ -448,12 +481,33 @@ if(turn==true) {
 
                 System.out.println(pilot.brakesState[i]);
                 if (pilot.brakesState[i]) {
-                    pilotDiceRegions.set(selected, null);
+                    controller.partbreaks(i,pilot.diceValues.get(selected),turn);
 
+                    pilotDiceRegions.set(selected, null);
                     pilotDicePositions.get(selected).set(4.15f + (i * 1.07f), 1.89f);
+
+                    Vector2 position= breakswitchposition.get(i);
+                    breakswitchposition.get(i).set(position.x-0.3f,position.y);
+                    if(breaks.getCurrentPosition()==1){
+                        mark1sprite.setPosition(4.6f,2.8f);
+                        mark1sprite.setRotation(-27);
+                    }
+                    if(breaks.getCurrentPosition()==2){
+                        mark1sprite.setPosition(5.72f,2.69f);
+                        mark1sprite.setRotation(12);
+                    }
+                    if(breaks.getCurrentPosition()==3){
+                        mark1sprite.setPosition(6.71f,3.14f);
+                        mark1sprite.setRotation(45);
+                    }
+
+
                     turn =false;
                 }
-            }
+            }  //4.12f,3.10f -40
+            //4.6f,2.8f   -27
+            //5.72f,2.69f  12
+            //6.71f,3.14f  45
         }
 
 
@@ -682,6 +736,18 @@ if(turn==true) {
     }
 
 
+    public void drawbreakswitch(){
+        for(int i=0;i<breakswitchposition.size();i++){
+            Sprite sprite=this.breaksprite[i];
+            sprite.setSize(0.4f,0.4f);
+            Vector2 position= breakswitchposition.get(i);
+            sprite.setPosition(position.x,position.y);
+            sprite.draw(spriteBatch);
+        }
+
+    }
+
+
 
 
 
@@ -721,9 +787,15 @@ spriteBatch.draw(cotag,10.6f,7.7f,3.1f,1.8f);
 
 drawwheelswitch();
 drawflapswitch();
+drawbreakswitch();
 mark3sprite.draw(spriteBatch);
 mark2sprite.draw(spriteBatch);
+mark1sprite.draw(spriteBatch);
 
+        /*spriteBatch.draw(part,4.41f,1.33f,0.4f,0.4f);
+        spriteBatch.draw(part,5.47f,1.33f,0.4f,0.4f);
+        spriteBatch.draw(part,6.53f,1.33f,0.4f,0.4f);
+*/
 /*        spriteBatch.draw(diceOne,4.15f,0.3f,0.6f,0.6f);
         spriteBatch.draw(diceOne,5.22f,0.3f,0.6f,0.6f);
         spriteBatch.draw(diceOne,6.29f,0.3f,0.6f,0.6f);
