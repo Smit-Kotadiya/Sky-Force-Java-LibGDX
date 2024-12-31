@@ -20,7 +20,7 @@ private Wheels wheels;
 private Engine engine;
 private Flaps flaps;
 private Breaks breaks;
-
+private Coffee coffee;
 
 protected ArrayList<Integer> indices;
 
@@ -29,6 +29,9 @@ protected ArrayList<Integer> indices;
 indices= new ArrayList<>();
     }
 
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
 
     public void setPilot(Pilot pilot) {
         this.pilot = pilot;
@@ -42,6 +45,12 @@ indices= new ArrayList<>();
     }
    public void setFlaps(Flaps flaps){  this.flaps=flaps; }
 public void setBreaks(Breaks breaks){  this.breaks=breaks;}
+    public void setEngine(Engine engine) {
+        this.engine = engine;
+    }
+    public void setCoffee(Coffee coffee) {
+        this.coffee = coffee;
+    }
 
     public void rollPilotDice() {
         if (pilot != null) {
@@ -104,6 +113,13 @@ public void setBreaks(Breaks breaks){  this.breaks=breaks;}
         copilot.place_rocket(field);
     }
 
+    public void pilotsetcoffee(int field){
+        pilot.pilotPlacesCoffee(field);
+    }
+
+    public void copilotsetcoffee(int field){
+        copilot.copilotPlacesCoffee(field);
+    }
 
 
     public void pilotwheels(int field){
@@ -166,7 +182,36 @@ public void setBreaks(Breaks breaks){  this.breaks=breaks;}
     }
 
 
+    public void partengine(int field,int value, Boolean role){
 
+        engine.placeDice(field,value,role);
+        System.out.println("engine in controller");
+    }
+
+    public void pilotUseCoffee( int diceindex,boolean risefall) {
+        if (risefall) {
+            pilot.useCoffeeRise(diceindex);
+        }else{
+            pilot.useCoffeeFall(diceindex);
+        }
+
+    }
+
+    public void copilotUseCoffee( int diceindex,boolean risefall) {
+        if (risefall) {
+            copilot.useCoffeeRise(diceindex);
+        } else {
+copilot.useCoffeeFall(diceindex);
+        }
+    }
+
+    public void partcoffeeset(int index, int dicevalue){
+        coffee.placeDiceOnField(index,dicevalue);
+    }
+
+    public void setcoffeeuse(int dicevalue,boolean val){
+        coffee.useCoffee(dicevalue,val);
+    }
 
     // Handle game logic and inputs during the GameScreen
 //    public void handleGameInput() {

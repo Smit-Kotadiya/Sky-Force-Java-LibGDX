@@ -7,7 +7,7 @@ public class Wheels {
     private Flaps flaps;
 
     public Wheels(){
-        this.currentPosition = 0;
+        this.currentPosition = 5;
         this.fields = new Field[3];
         this.flaps = flaps;
         initializeFields();
@@ -39,7 +39,7 @@ public class Wheels {
         return false;
     }
 
-    private void movePart(){ if(currentPosition < 3 /*&& currentPosition+1 < flaps.getCurrentPosition()*/){
+    private void movePart(){ if(currentPosition < 9 /*&& currentPosition+1 < flaps.getCurrentPosition()*/){
         System.out.println("movepart");
         currentPosition++;}
     }

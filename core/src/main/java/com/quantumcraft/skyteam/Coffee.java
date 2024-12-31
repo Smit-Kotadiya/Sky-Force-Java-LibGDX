@@ -26,21 +26,23 @@ public class Coffee {
 
     public boolean placeDiceOnField(int fieldIndex, int diceValue) {
         if (fieldIndex < 0 || fieldIndex >= fields.length) return false;
-
+        System.out.println("place dice in coffee");
         Field field = fields[fieldIndex];
 
-        if (field.canPlaceDice(diceValue, null)) {
+      //  if (field.canPlaceDice(diceValue, null)) {
+            System.out.println("activate slots in can place");
             activateCoffee();
             field.setFieldDiceValue(diceValue);
             return true;
-        }
-        return false;
+        //}
+        //return false;
     }
 
     public boolean activateCoffee(){
         for(int i = 0; i < coffeeSlots.length; i++){
             if(!coffeeSlots[i]){
                 coffeeSlots[i] = true;
+                System.out.println("activated");
                 return true;
             }
         }
@@ -49,7 +51,9 @@ public class Coffee {
 
     public int useCoffee(int diceValue, boolean increase){
         if(diceValue == 1 && !increase || diceValue == 6 && increase) return -1;
-
+        System.out.println("usecoffee in coffee");
+        System.out.println("dice vlauein coffee"+ diceValue);
+        System.out.println(increase);
         if(coffeeSlots[0]){
             for(int i = 2; i >= 0; i--){
                 if(coffeeSlots[i]){

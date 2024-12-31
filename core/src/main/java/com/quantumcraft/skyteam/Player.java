@@ -18,7 +18,8 @@ public class Player{
 
     protected Dice dice;
 
-    protected boolean[] coffee;
+    protected static boolean[] coffee = new boolean[]{false,false,false};
+    protected static boolean coffeestate= false;
     protected boolean[] radio;
 protected boolean rollState;
 
@@ -26,7 +27,6 @@ protected boolean rollState;
 
     public Player() {
 
-        this.coffee=new boolean[]{false,false,false};
         this.radio=new boolean[]{false,false};
         dice= new Dice();
 
@@ -70,19 +70,31 @@ protected boolean rollState;
             if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1 && this.coffee[field] == false) {
                 if( field <3 && field >= 0){
                     this.coffee[field]=true;
+                    placedDice.set(DiceSelected_index, true);
+                    DiceSelected_index = -1;
                 }
 
-                placedDice.set(DiceSelected_index, true);
-                DiceSelected_index = -1;
+
             }
             }
 
 
-            public void useCoffee(int field) {
-                if (this.coffee[field] == true) {
-                    this.coffee[field] = false;
-                }
+            public void useCoffeeRise(int index) {
+              if (coffeestate && diceValues.get(index)<6) {
+                  diceValues.set(index,(diceValues.get(index)+1)); // Reroll the die
+                  this.coffeestate=false;
+              }
             }
+
+    public void useCoffeeFall(int index) {
+        if (coffeestate && diceValues.get(index)>1) {
+            diceValues.set(index,(diceValues.get(index)-1)); // Reroll the die
+            this.coffeestate=false;
+        }
+        }
+
+
+
 
 
     public void RerollState(ArrayList<Integer> indices) {

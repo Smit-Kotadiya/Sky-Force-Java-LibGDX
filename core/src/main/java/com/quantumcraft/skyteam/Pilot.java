@@ -126,6 +126,12 @@ public class Pilot extends Player {
         }
     }
 
+    public void pilotPlacesCoffee(int field) {
+        System.out.println("Pilot is placing coffee on field: " + field);
+        place_coffee(field); // Call the inherited method from Player
+    }
+
+
 
 
 

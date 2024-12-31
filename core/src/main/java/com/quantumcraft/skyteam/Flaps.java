@@ -5,7 +5,7 @@ public class Flaps {
     private Field[] fields;
 
     public Flaps() {
-        this.currentPosition = 0;
+        this.currentPosition = 9;
         this.fields = new Field[4];
         initializeFields();
     }
@@ -33,7 +33,7 @@ public class Flaps {
         return false;
     }
 
-    private void movePart(){ if (currentPosition < 4) currentPosition++; }
+    private void movePart(){ if (currentPosition < 14) currentPosition++; }
 
     public int getCurrentPosition(){ return currentPosition; }
 

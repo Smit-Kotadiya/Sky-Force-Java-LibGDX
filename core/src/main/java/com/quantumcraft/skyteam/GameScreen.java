@@ -31,7 +31,8 @@ public class GameScreen implements Screen {
     Wheels wheels;
 Flaps flaps;
 Breaks breaks;
-
+Engine engine;
+Coffee coffee;
     public Texture pilotim;
     public Texture ptag;
     public Texture copilotim;
@@ -58,6 +59,7 @@ Breaks breaks;
     private Texture[] diceTextures;
 
     //sprites for textures
+
     Sprite dice1sprite;
     Sprite dice2sprite;
     Sprite dice3sprite;
@@ -65,7 +67,7 @@ Breaks breaks;
     Sprite dice5sprite;
     Sprite dice6sprite;
     Sprite plane2sprite;
-    Sprite cupsprite;
+
     Sprite strip1sprite;
     Sprite strip2sprite;
     private Sprite[] diceSprite;
@@ -114,6 +116,14 @@ Sprite mark2sprite;
     private ArrayList<Rectangle> possiblePilotRegions;
     private ArrayList<Rectangle> possibleCopilotRegions;
 
+    private ArrayList<Rectangle> possibleCoffeeRegions;
+
+    private ArrayList<Vector2> cuppositions;
+    Sprite cup1sprite;
+    Sprite cup2sprite;
+    Sprite cup3sprite;
+    private Sprite[] cupsprite;
+ private ArrayList<Rectangle> cupRegions;
 
     private ArrayList<Vector2> pilotDicePositions;
     private ArrayList<Vector2> copilotDicePositions;
@@ -124,6 +134,9 @@ Sprite mark2sprite;
 
     //reroll temporaray
     private boolean replace;
+    private boolean incordec;
+    private boolean[] cupstate;
+
 
 
     public GameScreen(Controller controller) {
@@ -143,11 +156,17 @@ Sprite mark2sprite;
         wheels = new Wheels();
         flaps = new Flaps();
         breaks=new Breaks();
+        engine= new Engine(wheels,flaps,breaks);
+        coffee= new Coffee();
+
+        controller.setPlayer(this.player);
         controller.setPilot(this.pilot);
         controller.setCopilot(this.copilot);
         controller.setWheels(this.wheels);
        controller.setFlaps(this.flaps);
        controller.setBreaks(this.breaks);
+controller.setEngine(this.engine);
+        controller.setCoffee(this.coffee);
 
         newboard1 = new Texture("newboard1.png");
 
@@ -160,7 +179,7 @@ Sprite mark2sprite;
         strip_1 = new Texture("strip1.png");
         strip1sprite = new Sprite(strip_1);
         strip1sprite.setSize(1.8f, 7f); // Set the size (world units)
-        strip1sprite.setPosition(3.3f, 7.9f);
+        strip1sprite.setPosition(3.3f, 7.9f); //7.9  6.96
 
 
         strip_2 = new Texture("strip2.png");
@@ -244,6 +263,20 @@ Sprite mark2sprite;
         dice6sprite = new Sprite(diceSix);
         diceSprite = new Sprite[]{dice1sprite, dice2sprite, dice3sprite, dice4sprite, dice5sprite, dice6sprite};
 
+        cup1sprite= new Sprite(cup);
+        cup2sprite= new Sprite(cup);
+        cup3sprite= new Sprite(cup);
+
+        cupsprite= new Sprite[]{cup1sprite,cup2sprite,cup3sprite };
+
+        cuppositions= new ArrayList<>(3);
+        for( int i=0;i<3;i++){
+            cuppositions.add(new Vector2(1.3f,1.5f-(i*0.5f)));
+        }
+
+       /* cupsprite.setPosition(1.3f,0.5f);   //cup position 2.58  0.30   ,3.28  0.30,   2.58f  0.91f
+        cupsprite.setSize(0.58f,0.42f);// starting pos 1.3f 1.5f,  1.3f 1.0f
+*/
         /*dice1sprite.setPosition(-4.2f,5.5f);
         dice1sprite.setSize(1.1f,1.1f);*/
 
@@ -266,12 +299,12 @@ Sprite mark2sprite;
         possiblePilotRegions.add(new Rectangle(2.29f, 7.15f, 0.7f, 0.7f));  // index 2 for rocket
 
         possiblePilotRegions.add(new Rectangle(2.29f, 5.11f, 0.7f, 0.7f));  // index 3 for wheel1
-        possiblePilotRegions.add(new Rectangle(2.29f, 3.68f, 0.7f, 0.7f));  // index 2 for wheel2
-        possiblePilotRegions.add(new Rectangle(2.29f, 2.25f, 0.7f, 0.7f));  // index 2 for wheel3
+        possiblePilotRegions.add(new Rectangle(2.29f, 3.68f, 0.7f, 0.7f));  // index 4 for wheel2
+        possiblePilotRegions.add(new Rectangle(2.29f, 2.25f, 0.7f, 0.7f));  // index 5 for wheel3
 
-        possiblePilotRegions.add(new Rectangle(4.15f, 1.89f, 0.7f, 0.7f));  // index 2 for brake1
-        possiblePilotRegions.add(new Rectangle(5.22f, 1.89f, 0.7f, 0.7f));  // index 2 for brake2
-        possiblePilotRegions.add(new Rectangle(6.29f, 1.89f, 0.7f, 0.7f));  // index 2 for brake3
+        possiblePilotRegions.add(new Rectangle(4.15f, 1.89f, 0.7f, 0.7f));  // index 6 for brake1
+        possiblePilotRegions.add(new Rectangle(5.22f, 1.89f, 0.7f, 0.7f));  // index 7 for brake2
+        possiblePilotRegions.add(new Rectangle(6.29f, 1.89f, 0.7f, 0.7f));  // index 8 for brake3
 
 
         possibleCopilotRegions = new ArrayList<Rectangle>();
@@ -284,11 +317,22 @@ Sprite mark2sprite;
         possibleCopilotRegions.add(new Rectangle(8.13f, 2.25f, 0.7f, 0.7f));  // index 6 for flap3
         possibleCopilotRegions.add(new Rectangle(8.13f, 0.81f, 0.7f, 0.7f));  // index 7 for flap4
 
+         possibleCoffeeRegions= new ArrayList<Rectangle>();
+        possibleCoffeeRegions.add(new Rectangle(4.15f,0.3f,0.7f,0.7f));
+        possibleCoffeeRegions.add(new Rectangle(5.22f,0.3f,0.7f,0.7f));
+        possibleCoffeeRegions.add(new Rectangle(6.29f,0.3f,0.7f,0.7f));
+
+        cupRegions= new ArrayList<Rectangle>();
+        cupRegions.add( new Rectangle(2.58f,0.91f,0.58f,0.42f));
+        cupRegions.add( new Rectangle(2.58f,0.30f,0.58f,0.42f));
+        cupRegions.add( new Rectangle(3.28f,0.30f,0.58f,0.42f));
+
 
         turn = true;
         //initial pilot dice positions
         replace = false;
-
+        incordec=true;
+        cupstate= new boolean[]{false,false,false};
 
         pilotDicePositions = new ArrayList<>(4);
 
@@ -374,15 +418,51 @@ if(turn==true) {
             Rectangle diceRegion = pilotDiceRegions.get(i);
             if (diceRegion != null && diceRegion.contains(touchPos.x, touchPos.y)) {
                 // Handle dice selection
-                if (replace == false) {
+                if (replace && pilot.placedDice.get(i) == false){
+                    controller.addreroll(i); }
+
+                if((pilot.coffee[0]==true || pilot.coffee[1]==true|| pilot.coffee[2]==true) && pilot.coffeestate){
+
+                    for( int j=2;j>=0;j--){
+
+                        if(pilot.coffee[j] && cupstate[j]) {
+                            controller.setcoffeeuse(pilot.diceValues.get(i),incordec);
+                            if (j == 0) {
+                                cuppositions.get(j).set(1.3f, 1.5f);
+                                cupstate[j]=false;
+                            }
+                            if (j == 1) {
+                                cuppositions.get(j).set(1.3f, 1.0f);
+                                cupstate[j]=false;
+
+                            }
+                            if (j == 2) {
+                                cuppositions.get(j).set(1.3f, 0.5f);
+                                cupstate[j]=false;
+
+                            }
+                            if(incordec) {
+                                controller.pilotUseCoffee(i, true);
+                            }
+                            if(!incordec){
+                                controller.pilotUseCoffee(i,false);
+                            }
+
+                            break;
+                        }
+
+                        }
+                    }
+
+                    if (replace == false) {
                     controller.selectPilotDices(i);
                     System.out.println("Selected dice: " + pilot.diceValues.get(i));
                     System.out.println("selcted_pilotdice_index " + pilot.getSelectedDice());
 
                     // Set flag to prevent further touch handling
-                } else if (replace && pilot.placedDice.get(i) == false){
-           controller.addreroll(i);
                 }
+
+
             }
         }
     }
@@ -390,6 +470,28 @@ if(turn==true) {
     if(Gdx.input.isKeyJustPressed(Input.Keys.N) && replace  ){
         controller.reroll();
     }
+
+    if((Gdx.input.isKeyJustPressed(Input.Keys.C))&& (player.coffee[0] ||  player.coffee[1] ||  player.coffee[2]) ){
+        System.out.println("coffee state before "+pilot.coffeestate);
+        System.out.println("c pressed");
+        pilot.coffeestate=true;
+        System.out.println("coffee state after "+pilot.coffeestate);
+    }
+
+   if(pilot.coffeestate) {
+       if (Gdx.input.isKeyJustPressed(Input.Keys.V)) {
+           incordec = true;
+           System.out.println("y pressed");
+           System.out.println("incordec is ::" + incordec);
+       }
+       if (Gdx.input.isKeyJustPressed(Input.Keys.X)) {
+           incordec = false;
+           System.out.println("x pressed");
+
+           System.out.println("incordec is ::" + incordec);
+       }
+   }
+
 
     if (Gdx.input.justTouched() && pilot.DiceSelected_index != -1 && pilot.placedDice.get(pilot.DiceSelected_index) == false) {
         int selected = pilot.DiceSelected_index;
@@ -416,9 +518,19 @@ if(turn==true) {
 
             System.out.println(pilot.engineState);
             if(pilot.engineState==1){
+
             pilotDiceRegions.set(selected, null);
             pilotDicePositions.get(selected).set(4.13f, 3.79f);
-            turn =false;}
+            controller.partengine(0,pilot.diceValues.get(selected),turn);
+           if(engine.getWin()) {
+               if (engine.getSpeed() == 1) {
+                   strip1sprite.setPosition(3.3f, strip1sprite.getY() - 0.94f);
+               }
+               if (engine.getSpeed() == 2) {
+                   strip1sprite.setPosition(3.3f, strip1sprite.getY() - 1.88f);
+               }
+           }
+           turn =false;}
         }
 
         if (possiblePilotRegions.get(2).contains(touchPos.x, touchPos.y) && pilot.rocketState == 0) {
@@ -454,16 +566,16 @@ if(turn==true) {
                     pilotDicePositions.get(selected).set(2.29f, 5.11f - (i * 1.43f));
                     Vector2 position= wheelswitchposition.get(i);
                     wheelswitchposition.get(i).set(position.x-0.3f,position.y);
-                    if(wheels.getCurrentPosition()==1){
+                    if(wheels.getCurrentPosition()==6){
                         mark3sprite.setPosition(4.6f,4.55f);
                         mark3sprite.setRotation(-25);
                     }
-                    if(wheels.getCurrentPosition()==2){
+                    if(wheels.getCurrentPosition()==7){
                         mark3sprite.setPosition(5.1f,4.43f);
                         mark3sprite.setRotation(-13);
                     }
 
-                    if(wheels.getCurrentPosition()==3){
+                    if(wheels.getCurrentPosition()==8){
                         mark3sprite.setPosition(5.7f,4.45f);
                         mark3sprite.setRotation(9);
                     }
@@ -510,6 +622,35 @@ if(turn==true) {
             //6.71f,3.14f  45
         }
 
+        for (int i = 0; i < 3; i++) {
+            if (possibleCoffeeRegions.get(i).contains(touchPos.x, touchPos.y) && pilot.coffee[i] == false) {
+                System.out.println("coffee" + i + " selected");
+                System.out.println(pilot.coffee[i]);
+                controller.pilotsetcoffee(i);
+
+                System.out.println(pilot.coffee[i]);
+                if (pilot.coffee[i]) {
+                    if(i==0 && !cupstate[0]){cuppositions.get(0).set(2.58f,0.91f);
+                    cupstate[0]= true;
+                    }
+                    if(i==1 && !cupstate[1]){cuppositions.get(1).set(2.58f,0.30f);
+                    cupstate[1]=true;
+                    }
+
+                    if(i==2 && !cupstate[2]) {cuppositions.get(2).set(3.28f,0.30f);
+                    cupstate[2]=true;
+                    }  //2.58  0.30   ,3.28  0.30,   2.58f  0.91f
+
+                    controller.partcoffeeset(i,pilot.diceValues.get(selected));
+
+                    pilotDiceRegions.set(selected, null);
+                    pilotDicePositions.get(selected).set(4.15f + (i * 1.07f), 0.3f);
+                    turn =false;
+                }//4.15f,0.3f      5.22f,0.3f       6.29f,0.3f
+            }
+        }
+
+
 
     }
 }
@@ -536,15 +677,52 @@ if(turn==true) {
                 for (int i = 0; i < copilotDiceRegions.size(); i++) {
                     Rectangle diceRegion = copilotDiceRegions.get(i);
                     if (diceRegion!=null && diceRegion.contains(touchPos.x, touchPos.y)) {
+                        if (replace && copilot.placedDice.get(i) == false){
+                            controller.addreroll(i);
+                        }
+
+                        if((copilot.coffee[0]==true || copilot.coffee[1]==true|| copilot.coffee[2]==true) && copilot.coffeestate){
+
+                            for( int j=2;j>=0;j--){
+                                if(player.coffee[j] && cupstate[j]){
+                                    controller.setcoffeeuse(copilot.diceValues.get(copilot.diceValues.get(i)),incordec);
+
+                                    if(j==0){   cuppositions.get(j).set(1.3f,1.5f);
+                                    cupstate[j]=false;}
+                                    if(j==1){ cuppositions.get(j).set(1.3f,1.0f);
+                                        cupstate[j]=false;}
+                                    if(j==2){ cuppositions.get(j).set(1.3f,0.5f);
+                                        cupstate[j]=false;}
+
+
+
+                                if(incordec){
+                                    controller.copilotUseCoffee(i,true);
+                                }
+                                if(!incordec){
+                                    controller.copilotUseCoffee(i,false);
+                                }
+
+
+                                break;
+                                }
+
+                            }
+
+
+
+                            }
+
+
+
                         if (replace == false) {
                             controller.selectCopilotDices(i);
                             System.out.println("Selected dice: " + copilot.diceValues.get(i));
                             System.out.println("selcted_copilotdice_index " + copilot.getSelectedDice());
 
                             // Set flag to prevent further touch handling
-                        } else if (replace && copilot.placedDice.get(i) == false){
-                            controller.addreroll(i);
                         }
+
                     }
                 }
 
@@ -554,6 +732,30 @@ if(turn==true) {
 
             if(Gdx.input.isKeyJustPressed(Input.Keys.N) && replace){
                 controller.creroll();
+            }
+
+            if((Gdx.input.isKeyJustPressed(Input.Keys.C)) && (copilot.coffee[0] || copilot.coffee[0] || copilot.coffee[0])) {
+                System.out.println("before c pressed"+copilot.coffeestate);
+                System.out.println("c pressed");
+                copilot.coffeestate = true;
+
+                System.out.println("after c pressed"+copilot.coffeestate);
+
+
+            }
+
+            if (copilot.coffeestate) {
+                if (Gdx.input.isKeyJustPressed(Input.Keys.V)) {
+                    System.out.println("v pressed");
+                    incordec = true;
+                    System.out.println(incordec);
+                }
+                if (Gdx.input.isKeyJustPressed(Input.Keys.X)) {
+                    System.out.println("x pressed");
+                    incordec = false;
+                    System.out.println(incordec);
+
+                }
             }
 
 
@@ -578,11 +780,23 @@ if(turn==true) {
                     System.out.println("engine selected");
                     System.out.println(copilot.engineState);
                     controller.copilotengine();
-                    copilotDiceRegions.set(selected, null);
-
                     System.out.println(copilot.engineState);
+
+                    if(copilot.engineState==1){
+                         copilotDiceRegions.set(selected, null);
                     copilotDicePositions.get(selected).set(6.28f,3.79f);
+                    controller.partengine(1,copilot.diceValues.get(selected),turn);
+
+                    if(engine.getWin()) {
+                            if (engine.getSpeed() == 1) {
+                                strip1sprite.setPosition(3.3f, strip1sprite.getY() - 0.94f);
+                            }
+                            if (engine.getSpeed() == 2) {
+                                strip1sprite.setPosition(3.3f, strip1sprite.getY() - 1.88f);
+                            }
+                        }
                     turn =true;
+                    }
 
                 }
 
@@ -617,19 +831,19 @@ if(turn==true) {
                         controller.partflaps(i,copilot.diceValues.get(selected),false);
                         Vector2 position= flapswitchposition.get(i);
                         flapswitchposition.get(i).set(position.x-0.3f,position.y);
-                        if(flaps.getCurrentPosition()==1){
+                        if(flaps.getCurrentPosition()==10){
                             mark2sprite.setPosition(6.7f,4.87f);
                             mark2sprite.setRotation(36);
                         }
-                        if(flaps.getCurrentPosition()==2){
+                        if(flaps.getCurrentPosition()==11){
                             mark2sprite.setPosition(7.1f,5.26f);
                             mark2sprite.setRotation(50);
                         }
-                        if(flaps.getCurrentPosition()==3){
+                        if(flaps.getCurrentPosition()==12){
                             mark2sprite.setPosition(7.29f,5.75f);
                             mark2sprite.setRotation(69);
                         }
-                        if(flaps.getCurrentPosition()==4){
+                        if(flaps.getCurrentPosition()==13){
                             mark2sprite.setPosition(7.37f,6.27f);
                             mark2sprite.setRotation(87);
                         }
@@ -641,6 +855,36 @@ if(turn==true) {
                     }
                 }
             }
+
+
+                for (int i = 0; i < 3; i++) {
+                    if (possibleCoffeeRegions.get(i).contains(touchPos.x, touchPos.y) && copilot.coffee[i] == false) {
+                        System.out.println("coffee" + i + " selected");
+                        System.out.println(copilot.coffee[i]);
+                        controller.copilotsetcoffee(i);
+
+                        System.out.println(pilot.coffee[i]);
+                        if (copilot.coffee[i]) {
+
+                            if(i==0 && !cupstate[0]){cuppositions.get(0).set(2.58f,0.91f);
+                                cupstate[0]= true;
+
+                            }
+                            if(i==1 && !cupstate[1]){cuppositions.get(1).set(2.58f,0.30f);
+                                cupstate[1]=true;
+                            }
+
+                            if(i==2 && !cupstate[2]) {cuppositions.get(2).set(3.28f,0.30f);
+                                cupstate[2]=true;
+                            }  //2.58  0.30   ,3.28  0.30,   2.58f  0.91f
+
+                            controller.partcoffeeset(i,copilot.diceValues.get(selected));
+                            copilotDiceRegions.set(selected, null);
+                            copilotDicePositions.get(selected).set(4.15f + (i * 1.07f), 0.3f);
+                            turn =true;
+                        }//4.15f,0.3f      5.22f,0.3f       6.29f,0.3f
+                    }
+                }
 
         }
 
@@ -747,6 +991,15 @@ if(turn==true) {
 
     }
 
+    public void drawcups() {
+        for (int i = 0; i < cuppositions.size(); i++) {
+            Sprite sprite = this.cupsprite[i];
+            sprite.setSize(0.58f, 0.42f);
+            Vector2 position = cuppositions.get(i);
+            sprite.setPosition(position.x, position.y);
+            sprite.draw(spriteBatch);
+        }
+    }
 
 
 
@@ -788,21 +1041,20 @@ spriteBatch.draw(cotag,10.6f,7.7f,3.1f,1.8f);
 drawwheelswitch();
 drawflapswitch();
 drawbreakswitch();
+drawcups();
 mark3sprite.draw(spriteBatch);
 mark2sprite.draw(spriteBatch);
 mark1sprite.draw(spriteBatch);
+
+//cupsprite.draw(spriteBatch);
+
 
         /*spriteBatch.draw(part,4.41f,1.33f,0.4f,0.4f);
         spriteBatch.draw(part,5.47f,1.33f,0.4f,0.4f);
         spriteBatch.draw(part,6.53f,1.33f,0.4f,0.4f);
 */
-/*        spriteBatch.draw(diceOne,4.15f,0.3f,0.6f,0.6f);
-        spriteBatch.draw(diceOne,5.22f,0.3f,0.6f,0.6f);
-        spriteBatch.draw(diceOne,6.29f,0.3f,0.6f,0.6f);
 
-4.52f- (i*1.42f
 
-*/
 
 
           drawPilotDice();
