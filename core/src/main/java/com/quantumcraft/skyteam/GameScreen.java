@@ -3,6 +3,7 @@ package com.quantumcraft.skyteam;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -55,7 +56,7 @@ Coffee coffee;
  public Texture mark3;
  public Texture mark2;
  public Texture mark1;
-
+public Texture axis;
     private Texture[] diceTextures;
 
     //sprites for textures
@@ -66,8 +67,7 @@ Coffee coffee;
     Sprite dice4sprite;
     Sprite dice5sprite;
     Sprite dice6sprite;
-    Sprite plane2sprite;
-
+Sprite axisSprite;
     Sprite strip1sprite;
     Sprite strip2sprite;
     private Sprite[] diceSprite;
@@ -96,7 +96,16 @@ Sprite mark2sprite;
     private ArrayList<Vector2> breakswitchposition;
     Sprite mark1sprite;
 
-
+    Sprite plane1;
+    Sprite plane2;
+    Sprite plane3;
+    Sprite plane4;
+    Sprite plane5;
+    Sprite plane6;
+    Sprite plane7;
+    Sprite plane8;
+    Sprite plane9;
+private Sprite[] planeSprite;
     FitViewport viewport;
     Sprite boardSprite;
     OrthographicCamera camera;  // Camera for movement
@@ -174,24 +183,38 @@ controller.setEngine(this.engine);
         copilotim = new Texture("copilot.png");
         ptag = new Texture("ptag.png");
         cotag = new Texture("cotag.png");
-
+axis= new Texture("axis1.png");
+axisSprite= new Sprite(axis);
+axisSprite.setPosition(4.46f,5.75f);
+axisSprite.setSize(2.1f,1.4f);
+axisSprite.setOrigin(axisSprite.getWidth() / 2, axisSprite.getHeight() / 2);
+axisSprite.setRotation(0);  // left side 30  55  80     right side minus
 
         strip_1 = new Texture("strip1.png");
         strip1sprite = new Sprite(strip_1);
         strip1sprite.setSize(1.8f, 7f); // Set the size (world units)
-        strip1sprite.setPosition(3.3f, 7.9f); //7.9  6.96
+        strip1sprite.setPosition(3.3f, 7.79f); //7.9  6.96
 
 
         strip_2 = new Texture("strip2.png");
         strip2sprite = new Sprite(strip_2);
-        strip2sprite.setSize(2.2f, 7f); // Set the size (world units)
-        strip2sprite.setPosition(5.7f, 7.8f);
+        strip2sprite.setSize(1.81f, 7f); // Set the size (world units)
+        strip2sprite.setPosition(5.92f, 7.78f);
 
 
         cup = new Texture("cup.png");
         //   part = new Texture("part.png");
         plane = new Texture("plane.png");
-
+        plane1= new Sprite(plane);
+        plane2= new Sprite(plane);
+        plane3= new Sprite(plane);
+        plane4= new Sprite(plane);
+        plane5= new Sprite(plane);
+        plane6= new Sprite(plane);
+        plane7= new Sprite(plane);
+        plane8= new Sprite(plane);
+        plane9= new Sprite(plane);
+     planeSprite= new Sprite[]{plane1,plane2,plane3,plane4,plane5,plane6,plane7,plane8,plane9};
 
         general = new Texture("general.png");
         diceOne = new Texture("diceOne.png");
@@ -362,6 +385,8 @@ controller.setEngine(this.engine);
         for (int i = 0; i < 3; i++) {
             breakswitchposition.add(new Vector2(4.41f +(i*1.06f), 1.33f));
         }
+
+
     }
 
 
@@ -398,12 +423,18 @@ controller.setEngine(this.engine);
             camera.translate(0, -scrollSpeed * delta);  // Move camera downwards
         }
 
+        if(pilotDiceRegions==null && copilotDiceRegions==null && pilot.diceValues!=null){
+            nextRound();
+        }
+
 if(turn==true) {
     if (Gdx.input.isKeyJustPressed(Input.Keys.R)) {
 
         if (turn == true) {
             System.out.println("controllerrolldice called from screen");
             controller.rollPilotDice();
+            System.out.println(pilot.diceValues.get(0));
+            System.out.println(pilot.diceValues.get(1));
             setPilotRegions();
             System.out.println(pilot.rollState);
         }
@@ -469,6 +500,9 @@ if(turn==true) {
 
     if(Gdx.input.isKeyJustPressed(Input.Keys.N) && replace  ){
         controller.reroll();
+    }
+    if(Gdx.input.isKeyJustPressed(Input.Keys.A)){
+        nextRound();
     }
 
     if((Gdx.input.isKeyJustPressed(Input.Keys.C))&& (player.coffee[0] ||  player.coffee[1] ||  player.coffee[2]) ){
@@ -623,7 +657,7 @@ if(turn==true) {
         }
 
         for (int i = 0; i < 3; i++) {
-            if (possibleCoffeeRegions.get(i).contains(touchPos.x, touchPos.y) && pilot.coffee[i] == false) {
+            if (possibleCoffeeRegions.get(i).contains(touchPos.x, touchPos.y) && pilot.coffee[i] == false && !cupstate[i]) {
                 System.out.println("coffee" + i + " selected");
                 System.out.println(pilot.coffee[i]);
                 controller.pilotsetcoffee(i);
@@ -663,6 +697,8 @@ if(turn==true) {
 
                     System.out.println("controllerrolldice called from screen");
                     controller.rollcopilotDice();
+                System.out.println(copilot.diceValues.get(0));
+                System.out.println(copilot.diceValues.get(1));
                     setcopilotRegions();
                     System.out.println(copilot.rollState);
 
@@ -685,7 +721,7 @@ if(turn==true) {
 
                             for( int j=2;j>=0;j--){
                                 if(player.coffee[j] && cupstate[j]){
-                                    controller.setcoffeeuse(copilot.diceValues.get(copilot.diceValues.get(i)),incordec);
+                                    controller.setcoffeeuse(copilot.diceValues.get(i),incordec);
 
                                     if(j==0){   cuppositions.get(j).set(1.3f,1.5f);
                                     cupstate[j]=false;}
@@ -858,7 +894,7 @@ if(turn==true) {
 
 
                 for (int i = 0; i < 3; i++) {
-                    if (possibleCoffeeRegions.get(i).contains(touchPos.x, touchPos.y) && copilot.coffee[i] == false) {
+                    if (possibleCoffeeRegions.get(i).contains(touchPos.x, touchPos.y) && copilot.coffee[i] == false && !cupstate[i]) {
                         System.out.println("coffee" + i + " selected");
                         System.out.println(copilot.coffee[i]);
                         controller.copilotsetcoffee(i);
@@ -1001,6 +1037,24 @@ if(turn==true) {
         }
     }
 
+    public void nextRound(){
+        controller.nextRound();
+        pilotDicePositions.clear();
+        copilotDicePositions.clear();
+        for (int i = 0; i < 4; i++) {
+            pilotDicePositions.add(new Vector2(-2.0f, 5.5f - (i * 1.4f))); // Example default positions
+        }
+
+        //initial copilot dice positions
+        copilotDicePositions = new ArrayList<>(4);
+        for (int i = 0; i < 4; i++) {
+            copilotDicePositions.add(new Vector2(11.8f, 5.5f - (i * 1.4f))); // Example default positions
+        }
+
+
+
+    }
+
 
 
 
@@ -1032,6 +1086,7 @@ if(turn==true) {
         strip1sprite.draw(spriteBatch);
         strip2sprite.draw(spriteBatch);
         spriteBatch.draw(newboard1,2f,0f,7f,9f);
+        axisSprite.draw(spriteBatch);
 spriteBatch.draw(pilotim,-5.7f, 2.1f,3f,3.5f);
 spriteBatch.draw(ptag,-3.1f,7.7f,3.1f,1.8f);
 
@@ -1081,13 +1136,24 @@ mark1sprite.draw(spriteBatch);
         strip_1.dispose();
         strip_2.dispose();
         cup.dispose();
-        //part.dispose();
+        part.dispose();
         diceOne.dispose();
         diceTwo.dispose();
         diceThree.dispose();
         diceFour.dispose();
         diceFive.dispose();
         diceSix.dispose();
+
+        pilotim.dispose();
+        ptag.dispose();
+        copilotim.dispose();
+        cotag.dispose();
+
+        plane.dispose();
+        mark3.dispose();
+        mark2.dispose();
+        mark1.dispose();
+        axis.dispose();
     }
 
 

@@ -138,7 +138,27 @@ protected boolean rollState;
     }
 
     public void resetAll(){    //after every round
+        // Reset players states
+        diceValues.clear(); // Clear dice values
+        rollState=false;
+        orientationState=0;
+        engineState=0;
+        coffeestate=false;
+        for (int i = 0; i < 3; i++) {
+       coffee[i]=false;
+        }
 
+        for (int i = 0; i < placedDice.size(); i++) {
+            placedDice.set(i, false); // Reset placed dice states
+        }
+
+        DiceSelected_index = -1; // Reset selected dice index
+
+        if (RerollState != null) {
+            for (int i = 0; i < RerollState.size(); i++) {
+                RerollState.set(i, false); // Reset reroll states
+            }
+        }
     }
 
     }

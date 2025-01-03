@@ -213,6 +213,12 @@ copilot.useCoffeeFall(diceindex);
         coffee.useCoffee(dicevalue,val);
     }
 
+
+    public void nextRound(){
+        pilot.resetAll();
+        copilot.resetAll();
+    }
+
     // Handle game logic and inputs during the GameScreen
 //    public void handleGameInput() {
         // Example: Handle pause input (like pressing the 'P' key to pause the game)

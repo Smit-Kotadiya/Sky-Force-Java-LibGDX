@@ -8,7 +8,6 @@ import java.util.Arrays;
 
 public class Copilot extends Player {
     protected boolean[] flaps;
-    protected ArrayList<Vector2> Flaps_PossiblePositions;
     protected boolean[] rocketState;
 
     public Copilot() {
@@ -47,17 +46,17 @@ public class Copilot extends Player {
     public void place_flaps(int field) {
         if (placedDice.get(DiceSelected_index) == false && this.DiceSelected_index != -1 && flaps[field] == false) {
 
-
+            if (field == 0) {
             if (this.diceValues.get(this.DiceSelected_index) == 1 || this.diceValues.get(this.DiceSelected_index) == 2) {
-                if (field == 0) {
+
                     flaps[field] = true;
                     this.placedDice.set(this.DiceSelected_index, true);
                     this.DiceSelected_index = -1;
                 } else {
                     System.out.println("wrong input");
                 }
-            } else if ((this.diceValues.get(this.DiceSelected_index) == 3) || (this.diceValues.get(this.DiceSelected_index) == 2)) {
-                if (field == 1 && flaps[field - 1] == true) {
+            } else if (field == 1 && flaps[field-1]==true) {
+                if ((this.diceValues.get(this.DiceSelected_index) == 2) || (this.diceValues.get(this.DiceSelected_index) == 3)) {
 
                     flaps[field] = true;
                     this.placedDice.set(this.DiceSelected_index, true);
@@ -65,8 +64,8 @@ public class Copilot extends Player {
                 } else {
                     System.out.println("mistake");
                 }
-            } else if (this.diceValues.get(this.DiceSelected_index) == 4 || this.diceValues.get(this.DiceSelected_index) == 5) {
-                if (field == 2 && flaps[field - 1] == true) {
+            } else if (field == 2 && flaps[field - 1] == true) {
+                if (this.diceValues.get(this.DiceSelected_index) == 4 || this.diceValues.get(this.DiceSelected_index) == 5) {
 
                     flaps[field] = true;
                     this.placedDice.set(this.DiceSelected_index, true);
@@ -75,8 +74,8 @@ public class Copilot extends Player {
                     System.out.println("mistake");
                 }
 
-            } else if ((this.diceValues.get(this.DiceSelected_index) == 5) || (this.diceValues.get(this.DiceSelected_index) == 6)) {
-                if (field == 3 && flaps[field - 1] == true) {
+            } else if ( field == 3 && flaps[field - 1] == true) {
+                if ((this.diceValues.get(this.DiceSelected_index) == 5) || (this.diceValues.get(this.DiceSelected_index) == 6)) {
 
                     flaps[field] = true;
                     this.placedDice.set(this.DiceSelected_index, true);
@@ -105,6 +104,16 @@ public class Copilot extends Player {
         System.out.println("Pilot is placing coffee on field: " + field);
         place_coffee(field); // Call the inherited method from Player
     }
+
+
+
+    public void resetAll() {
+        super.resetAll(); // Call the Player's reset logic
+
+        rocketState = new boolean[]{false, false};
+
+    }
+
 
 }
 

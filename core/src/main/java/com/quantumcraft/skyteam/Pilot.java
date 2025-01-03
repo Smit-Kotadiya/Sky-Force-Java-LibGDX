@@ -133,7 +133,12 @@ public class Pilot extends Player {
 
 
 
+    @Override
+    public void resetAll() {
+        super.resetAll(); // Call the Player's reset logic
 
+        rocketState = 0;
+    }
 
 
 
