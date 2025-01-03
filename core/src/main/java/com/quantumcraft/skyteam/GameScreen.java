@@ -106,6 +106,7 @@ Sprite mark2sprite;
     Sprite plane8;
     Sprite plane9;
 private Sprite[] planeSprite;
+private ArrayList<Vector2> planepositions;
     FitViewport viewport;
     Sprite boardSprite;
     OrthographicCamera camera;  // Camera for movement
@@ -215,6 +216,17 @@ axisSprite.setRotation(0);  // left side 30  55  80     right side minus
         plane8= new Sprite(plane);
         plane9= new Sprite(plane);
      planeSprite= new Sprite[]{plane1,plane2,plane3,plane4,plane5,plane6,plane7,plane8,plane9};
+     planepositions=new ArrayList<Vector2>();
+     planepositions.add(new Vector2(4.0f,10f));
+     planepositions.add(new Vector2(3.8f,10.93f));
+     planepositions.add(new Vector2(4.23f,10.93f));
+     planepositions.add(new Vector2(4f,11.85f));
+     planepositions.add(new Vector2(3.6f,12.75f));
+     planepositions.add(new Vector2(4.03f,12.75f));
+     planepositions.add(new Vector2(4.43f,12.75f));
+     planepositions.add(new Vector2(3.8f,13.70f));
+     planepositions.add(new Vector2(4.23f,13.70f));
+
 
         general = new Texture("general.png");
         diceOne = new Texture("diceOne.png");
@@ -559,9 +571,19 @@ if(turn==true) {
            if(engine.getWin()) {
                if (engine.getSpeed() == 1) {
                    strip1sprite.setPosition(3.3f, strip1sprite.getY() - 0.94f);
+                   for (int i = 0; i < planepositions.size(); i++) {
+                       Vector2 position = planepositions.get(i);
+                       position.y -= 0.94f;
+                   }
+
                }
                if (engine.getSpeed() == 2) {
                    strip1sprite.setPosition(3.3f, strip1sprite.getY() - 1.88f);
+                   for (int i = 0; i < planepositions.size(); i++) {
+                       Vector2 position = planepositions.get(i);
+                       position.y -= 1.88f;
+                   }
+
                }
            }
            turn =false;}
@@ -826,9 +848,17 @@ if(turn==true) {
                     if(engine.getWin()) {
                             if (engine.getSpeed() == 1) {
                                 strip1sprite.setPosition(3.3f, strip1sprite.getY() - 0.94f);
+                                for (int i = 0; i < planepositions.size(); i++) {
+                                    Vector2 position = planepositions.get(i);
+                                    position.y -= 0.94f;
+                                }
                             }
                             if (engine.getSpeed() == 2) {
                                 strip1sprite.setPosition(3.3f, strip1sprite.getY() - 1.88f);
+                                for (int i = 0; i < planepositions.size(); i++) {
+                                    Vector2 position = planepositions.get(i);
+                                    position.y -= 1.88f;
+                                }
                             }
                         }
                     turn =true;
@@ -991,17 +1021,19 @@ if(turn==true) {
             }
         }
 
-        public void drawwheelswitch(){
-        for(int i=0;i<wheelswitchposition.size();i++){
-            Sprite sprite=this.wheelsprite[i];
-            sprite.setSize(0.4f,0.4f);
-            Vector2 position= wheelswitchposition.get(i);
-            sprite.setPosition(position.x,position.y);
-            sprite.draw(spriteBatch);
+        public void drawwheelswitch() {
+            for (int i = 0; i < wheelswitchposition.size(); i++) {
+                Sprite sprite = this.wheelsprite[i];
+                sprite.setSize(0.4f, 0.4f);
+                Vector2 position = wheelswitchposition.get(i);
+                sprite.setPosition(position.x, position.y);
+                sprite.draw(spriteBatch);
 
+            }
         }
 
-        }
+
+
 
 
     public void drawflapswitch(){
@@ -1035,6 +1067,18 @@ if(turn==true) {
             sprite.setPosition(position.x, position.y);
             sprite.draw(spriteBatch);
         }
+    }
+
+    public void drawplanes(){
+        for(int i=0;i<planepositions.size();i++){
+            Sprite sprite=this.planeSprite[i];
+            sprite.setSize(0.4f,0.5f);
+            Vector2 position= planepositions.get(i);
+            sprite.setPosition(position.x,position.y);
+            sprite.draw(spriteBatch);
+
+        }
+
     }
 
     public void nextRound(){
@@ -1085,13 +1129,19 @@ if(turn==true) {
         spriteBatch.begin();
         strip1sprite.draw(spriteBatch);
         strip2sprite.draw(spriteBatch);
+        drawplanes();
+
         spriteBatch.draw(newboard1,2f,0f,7f,9f);
         axisSprite.draw(spriteBatch);
+
 spriteBatch.draw(pilotim,-5.7f, 2.1f,3f,3.5f);
 spriteBatch.draw(ptag,-3.1f,7.7f,3.1f,1.8f);
 
 spriteBatch.draw(copilotim,13.3f, 2.1f,3f,3.5f);
 spriteBatch.draw(cotag,10.6f,7.7f,3.1f,1.8f);
+
+
+
 
 drawwheelswitch();
 drawflapswitch();
