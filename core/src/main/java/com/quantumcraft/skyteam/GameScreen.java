@@ -1085,6 +1085,8 @@ if(turn==true) {
         controller.nextRound();
         pilotDicePositions.clear();
         copilotDicePositions.clear();
+        float newstrippos= strip2sprite.getY()-0.94f;
+        strip2sprite.setPosition(5.92f,newstrippos);
         for (int i = 0; i < 4; i++) {
             pilotDicePositions.add(new Vector2(-2.0f, 5.5f - (i * 1.4f))); // Example default positions
         }
