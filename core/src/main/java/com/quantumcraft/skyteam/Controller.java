@@ -21,6 +21,9 @@ private Engine engine;
 private Flaps flaps;
 private Breaks breaks;
 private Coffee coffee;
+private PlaneAngle planeAngle;
+private Airport airport;
+private Radio radio;
 
 protected ArrayList<Integer> indices;
 
@@ -51,6 +54,13 @@ public void setBreaks(Breaks breaks){  this.breaks=breaks;}
     public void setCoffee(Coffee coffee) {
         this.coffee = coffee;
     }
+    public void setPlaneAngle(PlaneAngle planeAngle) {
+        this.planeAngle = planeAngle;
+    }
+    public  void setAirport(Airport airport){this.airport=airport;}
+
+    public  void setRadio(Radio radio){this.radio=radio;}
+
 
     public void rollPilotDice() {
         if (pilot != null) {
@@ -213,10 +223,28 @@ copilot.useCoffeeFall(diceindex);
         coffee.useCoffee(dicevalue,val);
     }
 
+    public void partangle(int field,int dicevalue, boolean role){
+        planeAngle.placeDice(field,dicevalue,role);
+    }
+
+
+    public void partradio(int field, int dicevalue,boolean role){
+        System.out.println("rocket in controller");
+        radio.placeDice(field,dicevalue,role);
+
+    }
+
+    public void partairportpos(int i){
+        airport.setcurrpos(i);
+    }
+
 
     public void nextRound(){
         pilot.resetAll();
         copilot.resetAll();
+        planeAngle.resetRound();
+        engine.resetRound();
+        radio.resetRound();
     }
 
     // Handle game logic and inputs during the GameScreen

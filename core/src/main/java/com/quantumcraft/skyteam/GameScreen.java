@@ -34,6 +34,10 @@ Flaps flaps;
 Breaks breaks;
 Engine engine;
 Coffee coffee;
+PlaneAngle planeAngle;
+Radio radio;
+Airport airport;
+
     public Texture pilotim;
     public Texture ptag;
     public Texture copilotim;
@@ -168,6 +172,9 @@ private ArrayList<Vector2> planepositions;
         breaks=new Breaks();
         engine= new Engine(wheels,flaps,breaks);
         coffee= new Coffee();
+planeAngle= new PlaneAngle();
+airport = new Airport();
+radio= new Radio(airport);
 
         controller.setPlayer(this.player);
         controller.setPilot(this.pilot);
@@ -175,8 +182,11 @@ private ArrayList<Vector2> planepositions;
         controller.setWheels(this.wheels);
        controller.setFlaps(this.flaps);
        controller.setBreaks(this.breaks);
-controller.setEngine(this.engine);
+  controller.setEngine(this.engine);
         controller.setCoffee(this.coffee);
+        controller.setPlaneAngle(this.planeAngle);
+    controller.setAirport(this.airport);
+        controller.setRadio(this.radio);
 
         newboard1 = new Texture("newboard1.png");
 
@@ -513,7 +523,9 @@ if(turn==true) {
     if(Gdx.input.isKeyJustPressed(Input.Keys.N) && replace  ){
         controller.reroll();
     }
-    if(Gdx.input.isKeyJustPressed(Input.Keys.A)){
+
+    if(Gdx.input.isKeyJustPressed(Input.Keys.Q)){
+        System.out.println("next round");
         nextRound();
     }
 
@@ -552,9 +564,11 @@ if(turn==true) {
             System.out.println(pilot.orientationState);
             if(pilot.orientationState==1){
                 pilotDiceRegions.set(selected, null);
-            pilotDicePositions.get(selected).set(3.38f, 7.01f);}
+            pilotDicePositions.get(selected).set(3.38f, 7.01f);
+            controller.partangle(0,pilot.diceValues.get(selected),true);
+            axisSprite.setRotation(planeAngle.getAngle());
             turn=false;
-
+        }
 
         }
         if (possiblePilotRegions.get(1).contains(touchPos.x, touchPos.y) && pilot.engineState == 0) {
@@ -570,6 +584,7 @@ if(turn==true) {
             controller.partengine(0,pilot.diceValues.get(selected),turn);
            if(engine.getWin()) {
                if (engine.getSpeed() == 1) {
+
                    strip1sprite.setPosition(3.3f, strip1sprite.getY() - 0.94f);
                    for (int i = 0; i < planepositions.size(); i++) {
                        Vector2 position = planepositions.get(i);
@@ -583,8 +598,9 @@ if(turn==true) {
                        Vector2 position = planepositions.get(i);
                        position.y -= 1.88f;
                    }
-
                }
+               controller.partairportpos(engine.getSpeed());
+               System.out.println("air pos"+airport.getcurrpos());
            }
            turn =false;}
         }
@@ -597,10 +613,57 @@ if(turn==true) {
             controller.pilotrocket();
 
 
-            System.out.println(pilot.engineState);
+            System.out.println(pilot.rocketState);
             if(pilot.rocketState==1){
             pilotDiceRegions.set(selected, null);
             pilotDicePositions.get(selected).set(2.29f, 7.15f);
+
+            controller.partradio(0,pilot.diceValues.get(selected),true);
+                if(airport.getcurrpos()+pilot.diceValues.get(selected)-1==2){
+                    if(airport.getapproachplanes(2)==0){
+                    planepositions.get(0).set(2f,9f);
+                    }
+                }
+
+                if(airport.getcurrpos()+pilot.diceValues.get(selected)-1==3){
+                    if(airport.getapproachplanes(3)==1){
+                        planepositions.get(1).set(1.8f,10f);
+                    }
+                    if(airport.getapproachplanes(3)==0){
+                        planepositions.get(2).set(2.2f,10f);
+                    }
+                }
+
+                if(airport.getcurrpos()+pilot.diceValues.get(selected)-1==4){
+                    if(airport.getapproachplanes(4)==0){
+                        planepositions.get(3).set(2f,11f);
+                    }
+                }
+
+                if(airport.getcurrpos()+pilot.diceValues.get(selected)-1==5){
+                    if(airport.getapproachplanes(5)==2){
+                        planepositions.get(4).set(1.6f,12f);
+                    }
+                    if(airport.getapproachplanes(5)==1){
+                        planepositions.get(5).set(2f,12f);
+                    }
+                    if(airport.getapproachplanes(5)==0){
+                        planepositions.get(6).set(2.4f,12f);
+                    }
+                }
+
+                if(airport.getcurrpos()+pilot.diceValues.get(selected)-1==6){
+
+                    if(airport.getapproachplanes(6)==1){
+                        planepositions.get(8).set(1.8f,13f);
+                    }
+                    if(airport.getapproachplanes(6)==0){
+                        planepositions.get(9).set(2.2f,13f);
+                    }
+                }
+
+
+
                 turn =false;
             }
 
@@ -832,6 +895,9 @@ if(turn==true) {
                     if(copilot.orientationState==1){
                     copilotDiceRegions.set(selected, null);
                     copilotDicePositions.get(selected).set(7.03f,7.01f);}
+                    controller.partangle(1,copilot.diceValues.get(selected),true);
+                    axisSprite.setRotation(planeAngle.getAngle());
+
                     turn =true;
                 }
                 if (possibleCopilotRegions.get(1).contains(touchPos.x, touchPos.y) && copilot.engineState == 0) {
@@ -860,6 +926,8 @@ if(turn==true) {
                                     position.y -= 1.88f;
                                 }
                             }
+                        controller.partairportpos(engine.getSpeed());
+                        System.out.println("air pos"+airport.getcurrpos());
                         }
                     turn =true;
                     }
@@ -879,6 +947,50 @@ if(turn==true) {
                     if(copilot.rocketState[i]){
                         copilotDiceRegions.set(selected, null);
                     copilotDicePositions.get(selected).set(8.13f, 8.12f - (i*0.97f));} //8.13f,7.15f
+                    controller.partradio(i+1,copilot.diceValues.get(selected),false);
+                    if(airport.getcurrpos()+copilot.diceValues.get(selected)-1==2){
+                        if(airport.getapproachplanes(2)==0){
+                            planepositions.get(0).set(2f,9f);
+                        }
+                    }
+
+                    if(airport.getcurrpos()+copilot.diceValues.get(selected)-1==3){
+                        if(airport.getapproachplanes(3)==1){
+                            planepositions.get(1).set(1.8f,10f);
+                        }
+                        if(airport.getapproachplanes(3)==0){
+                            planepositions.get(2).set(2.2f,10f);
+                        }
+                    }
+
+                    if(airport.getcurrpos()+copilot.diceValues.get(selected)-1==4){
+                        if(airport.getapproachplanes(4)==0){
+                            planepositions.get(3).set(2f,11f);
+                        }
+                    }
+
+                    if(airport.getcurrpos()+copilot.diceValues.get(selected)-1==5){
+                        if(airport.getapproachplanes(5)==2){
+                            planepositions.get(4).set(1.6f,12f);
+                        }
+                        if(airport.getapproachplanes(5)==1){
+                            planepositions.get(5).set(2f,12f);
+                        }
+                        if(airport.getapproachplanes(5)==0){
+                            planepositions.get(6).set(2.4f,12f);
+                        }
+                    }
+
+                    if(airport.getcurrpos()+copilot.diceValues.get(selected)-1==6){
+
+                        if(airport.getapproachplanes(6)==1){
+                            planepositions.get(8).set(1.8f,13f);
+                        }
+                        if(airport.getapproachplanes(6)==0){
+                            planepositions.get(9).set(2.2f,13f);
+                        }
+                    }
+
                     turn =true;
 
                 }

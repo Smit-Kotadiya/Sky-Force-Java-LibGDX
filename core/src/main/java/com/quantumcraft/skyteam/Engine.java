@@ -70,4 +70,10 @@ public class Engine {
     public int getSpeed(){ return Speed; }
 
     public boolean getWin(){ return Win; }
+
+    public void resetRound(){
+        fields[0] = new Field(1, 6, null, true);
+        fields[1] = new Field(1, 6, null, false);
+    }
+
 }
