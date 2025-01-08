@@ -76,12 +76,22 @@ public class Airport {
         return approach[i].getPlanes();
     }
 
+
     public void setcurrpos(int i){
         currpos=currpos+ i;
     }
 
     public int getcurrpos(){
         return currpos;
+    }
+
+    public ApproachTrack getcurrtrack(){
+        return approach[currpos];
+    }
+
+    public ApproachTrack getATrack(int index)
+    {
+        return approach[index];
     }
 
     public ApproachTrack getNearestPlane()
@@ -102,4 +112,6 @@ public class Airport {
         }
         return true;
     }
+
+
 }

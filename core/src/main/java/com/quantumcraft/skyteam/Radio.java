@@ -6,7 +6,7 @@ private Airport airport;
     Radio(Airport airport)
     {
         this.airport= airport;
-        fields = new Field[3];
+        this.fields = new Field[3];
         initializeFields();
     }
 

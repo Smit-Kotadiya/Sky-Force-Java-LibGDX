@@ -1,0 +1,74 @@
+package com.quantumcraft.skyteam;
+import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.viewport.FitViewport;
+
+public class GameOverScreen implements Screen {
+    private Game game; // Reference to the main game instance
+    private SpriteBatch spriteBatch;
+    private Texture gameOver;
+FitViewport viewport;
+OrthographicCamera camera;
+
+
+    public GameOverScreen(Game game) {
+        this.game = game;
+       // Your "Game Over" image
+    }
+
+    @Override
+    public void show() {
+        camera = new OrthographicCamera();
+        viewport = new FitViewport(16, 9, camera);
+        spriteBatch = new SpriteBatch();
+        gameOver = new Texture("gameover.jpg");
+        // Initialize any resources here if needed
+    }
+
+    @Override
+    public void render(float delta) {
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        spriteBatch.begin();
+        spriteBatch.draw(gameOver, 300f, 0f, 1400f, 1000f); // Adjust position and size
+        spriteBatch.end();
+
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        // Handle screen resizing if necessary
+        viewport.update(width, height, true);
+    }
+
+    @Override
+    public void pause() {
+    }
+
+    @Override
+    public void resume() {
+    }
+
+    @Override
+    public void hide() {
+        // Dispose of resources when the screen is hidden
+    }
+
+    @Override
+    public void dispose() {
+        spriteBatch.dispose();
+        gameOver.dispose();
+    }
+}

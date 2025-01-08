@@ -6,10 +6,10 @@ public class Main extends Game {
 
     @Override
     public void create() {
-        Controller controller = new Controller();
+        Controller controller = new Controller(this);
         System.out.println("Controller initialized.");
-        setScreen(new GameScreen(controller));
-        System.out.println("GameScreen set as the active screen.");
+        setScreen(new StartScreen(controller)/*  GameScreen(controller)*/);
+        System.out.println("StartScreen set as the active screen.");
     }
 
     @Override

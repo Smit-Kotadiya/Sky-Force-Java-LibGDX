@@ -5,7 +5,7 @@ public class Round {
     private boolean currentPlayer;
     private boolean reroll, touchDown;
 
-    public void setRound(int height, boolean currentPlayer, boolean reroll, boolean touchDown)
+    public Round(int height, boolean currentPlayer, boolean reroll, boolean touchDown)
     {
         this.height = height;
         this.currentPlayer = currentPlayer;

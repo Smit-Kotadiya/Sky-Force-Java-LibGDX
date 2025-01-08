@@ -25,17 +25,18 @@ public class Engine {
         fields[1] = new Field(1, 6, null, false);
     }
 
-    private boolean fieldsFilled(){
-        return fields[0].isOccupied() && fields[1].isOccupied();
+    public boolean fieldsFilled(){
+        return !fields[0].isOccupied() && !fields[1].isOccupied();
     }
 
     public boolean placeDice(int fieldIndex, int diceValue, Boolean playerRole){
         System.out.println("engine in engine");
         Field field = fields[fieldIndex];
        //if(field.canPlaceDice(diceValue, playerRole)){
-        System.out.println(fieldsFilled());
+        System.out.println("fields are filled "+fieldsFilled());
             field.setFieldDiceValue(diceValue);
-        System.out.println(fields[fieldIndex].isOccupied());
+        System.out.println("fields are filled "+fieldsFilled());
+        System.out.println("cuurr field index is filled"+ !fields[fieldIndex].isOccupied());
 
             if(!fields[0].isOccupied() && !fields[1].isOccupied()){
                 System.out.println("speed calculate");
@@ -65,7 +66,7 @@ public class Engine {
         return false;
     }
 
-    public Field[] getFields(){ return fields; }
+    public Field getAField(int index){ return fields[index]; }
 
     public int getSpeed(){ return Speed; }
 
@@ -74,6 +75,8 @@ public class Engine {
     public void resetRound(){
         fields[0] = new Field(1, 6, null, true);
         fields[1] = new Field(1, 6, null, false);
+        Win=false;
+        System.out.println(!fields[0].isOccupied());
     }
 
 }

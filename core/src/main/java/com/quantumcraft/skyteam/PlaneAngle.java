@@ -58,7 +58,7 @@ public class PlaneAngle {
 
     public boolean issafeAngle()
     {
-        if(-81 <= currentValue && currentValue <= 81)
+        if(-54 <= currentValue && currentValue <= 54)
         {
             return true;
           /*  if(angle.getAngle == 0)

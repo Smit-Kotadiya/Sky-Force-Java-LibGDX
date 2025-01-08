@@ -38,4 +38,7 @@ public class Flaps {
     public int getCurrentPosition(){ return currentPosition; }
 
     public Field[] getFields(){ return fields; }
+
+    public Field getAField(int index){ return fields[index]; }
+
 }

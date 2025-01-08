@@ -1,131 +1,193 @@
 package com.quantumcraft.skyteam;
+import java.util.ArrayList;
 import java.util.Scanner;
 public class GameLogic {
-}
- /*   GameLogic()
-    {
 
-        //Board board = new Board();
+    protected boolean gameOver;
+    private Airport airport;
+    private PlaneAngle angle;
+    private Engine engine;
+    private Breaks breaks;
+    private Flaps flaps;
+    private Wheels wheels;
+    private Radio radio;
+    private Coffee coffee;
+    private Pilot pilot;
+    private Copilot copilot;
+    private ApproachTrack[] track;
+    private Round[] round;
+    protected int roundNumber, reroll;
+    protected boolean currentPlayer;
+    protected Round currentRound;
+    protected ApproachTrack currentTrack;
+protected  boolean gameWon;
 
-        Airport airport = new Airport();
-        ApproachTrack[] track = airport.getApproach();
-        Round[] round = new Round[7];
-        PlaneAngle angle = new PlaneAngle();
-        Engine engine = new Engine();
-        Breaks breaks = new Breaks();
-        Wheels wheels = new Wheels();
-        Flaps flaps = new Flaps();
-        Radio radio = new Radio();
-        Coffee coffee = new Coffee();
-        Pilot pilot = new Pilot();
-        Copilot copilot = new Copilot();
-        ArrayList<Integer> dices = new ArrayList<>();
+    GameLogic(Airport airport, PlaneAngle angle, Engine engine, Breaks breaks,
+              Wheels wheels, Flaps flaps, Radio radio, Coffee coffee, Pilot pilot, Copilot copilot) {
 
-        for (int i = 0; i < 7; i++)
-        {
-            round[i] = new Round();
-        }
+        this.gameOver = false;
+        this.gameWon=false;
+        this.airport = airport;
+        track = airport.getApproach();
+        this.angle = angle;
+        this.engine = engine;
+        this.breaks = breaks;
+        this.wheels = wheels;
+        this.flaps = flaps;
+        this.radio = radio;
+        this.coffee = coffee;
+        this.pilot = pilot;
+        this.copilot = copilot;
+        this.round = new Round[7];
 
-        round[0].setRound(6000, PILOT, true, false);
-        round[1].setRound(5000, COPILOT, false, false);
-        round[2].setRound(4000, PILOT, true, false);
-        round[3].setRound(3000, PILOT, false, false);
-        round[4].setRound(2000, PILOT, true, false);
-        round[5].setRound(1000, COPILOT, false, false);
-        round[6].setRound(0, PILOT, false, true);
+        round[0] = new Round(6000, true, true, false);
+        round[1] = new Round(5000, false, false, false);
+        round[2] = new Round(4000, true, true, false);
+        round[3] = new Round(3000, true, false, false);
+        round[4] = new Round(2000, false, true, false);
+        round[5] = new Round(1000, false, false, false);
+        round[6] = new Round(0, true, false, true);
 
-        int roundNumber = -1, reroll = 0, trackNumber = 0, coffeeFieldIndex = 0;
-        boolean pilotCheck, copilotCheck;
-
-        ApproachTrack currentTrack = track[trackNumber];
-        Round currentRound = round[0];
-        ApproachTrack nearestPlane = getNearestPlane();
-        Role currentPlayer;
-        Field[] engineField = getFields();
-        Field[] angleField = getFields();
+        roundNumber = -1;
+        reroll = 0;
         Scanner in = new Scanner(System.in);
-
         startGame();
     }
 
-    public void startGame()
-    {
+    public void startGame() {
         System.out.println("You have 30 seconds to decide for selecting your Roles: Pilot or Copilot");
-        Thread.sleep(30_000);
+        /*try {
+            Thread.sleep(30_000);
+        } catch (InterruptedException e) {
+            System.out.println("Game interrupted. Proceeding to the next round...");
+        }*/
         roundBegin();
     }
 
-    public void roundBegin()
-    {
-        //pilotCheck = null, copilotCheck = null;
-        currentRound = round[++roundNumber]; //changes round(height)
+    public void roundBegin() {
+        System.out.println("round begins");
+        roundNumber += 1;
+        System.out.println("curr round " + roundNumber);
+        currentRound = round[roundNumber]; //changes round(height)
 
 
-        if(currentRound.getReroll()) //checks for reroll token with new round
+        if (currentRound.getReroll()) //checks for reroll token with new round
         {
             reroll++;
         }
+        currentPlayer = currentRound.getcurrentPlayer(); //how is playing right now
 
         //Show Current Status
-        System.out.println("The Board is ready, now " + currentPlayer + " goes first" );
+        System.out.println("The Board is ready, now " + currentPlayer + " goes first");
         System.out.println("Current Status: ");
         System.out.println("Plane is at " + currentRound.getHeight() + " meters of Height");
         System.out.println(airport.getDistancetoNearestPlane(roundNumber));
         System.out.println("Plane Angle is " + angle.getAngle() + " degrees(Hint: The Angle should stay between -30 to 30 degrees");
         System.out.println("You have " + reroll + " reroll Tokens");
         System.out.println((wheels.getCurrentPosition() + 1) + " Wheel(s) deployed");
-        System.out.println((flaps.getCurrentPosition() + 1 ) + " Flap(s) deployed");
+        System.out.println((flaps.getCurrentPosition() + 1) + " Flap(s) deployed");
         System.out.println((breaks.getCurrentPosition() + 1) + " Break(s) pulled");
-        System.out.println("You have " + (coffeeFieldIndex+1) + " available");
-
-
-
-        currentPlayer = currentRound.getCurrentPlayer(); //how is playing right now
         System.out.println(currentPlayer + " goes First");
         System.out.println("Other Player, Please look away");
         System.out.println("Now, Role the Dice!");
 
-        for(int i=0; i<2;i++)                         //Both gets Chance
-        {
-            if(currentPlayer == PILOT)
-            {
-                pilotsTurn();
-            }
-            else
-            {
-                copilotsTurn();
-            }
-            changeTurn();
-        }
-        trackNumber += engine.getSpeed();
-        currentTrack = track[trackNumber];         //gets Near to airport, declared here because diceValue of both the player is needed
 
-        if(roundNumber == round.length()-1)        //checks if it is last Round
+        if (roundNumber == (round.length - 1))        //checks if it is last Round
         {
-            if(lastRoundCheck())
-            {
-                System.out.println("Last Round Ended");
-                System.out.println("Congratulations, Plane Landed Safely, You won the Game!!!"); //Winning the Game
-            }
+            winCheck();
         }
-        else
-        {
-            nextRound();                          //Clears dice Value from fields like Angle, Engine and Radio
+
+        }
+
+
+    public void checkconditionds() {
+        if (!engine.fieldsFilled()) {
+            gameOver = true;
+        }
+        if (!angle.fieldsFilled()) {
+            gameOver = true;
+        }
+
+        if (!angle.issafeAngle()) {
+            gameOver = true;
         }
     }
 
-    public void nextRound()
-    {
-        for(int i=0; i<2; i++)
-        {
-            angleField[i].unsetFieldDiceValue();
-            engineField[i].unsetFieldDiceValue();
+    public void checkplanescondition() {
+        currentTrack = airport.getcurrtrack();
+        if (currentTrack.isPlane()) {
+            gameOver = true;
         }
-        radio.unsetRadio();
+
+        for(int i=0;i<airport.getcurrpos();i++) {
+            if (airport.getATrack(i).isPlane())
+            {
+                gameOver=true;
+            }
+        }
+
+
+        if(airport.getcurrpos()>6){
+            gameOver=true;
+        }
+
+    }
+
+    public void checkorientationcondition() {
+        if (!angle.issafeAngle()) {
+            gameOver = true;
+        }
+    }
+
+
+    public void nextRound() {
+
         roundBegin();
     }
 
 
+    public void winCheck() {
+        currentTrack = airport.getcurrtrack();
+        boolean flapsmarker=true;
+        boolean breaksmarker=true;
+        boolean wheelsmarker=true;
+   boolean speedval=true;
+
+        for (int i = 0; i < 4; i++) {
+            if (!flaps.getAField(i).isSwitchActive()) {
+           flapsmarker=false;
+            }
+        }
+
+        for (int i = 0; i < 3; i++) {
+            if (!wheels.getAField(i).isSwitchActive()) {
+                wheelsmarker=false;
+            }
+        }
+
+        for (int i = 0; i < 3; i++) {
+            if (!breaks.getAField(i).isSwitchActive()) {
+                breaksmarker=false;
+            }
+        }
+
+     if(!(engine.getAField(0).getFieldDiceValue() + engine.getAField(1).getFieldDiceValue()<6)){
+         speedval=false;
+     }
+
+
+        if (airport.getcurrpos() == 6 &&angle.getAngle()==0  && breaksmarker && wheelsmarker && flapsmarker &&speedval ) {
+            System.out.println("you won the game");
+            gameWon=true;
+        }else{
+            gameOver=true;
+        }
+    }
+}
+
+
+
+/*
     public void pilotsTurn()
     {
 

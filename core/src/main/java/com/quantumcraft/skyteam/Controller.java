@@ -12,6 +12,9 @@ import java.util.ArrayList;
 
 public class Controller {
 
+    private Game game;
+
+
     private GameScreen gameScreen;
 private Player player;
 private Pilot pilot;
@@ -24,12 +27,18 @@ private Coffee coffee;
 private PlaneAngle planeAngle;
 private Airport airport;
 private Radio radio;
-
+private GameLogic gameLogic;
 protected ArrayList<Integer> indices;
 
-    public Controller() {
-
+    public Controller(Game game) {
+this.game=game;
 indices= new ArrayList<>();
+    }
+
+
+    public Game getGame() {
+        System.out.println("game was called");
+        return game;
     }
 
     public void setPlayer(Player player) {
@@ -60,7 +69,7 @@ public void setBreaks(Breaks breaks){  this.breaks=breaks;}
     public  void setAirport(Airport airport){this.airport=airport;}
 
     public  void setRadio(Radio radio){this.radio=radio;}
-
+public void setGameLogic(GameLogic gameLogic){  this.gameLogic=gameLogic;}
 
     public void rollPilotDice() {
         if (pilot != null) {
@@ -154,12 +163,15 @@ public void setBreaks(Breaks breaks){  this.breaks=breaks;}
         pilot.RerollState(indices);
         System.out.println("reroll called");
         indices.clear();
+        gameLogic.reroll--;
     }
 
     public void creroll(){
         copilot.RerollState(indices);
         System.out.println("reroll called");
         indices.clear();
+        gameLogic.reroll--;
+
     }
 
 
@@ -238,6 +250,21 @@ copilot.useCoffeeFall(diceindex);
         airport.setcurrpos(i);
     }
 
+public void logicCheckRound(){
+        gameLogic.checkconditionds();
+}
+
+    public void logicCheckPlanes(){
+        gameLogic.checkplanescondition();
+    }
+
+    public void logicCheckOrientation(){
+        gameLogic.checkorientationcondition();
+    }
+
+    public void logicCheckWin(){
+        gameLogic.winCheck();
+    }
 
     public void nextRound(){
         pilot.resetAll();
@@ -245,6 +272,7 @@ copilot.useCoffeeFall(diceindex);
         planeAngle.resetRound();
         engine.resetRound();
         radio.resetRound();
+        gameLogic.nextRound();
     }
 
     // Handle game logic and inputs during the GameScreen
