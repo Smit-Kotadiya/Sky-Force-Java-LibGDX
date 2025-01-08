@@ -40,9 +40,12 @@ OrthographicCamera camera;
     @Override
     public void render(float delta) {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        camera.update();
+        viewport.apply();
+        spriteBatch.setProjectionMatrix(viewport.getCamera().combined);
 
         spriteBatch.begin();
-        spriteBatch.draw(gameOver, 300f, 0f, 1400f, 1000f); // Adjust position and size
+        spriteBatch.draw(gameOver, 0f, 0f, 16f, 9f); // Adjust position and size
         spriteBatch.end();
 
     }

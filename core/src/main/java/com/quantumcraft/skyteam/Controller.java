@@ -41,6 +41,17 @@ indices= new ArrayList<>();
         return game;
     }
 
+    public void setGameScreen(GameScreen gamescreen){
+        this.gameScreen= gamescreen;
+    }
+
+    public GameScreen getGameScreen() {
+        System.out.println("gamescreen was called");
+        return gameScreen;
+    }
+
+
+
     public void setPlayer(Player player) {
         this.player = player;
     }

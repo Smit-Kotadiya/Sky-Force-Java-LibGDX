@@ -33,16 +33,19 @@ public class GameWonScreen implements Screen {
         camera = new OrthographicCamera();
         viewport = new FitViewport(16, 9, camera);
         spriteBatch = new SpriteBatch();
-       gameWon = new Texture("gamewon.jpg");
+       gameWon = new Texture("gamewon.jpeg");
         // Initialize any resources here if needed
     }
 
     @Override
     public void render(float delta) {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        camera.update();
+        viewport.apply();
+        spriteBatch.setProjectionMatrix(viewport.getCamera().combined);
 
         spriteBatch.begin();
-       spriteBatch.draw(gameWon, 300f, 0f, 1400f, 1000f); // Adjust position and size
+       spriteBatch.draw(gameWon, 0f, 0f, 16f, 9f); // Adjust position and size
         spriteBatch.end();
 
     }

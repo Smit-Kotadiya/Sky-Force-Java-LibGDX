@@ -23,9 +23,13 @@ public class StartScreen implements Screen {
     private Texture startbut;
     private Rectangle buttonRegion;
     Vector2 touchPos;
+    private GameScreen gameScreen;
 
     public StartScreen(Controller controller) {
     this.controller= controller;
+
+    this.gameScreen = new GameScreen(controller);
+    controller.setGameScreen(gameScreen); // Store the GameScreen in the Controller
 
     }
 
@@ -58,10 +62,7 @@ touchPos= new Vector2();
 
 public void input() {
 
-    if (Gdx.input.isKeyPressed(Input.Keys.S)) {
-        controller.getGame().setScreen(new GameScreen(controller));
 
-    }
             if (Gdx.input.justTouched()) {
                 System.out.println("working touch");
                 touchPos.set(Gdx.input.getX(), Gdx.input.getY());
@@ -69,7 +70,7 @@ public void input() {
 
                 if (buttonRegion.contains(touchPos.x, touchPos.y)) {
                     System.out.println("region not selected works");
-                    controller.getGame().setScreen(new GameScreen(controller));
+                    controller.getGame().setScreen(gameScreen);
                 }
             }
         }

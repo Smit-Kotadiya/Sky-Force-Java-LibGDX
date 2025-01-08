@@ -14,19 +14,21 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
 public class PauseScreen implements Screen {
-    private Game game; // Reference to the main game instance
+    private Controller controller; // Reference to the main game instance
     private SpriteBatch spriteBatch;
     FitViewport viewport;
     OrthographicCamera camera;
     private Texture lookaway;
+    private Texture resumebut;
+    private Texture turntext;
     private Rectangle buttonRegion;
     Vector2 touchPos;
     private GameScreen gamescreen;
 
 
-    public PauseScreen(Game game, GameScreen gamescreen) {
-        this.game= game;
-       this.gamescreen=gamescreen;
+    public PauseScreen(Controller controller) {
+        this.controller=controller;
+       //this.gamescreen=gamescreen;
     }
 
 
@@ -35,8 +37,10 @@ public class PauseScreen implements Screen {
     public void show() {
         camera = new OrthographicCamera();
         spriteBatch = new SpriteBatch();
-        lookaway= new Texture("lookaway.jpg");
-        buttonRegion= new Rectangle(6.2f, 2f, 3.7f, 2f);
+        lookaway= new Texture("lookaway.jpeg");
+        resumebut= new Texture("resumebut.png");
+turntext= new Texture("turntext.png");
+        buttonRegion= new Rectangle(7.5f, 2f, 1.5f, 0.8f);
         touchPos= new Vector2();
         viewport = new FitViewport(16, 9, camera);  // Set the world size (e.g., 16:9 aspect ratio)
 
@@ -66,7 +70,7 @@ public class PauseScreen implements Screen {
 
             if (buttonRegion.contains(touchPos.x, touchPos.y)) {
                 System.out.println("region not selected works");
-                game.setScreen(gamescreen);
+                controller.getGame().setScreen(controller.getGameScreen());
             }
         }
     }
@@ -81,6 +85,8 @@ public class PauseScreen implements Screen {
 
         spriteBatch.begin();
         spriteBatch.draw(lookaway, 0f, 0f, 16f, 9f); // Adjust position and size
+        spriteBatch.draw(resumebut,7.5f, 2f, 1.5f, 0.8f); // Adjust position and size
+        spriteBatch.draw(turntext,5.5f, 3f, 6f, 4f); // Adjust position and size
 
         spriteBatch.end();
 
