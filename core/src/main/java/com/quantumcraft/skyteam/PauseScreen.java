@@ -28,7 +28,6 @@ public class PauseScreen implements Screen {
 
     public PauseScreen(Controller controller) {
         this.controller=controller;
-       //this.gamescreen=gamescreen;
     }
 
 

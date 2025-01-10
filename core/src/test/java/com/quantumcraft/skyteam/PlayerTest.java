@@ -1,135 +1,122 @@
 package com.quantumcraft.skyteam;
 
-import com.badlogic.gdx.math.Vector2;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+
 import java.util.ArrayList;
 
-class PlayerTest {
+public class PlayerTest {
 
     private Player player;
-    private Dice dice;
 
     @BeforeEach
-    void setUp() {
+    public void setup() {
         player = new Player();
-        dice = new Dice(); // Assuming Dice is a separate class that simulates rolling dice
-    }
 
-    @Test
-    void testRollDice() {
-        // Test if roll_dice generates 4 dice values
-        ArrayList<Integer> diceValues = player.roll_dice();
-        assertEquals(4, diceValues.size(), "There should be exactly 4 dice values.");
-        for (Integer value : diceValues) {
-            assertTrue(value >= 1 && value <= 6, "Dice value should be between 1 and 6.");
+        player.diceValues = new ArrayList<>();
+        player.placedDice = new ArrayList<>();
+        player.RerollState = new ArrayList<>();
+
+        for (int i = 0; i < 4; i++) {
+            player.diceValues.add(0);
+            player.placedDice.add(false);
+            player.RerollState.add(false);
         }
     }
 
-
-
     @Test
-    void testPlaceOrientation() {
-        // Test if dice is placed in the pilot's position correctly
-        player.diceValues = new ArrayList<>();
-        player.diceValues.add(3);
-        player.placedDice = new ArrayList<>();
-        player.placedDice.add(false); // mark dice as not placed
-
-        player.Pilot_PossiblePositions = new ArrayList<>();
-        player.Pilot_PossiblePositions.add(new Vector2(100f, 200f)); // set possible position for pilot
-        player.CoPilot_PossiblePositions = new ArrayList<>();
-        player.CoPilot_PossiblePositions.add(new Vector2(100f, 200f));
-player.DiceSelected_index=0;
-Vector2 pos= dice.getPilot_DicePositions(0);
-        System.out.println(pos.x +"and "+ pos.y);
-        player.place_orientation();
-        Vector2 npos= dice.getPilot_DicePositions(0);
-        System.out.println(npos.x +"and "+ npos.y);
-
-        // Check if dice has been placed
-        assertTrue(player.placedDice.get(0), "Dice should be placed.");
+    public void testRollDice() {
+        ArrayList<Integer> rolledValues = player.roll_dice();
+        assertEquals(4, rolledValues.size());
+        for (int value : rolledValues) {
+            assertTrue(value >= 1 && value <= 6, "Dice value should be between 1 and 6");
+        }
     }
 
     @Test
-    void testPlaceEngine() {
-        // Test placing dice on engine
-        player.diceValues = new ArrayList<>();
-        player.diceValues.add(2);
-        player.placedDice = new ArrayList<>();
-        player.placedDice.add(false);
+    public void testPlaceOrientation() {
+        player.DiceSelected_index = 0;
+        player.place_orientation();
 
-        player.Pilot_PossiblePositions = new ArrayList<>();
-        player.Pilot_PossiblePositions.add(new Vector2(150f, 250f));
-        player.CoPilot_PossiblePositions = new ArrayList<>();
-        player.CoPilot_PossiblePositions.add(new Vector2(150f, 250f));
-        player.CoPilot_PossiblePositions.add(new Vector2(150f, 250f));
+        assertTrue(player.placedDice.get(0), "Dice should be marked as placed");
+        assertEquals(1, player.orientationState, "Orientation state should be set to 1");
+        assertEquals(-1, player.DiceSelected_index, "Selected dice index should be reset to -1");
+    }
 
-
+    @Test
+    public void testPlaceEngine() {
+        player.DiceSelected_index = 1;
         player.place_engine();
 
-        assertTrue(player.placedDice.get(0), "Dice should be placed on engine.");
+        assertTrue(player.placedDice.get(1), "Dice should be marked as placed");
+        assertEquals(1, player.engineState, "Engine state should be set to 1");
+        assertEquals(-1, player.DiceSelected_index, "Selected dice index should be reset to -1");
     }
 
     @Test
-    void testPlaceCoffee() {
-        // Test placing coffee dice (pilot role)
-        player.diceValues = new ArrayList<>();
-        player.diceValues.add(6);
-        player.placedDice = new ArrayList<>();
-        player.placedDice.add(false);
-
-        player.Coffee_PossiblePositions = new ArrayList<>();
-        player.Coffee_PossiblePositions.add(new Vector2(200f, 300f));
-
-
+    public void testPlaceCoffee() {
+        player.DiceSelected_index = 2;
         player.place_coffee(0);
 
-        // Check that coffee has been placed
-        assertTrue(player.coffee[0], "Coffee dice should be placed.");
-        assertTrue(player.placedDice.get(0), "Dice should be placed.");
+        assertTrue(Player.coffee[0], "Coffee slot 0 should be marked as used");
+        assertTrue(player.placedDice.get(2), "Dice should be marked as placed");
+        assertEquals(-1, player.DiceSelected_index, "Selected dice index should be reset to -1");
     }
 
     @Test
-    void testRerollSelectedDice() {
-        // Test rerolling dice
-        player.diceValues = new ArrayList<>();
-        player.diceValues.add(2);
-        player.diceValues.add(4);
-        player.diceValues.add(5);
-        player.diceValues.add(1);
+    public void testUseCoffeeRise() {
+        player.coffeestate = true;
+        player.diceValues.set(0, 3);
+        player.useCoffeeRise(0);
 
-        // Simulate reroll state
-        player.RerollState = new ArrayList<>();
-        for (int i = 0; i < 4; i++) {
-            player.RerollState.add(false); // No rerolls initially
-        }
+        assertEquals(4, player.diceValues.get(0), "Dice value should increase by 1");
+        assertFalse(player.coffeestate, "Coffee state should be reset");
+    }
 
-        ArrayList<Integer> indices = new ArrayList<>();
-        indices.add(2);
+    @Test
+    public void testUseCoffeeFall() {
+        player.coffeestate = true;
+        player.diceValues.set(1, 5);
+        player.useCoffeeFall(1);
 
-        player.RerollState(indices); // Reroll the third dice (index 2)
-        System.out.println(player.RerollState);
+        assertEquals(4, player.diceValues.get(1), "Dice value should decrease by 1");
+        assertFalse(player.coffeestate, "Coffee state should be reset");
+    }
+
+
+
+    @Test
+    public void testRerollSelectedDice() {
+        player.RerollState.set(0, true);
+        player.RerollState.set(2, true);
+
         player.rerollSelectedDice();
-        System.out.println(player.diceValues);
 
-        // Check that the rerolled dice has a new value
-        assertNotEquals(5, player.diceValues.get(2), "The rerolled dice value should not be the same.");
+        assertTrue(player.diceValues.get(0) >= 1 && player.diceValues.get(0) <= 6, "Dice 0 should be rerolled");
+        assertTrue(player.diceValues.get(2) >= 1 && player.diceValues.get(2) <= 6, "Dice 2 should be rerolled");
+        assertFalse(player.RerollState.get(0), "Reroll state for dice 0 should be reset");
+        assertFalse(player.RerollState.get(2), "Reroll state for dice 2 should be reset");
     }
 
     @Test
-    void testIsDiceFlaggedForReroll() {
-        // Test if dice are flagged for reroll
-        player.diceValues = new ArrayList<>();
-        player.diceValues.add(2);
-        player.diceValues.add(4);
+    public void testResetAll() {
+        player.diceValues.set(0, 5);
+        player.placedDice.set(0, true);
+        player.RerollState.set(0, true);
+        Player.coffee[0] = true;
+        player.coffeestate = true;
+        player.orientationState = 1;
+        player.engineState = 1;
 
-        player.RerollState = new ArrayList<>();
-        player.RerollState.add(true);  // First dice is flagged for reroll
-        player.RerollState.add(false); // Second dice is not flagged
+        player.resetAll();
 
-        assertTrue(player.isDiceFlaggedForReroll(0), "First dice should be flagged for reroll.");
-        assertFalse(player.isDiceFlaggedForReroll(1), "Second dice should not be flagged for reroll.");
+        assertTrue(player.diceValues.isEmpty(), "Dice values should be cleared");
+        assertFalse(player.rollState, "Roll state should be reset");
+        assertEquals(0, player.orientationState, "Orientation state should be reset");
+        assertEquals(0, player.engineState, "Engine state should be reset");
+        assertFalse(Player.coffee[0], "Coffee state should be reset");
+        assertFalse(player.coffeestate, "Coffee active state should be reset");
+        assertEquals(-1, player.DiceSelected_index, "Selected dice index should be reset");
     }
 }

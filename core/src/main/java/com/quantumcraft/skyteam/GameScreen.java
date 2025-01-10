@@ -574,7 +574,7 @@ screenschange=0;
         if (allElementsAreNull(pilotDiceRegions) && allElementsAreNull(copilotDiceRegions) && pilotDiceRegions.size()!=0 && pilot.rollState) {
             System.out.println("All elements are null. Proceeding to next round.");
             if(gameLogic.roundNumber==6){
-                controller.logicCheckWin();
+                controller.logicLastCheck();
             }
             nextRound();
         }
@@ -931,23 +931,31 @@ if(dicerollbutregion.contains(touchPos.x, touchPos.y)){
         }
 
         for (int i = 0; i < 3; i++) {
-            if (possibleCoffeeRegions.get(i).contains(touchPos.x, touchPos.y) && pilot.coffee[i] == false && !cupstate[i]) {
+            if (possibleCoffeeRegions.get(i).contains(touchPos.x, touchPos.y) && pilot.coffee[i] == false && (!cupstate[0] || !cupstate[1] || !cupstate[2])) {
                 System.out.println("coffee" + i + " selected");
                 System.out.println(pilot.coffee[i]);
                 controller.pilotsetcoffee(i);
 
                 System.out.println(pilot.coffee[i]);
                 if (pilot.coffee[i]) {
-                    if(i==0 && !cupstate[0]){cuppositions.get(0).set(2.58f,0.91f);
-                    cupstate[0]= true;
-                    }
-                    if(i==1 && !cupstate[1]){cuppositions.get(1).set(2.58f,0.30f);
-                    cupstate[1]=true;
-                    }
+                    for(int j=0;j<3;j++) {
+                        if(!cupstate[j]) {
+                            if (j==0) {
+                                cuppositions.get(0).set(2.58f, 0.91f);
+                                cupstate[0] = true;
+                            }
+                            if (j==1) {
+                                cuppositions.get(1).set(2.58f, 0.30f);
+                                cupstate[1] = true;
+                            }
 
-                    if(i==2 && !cupstate[2]) {cuppositions.get(2).set(3.28f,0.30f);
-                    cupstate[2]=true;
-                    }  //2.58  0.30   ,3.28  0.30,   2.58f  0.91f
+                            if (j==2) {
+                                cuppositions.get(2).set(3.28f, 0.30f);
+                                cupstate[2] = true;
+                            }
+                            break;
+                        }
+                    }//2.58  0.30   ,3.28  0.30,   2.58f  0.91f
 
                     controller.partcoffeeset(i,pilot.diceValues.get(selected));
 
@@ -1285,24 +1293,31 @@ if(dicerollbutregion.contains(touchPos.x, touchPos.y)){
 
 
                 for (int i = 0; i < 3; i++) {
-                    if (possibleCoffeeRegions.get(i).contains(touchPos.x, touchPos.y) && copilot.coffee[i] == false && !cupstate[i]) {
+                    if (possibleCoffeeRegions.get(i).contains(touchPos.x, touchPos.y) && copilot.coffee[i] == false && (!cupstate[0]||!cupstate[1]||!cupstate[2])) {
                         System.out.println("coffee" + i + " selected");
                         System.out.println(copilot.coffee[i]);
                         controller.copilotsetcoffee(i);
 
-                        System.out.println(pilot.coffee[i]);
+                        System.out.println(copilot.coffee[i]);
                         if (copilot.coffee[i]) {
 
-                            if(i==0 && !cupstate[0]){cuppositions.get(0).set(2.58f,0.91f);
-                                cupstate[0]= true;
+                            for(int j=0;j<3;j++) {
+                                if(!cupstate[j]) {
+                                    if (j==0) {
+                                        cuppositions.get(0).set(2.58f, 0.91f);
+                                        cupstate[0] = true;
+                                    }
+                                    if (j==1) {
+                                        cuppositions.get(1).set(2.58f, 0.30f);
+                                        cupstate[1] = true;
+                                    }
 
-                            }
-                            if(i==1 && !cupstate[1]){cuppositions.get(1).set(2.58f,0.30f);
-                                cupstate[1]=true;
-                            }
-
-                            if(i==2 && !cupstate[2]) {cuppositions.get(2).set(3.28f,0.30f);
-                                cupstate[2]=true;
+                                    if (j==2) {
+                                        cuppositions.get(2).set(3.28f, 0.30f);
+                                        cupstate[2] = true;
+                                    }
+                                    break;
+                                }
                             }  //2.58  0.30   ,3.28  0.30,   2.58f  0.91f
 
                             controller.partcoffeeset(i,copilot.diceValues.get(selected));

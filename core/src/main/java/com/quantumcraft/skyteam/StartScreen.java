@@ -25,8 +25,8 @@ public class StartScreen implements Screen {
     Vector2 touchPos;
     private GameScreen gameScreen;
 
-    public StartScreen(Controller controller) {
-    this.controller= controller;
+    public StartScreen(Game game) {
+    controller= new Controller(game);
 
     this.gameScreen = new GameScreen(controller);
     controller.setGameScreen(gameScreen); // Store the GameScreen in the Controller

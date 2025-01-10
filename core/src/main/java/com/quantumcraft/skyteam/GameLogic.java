@@ -20,13 +20,14 @@ public class GameLogic {
     protected boolean currentPlayer;
     protected Round currentRound;
     protected ApproachTrack currentTrack;
-protected  boolean gameWon;
+    protected boolean gameWon;
+    protected boolean wincheckatend;
 
     GameLogic(Airport airport, PlaneAngle angle, Engine engine, Breaks breaks,
               Wheels wheels, Flaps flaps, Radio radio, Coffee coffee, Pilot pilot, Copilot copilot) {
-
+        wincheckatend = false;
         this.gameOver = false;
-        this.gameWon=false;
+        this.gameWon = false;
         this.airport = airport;
         track = airport.getApproach();
         this.angle = angle;
@@ -42,7 +43,7 @@ protected  boolean gameWon;
 
         round[0] = new Round(6000, true, true, false);
         round[1] = new Round(5000, false, false, false);
-        round[2] = new Round(4000, true, true, false);
+        round[2] = new Round(4000, true, false, false);
         round[3] = new Round(3000, true, false, false);
         round[4] = new Round(2000, false, true, false);
         round[5] = new Round(1000, false, false, false);
@@ -91,13 +92,14 @@ protected  boolean gameWon;
         System.out.println("Other Player, Please look away");
         System.out.println("Now, Role the Dice!");
 
-
-        if (roundNumber == (round.length - 1))        //checks if it is last Round
-        {
+        if (roundNumber == 6) {
+            checkLastRoundStart();
+            if(engine.fieldsFilled()){
             winCheck();
+            }
         }
 
-        }
+    }
 
 
     public void checkconditionds() {
@@ -119,19 +121,20 @@ protected  boolean gameWon;
             gameOver = true;
         }
 
-        for(int i=0;i<airport.getcurrpos();i++) {
-            if (airport.getATrack(i).isPlane())
-            {
-                gameOver=true;
+        for (int i = 0; i < airport.getcurrpos(); i++) {
+            if (airport.getATrack(i).isPlane()) {
+                gameOver = true;
             }
         }
 
+        if (roundNumber < 6) {
+            if (airport.getcurrpos() > 6) {
+                gameOver = true;
+            }
 
-        if(airport.getcurrpos()>6){
-            gameOver=true;
         }
-
     }
+
 
     public void checkorientationcondition() {
         if (!angle.issafeAngle()) {
@@ -146,43 +149,60 @@ protected  boolean gameWon;
     }
 
 
+    public void checkLastRoundStart() {
+        if (airport.getcurrpos() != 6) {
+            gameOver = true;
+        }
+
+
+    }
+
     public void winCheck() {
         currentTrack = airport.getcurrtrack();
-        boolean flapsmarker=true;
-        boolean breaksmarker=true;
-        boolean wheelsmarker=true;
-   boolean speedval=true;
+        boolean flapsmarker = true;
+        boolean breaksmarker = true;
+        boolean wheelsmarker = true;
+        boolean speedval = true;
 
         for (int i = 0; i < 4; i++) {
             if (!flaps.getAField(i).isSwitchActive()) {
-           flapsmarker=false;
+                flapsmarker = false;
             }
         }
 
         for (int i = 0; i < 3; i++) {
             if (!wheels.getAField(i).isSwitchActive()) {
-                wheelsmarker=false;
+                wheelsmarker = false;
             }
         }
 
         for (int i = 0; i < 3; i++) {
             if (!breaks.getAField(i).isSwitchActive()) {
-                breaksmarker=false;
+                breaksmarker = false;
             }
         }
 
-     if(!(engine.getAField(0).getFieldDiceValue() + engine.getAField(1).getFieldDiceValue()<6)){
-         speedval=false;
-     }
-
-
-        if (airport.getcurrpos() == 6 &&angle.getAngle()==0  && breaksmarker && wheelsmarker && flapsmarker &&speedval ) {
-            System.out.println("you won the game");
-            gameWon=true;
-        }else{
-            gameOver=true;
+        if (!(engine.getAField(0).getFieldDiceValue() + engine.getAField(1).getFieldDiceValue() < 6)) {
+            speedval = false;
         }
+
+
+        if (airport.getcurrpos() == 6 && angle.getAngle() == 0 && breaksmarker && wheelsmarker && flapsmarker && speedval) {
+            System.out.println("you won the game");
+            gameWon = true;
+        } else {
+            if (wincheckatend) {
+                gameOver = true;
+            }
+        }
+
+
     }
+
+    public void setLastCheck(){
+        wincheckatend=true;
+    }
+
 }
 
 

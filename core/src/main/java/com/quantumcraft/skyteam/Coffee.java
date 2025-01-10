@@ -49,21 +49,21 @@ public class Coffee {
         return false;
     }
 
-    public int useCoffee(int diceValue, boolean increase){
-        if(diceValue == 1 && !increase || diceValue == 6 && increase) return -1;
-        System.out.println("usecoffee in coffee");
-        System.out.println("dice vlauein coffee"+ diceValue);
-        System.out.println(increase);
-        if(coffeeSlots[0]){
-            for(int i = 2; i >= 0; i--){
-                if(coffeeSlots[i]){
-                    coffeeSlots[i] = false;
-                    if(increase) return diceValue+1;
-                    return diceValue-1;
+    public void useCoffee(int diceValue, boolean increase){
+        if(!(diceValue == 1 && !increase || diceValue == 6 && increase)) {
+            System.out.println("usecoffee in coffee");
+            System.out.println("dice value in coffee" + diceValue);
+            System.out.println(increase);
+            if (coffeeSlots[0] || coffeeSlots[1] || coffeeSlots[2]) {
+                for (int i = 2; i >= 0; i--) {
+                    if (coffeeSlots[i]) {
+                        coffeeSlots[i] = false;
+                        break;
+                    }
                 }
             }
         }
-        return -1;
+
     }
 
     public boolean hasActiveCoffeeSlot() {
