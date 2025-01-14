@@ -1,4 +1,4 @@
-package com.quantumcraft.skyteam;
+  package com.quantumcraft.skyteam;
 
 public class PlaneAngle {
     private int currentValue = 0;
@@ -16,11 +16,14 @@ public class PlaneAngle {
         fields[1] = new Field(1, 6, null, false);
     }
 
+
+    /*Checks if there is already a dice on the field*/
     public boolean fieldsFilled()
     {
         return !fields[0].isOccupied() && !fields[1].isOccupied();
     }
 
+    /*Checks if the diceValue is allowed on the field*/
     public boolean placeDice(int fieldIndex, int diceValue, boolean playerRole)
     {
         System.out.println("place dice in plane angle class");
@@ -39,6 +42,7 @@ public class PlaneAngle {
         //return false;
     }
 
+    /*calculates angle after both the dices are placed*/
 
     public void calculateAngle(int p_dice, int cp_dice)
     {
@@ -50,12 +54,14 @@ public class PlaneAngle {
         updateAngle(angle);
     }
 
+    /*Updates Angle*/
     private void updateAngle(int angle)
     {
         currentValue = currentValue + angle;
         System.out.println("curr valu"+currentValue);
     }
 
+    /*checks for a plane crash*/
     public boolean issafeAngle()
     {
         if(-54 <= currentValue && currentValue <= 54)
@@ -91,10 +97,12 @@ public class PlaneAngle {
         return fields[index].isOccupied();
     }
 
-public void resetRound(){
-    fields[0] = new Field(1, 6, null, true);
-    fields[1] = new Field(1, 6, null, false);
-}
+    /* Removes the dice in each round*/
+    public void resetRound()
+    {
+        fields[0] = new Field(1, 6, null, true);
+        fields[1] = new Field(1, 6, null, false);
+    }
 
 
 }

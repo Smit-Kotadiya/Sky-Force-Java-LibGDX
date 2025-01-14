@@ -8,7 +8,12 @@ public class Airport {
     private int index;
     private int currpos;
 
+
     Airport()
+    {
+
+    }
+    public void setApproachTarck_Canada() //Difficulty Level: Intermediate
     {
         this.name = "YUL - Montreal-Tredeau";
         this.approach = new ApproachTrack[7];
@@ -29,6 +34,53 @@ public class Airport {
         findNearestPlane();
     }
 
+    public void setApproachTrack_Auckland()  //Difficulty Level: Easy
+    {
+        this.name = "ACK - Auckland";
+        this.approach = new ApproachTrack[7];
+
+        for(int i=0; i<7; i++)
+        {
+            approach[i] = new ApproachTrack();
+        }
+        this.approach[0].setApproachTrack(false,0, false);
+        this.approach[1].setApproachTrack(false, 0, false);
+        this.approach[2].setApproachTrack(true, 1, false);
+        this.approach[3].setApproachTrack(true, 2, false);
+        this.approach[4].setApproachTrack(true, 1, false);
+        this.approach[5].setApproachTrack(false, 0, false);
+        this.approach[6].setApproachTrack(true, 1, true);
+        currpos=0;
+
+        findNearestPlane();
+    }
+
+    public void setApproachTrack_New_Delhi() //Difficulty Level: Hard
+    {
+        this.name = "DEL - New Delhi";
+        this.approach = new ApproachTrack[7];
+
+        for(int i=0; i<7; i++)
+        {
+            approach[i] = new ApproachTrack();
+        }
+        this.approach[0].setApproachTrack(false,0, false);
+        this.approach[1].setApproachTrack(true, 2, false);
+        this.approach[2].setApproachTrack(false, 0, false);
+        this.approach[3].setApproachTrack(true, 2, false);
+        this.approach[4].setApproachTrack(true, 4, false);
+        this.approach[5].setApproachTrack(true, 2, false);
+        this.approach[6].setApproachTrack(true, 2, true);
+        currpos=0;
+
+        findNearestPlane();
+    }
+
+
+    }
+
+
+    /*finds the next nearest collison*/
     public void findNearestPlane()
     {
         for(; index < approach.length;index++)
@@ -42,6 +94,8 @@ public class Airport {
         System.out.println("The Runway is Clear!");
     }
 
+
+    /*finds the distance(Approach Track) to next nearest collison*/
     public String getDistancetoNearestPlane(int roundNumber)
     {
         if(approach[index].isPlane() == true)
@@ -60,6 +114,7 @@ public class Airport {
         return approach;
     }
 
+    /*Removes Plane*/
     public void setapproach(int val){
 
 
@@ -100,6 +155,7 @@ public class Airport {
     }
 
 
+    /*Updates Approach Track*/
     public boolean advanceTrack(int currentTrack, int steps)
     {
         for(int i=1; i<=steps; i++)

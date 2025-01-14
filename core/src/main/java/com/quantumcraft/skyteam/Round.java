@@ -5,6 +5,7 @@ public class Round {
     private boolean currentPlayer;
     private boolean reroll, touchDown;
 
+    /*Round has a height, which player goes first, does it provide a reroll, indicates if we have landed/crash-landed*/
     public Round(int height, boolean currentPlayer, boolean reroll, boolean touchDown)
     {
         this.height = height;

@@ -55,6 +55,7 @@ public class GameLogic {
         startGame();
     }
 
+    /*Starts the game*/
     public void startGame() {
         System.out.println("You have 30 seconds to decide for selecting your Roles: Pilot or Copilot");
         /*try {
@@ -65,6 +66,7 @@ public class GameLogic {
         roundBegin();
     }
 
+    /*Begins every Round*/
     public void roundBegin() {
         System.out.println("round begins");
         roundNumber += 1;
@@ -102,6 +104,7 @@ public class GameLogic {
     }
 
 
+    /*Checks if all the mandatory positions(Plane Angle and Engine) have dices*/
     public void checkconditionds() {
         if (!engine.fieldsFilled()) {
             gameOver = true;
@@ -115,6 +118,7 @@ public class GameLogic {
         }
     }
 
+    /*Checks for collison*/
     public void checkplanescondition() {
         currentTrack = airport.getcurrtrack();
         if (currentTrack.isPlane()) {
@@ -135,6 +139,7 @@ public class GameLogic {
         }
     }
 
+    /*Checks for Plane angle*/
 
     public void checkorientationcondition() {
         if (!angle.issafeAngle()) {
@@ -149,6 +154,7 @@ public class GameLogic {
     }
 
 
+    /*Checks if it is last round*/
     public void checkLastRoundStart() {
         if (airport.getcurrpos() != 6) {
             gameOver = true;
@@ -156,6 +162,7 @@ public class GameLogic {
 
 
     }
+    /*Checks win condition*/
 
     public void winCheck() {
         currentTrack = airport.getcurrtrack();
