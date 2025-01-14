@@ -78,12 +78,8 @@ public class Airport {
 
 
     }
-
-<<<<<<< HEAD
-
     /*finds the next nearest collison*/
-=======
->>>>>>> c87313dee58ead2429f54c42ea46e6a7d35742e2
+
     public void findNearestPlane()
     {
         for(; index < approach.length;index++)
