@@ -277,9 +277,7 @@ public void logicCheckRound(){
         gameLogic.winCheck();
     }
 
-    public void logicLastCheck(){
-        gameLogic.setLastCheck();
-    }
+
 
     public void nextRound(){
         pilot.resetAll();

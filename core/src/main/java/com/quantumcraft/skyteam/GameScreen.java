@@ -573,10 +573,11 @@ screenschange=0;
         // Check condition
         if (allElementsAreNull(pilotDiceRegions) && allElementsAreNull(copilotDiceRegions) && pilotDiceRegions.size()!=0 && pilot.rollState) {
             System.out.println("All elements are null. Proceeding to next round.");
-            if(gameLogic.roundNumber==6){
-                controller.logicLastCheck();
+            if(gameLogic.roundNumber<6){
+                nextRound();
+            }else{
+                gameLogic.gameOver=true;
             }
-            nextRound();
         }
 
 
@@ -742,6 +743,10 @@ if(dicerollbutregion.contains(touchPos.x, touchPos.y)){
             pilotDicePositions.get(selected).set(4.13f, 3.79f);
             controller.partengine(0,pilot.diceValues.get(selected),turn);
            if(engine.getWin()) {
+               if(gameLogic.roundNumber==6){
+                   controller.logicCheckWin();
+               }
+
                if (engine.getSpeed() == 1) {
 
                    strip1sprite.setPosition(3.3f, strip1sprite.getY() - 0.94f);
@@ -1144,6 +1149,10 @@ if(dicerollbutregion.contains(touchPos.x, touchPos.y)){
                     controller.partengine(1,copilot.diceValues.get(selected),turn);
 
                     if(engine.getWin()) {
+                        if(gameLogic.roundNumber==6){
+                            controller.logicCheckWin();
+                        }
+
                             if (engine.getSpeed() == 1) {
                                 strip1sprite.setPosition(3.3f, strip1sprite.getY() - 0.94f);
                                 for (int i = 0; i < planepositions.size(); i++) {
