@@ -11,7 +11,23 @@ public class Airport {
 
     Airport()
     {
+        this.name = "YUL - Montreal-Tredeau";
+        this.approach = new ApproachTrack[7];
 
+        for(int i=0; i<7; i++)
+        {
+            approach[i] = new ApproachTrack();
+        }
+        this.approach[0].setApproachTrack(false,0, false);
+        this.approach[1].setApproachTrack(false,0, false);
+        this.approach[2].setApproachTrack(true, 1, false);
+        this.approach[3].setApproachTrack(true, 2, false);
+        this.approach[4].setApproachTrack(true, 1, false);
+        this.approach[5].setApproachTrack(true, 3, false);
+        this.approach[6].setApproachTrack(true, 2, true);
+        currpos=0;
+
+        findNearestPlane();
     }
     public void setApproachTarck_Canada() //Difficulty Level: Intermediate
     {
@@ -77,7 +93,7 @@ public class Airport {
     }
 
 
-    }
+
     /*finds the next nearest collison*/
 
     public void findNearestPlane()
@@ -109,49 +125,46 @@ public class Airport {
     }
 
     public ApproachTrack[] getApproach()
-    {
-        return approach;
-    }
+{
+    return approach;
+}
 
     /*Removes Plane*/
     public void setapproach(int val){
 
-
         if(val-1<=(6-currpos)) {
             System.out.println("before removing planes"+approach[currpos+val-1].getPlanes());
-           approach[currpos+val-1].removePlane();
+            approach[currpos+val-1].removePlane();
             System.out.println("after removing planes"+approach[currpos+val-1].getPlanes());
         }
-
-
     }
 
     public int getapproachplanes(int i){
-        return approach[i].getPlanes();
-    }
+    return approach[i].getPlanes();
+}
 
 
     public void setcurrpos(int i){
-        currpos=currpos+ i;
-    }
+    currpos=currpos+ i;
+}
 
     public int getcurrpos(){
-        return currpos;
-    }
+    return currpos;
+}
 
     public ApproachTrack getcurrtrack(){
-        return approach[currpos];
-    }
+    return approach[currpos];
+}
 
     public ApproachTrack getATrack(int index)
-    {
-        return approach[index];
-    }
+{
+    return approach[index];
+}
 
     public ApproachTrack getNearestPlane()
-    {
-        return nearestPlane;
-    }
+{
+    return nearestPlane;
+}
 
 
     /*Updates Approach Track*/
@@ -167,6 +180,4 @@ public class Airport {
         }
         return true;
     }
-
-
 }
