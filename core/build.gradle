@@ -1,5 +1,20 @@
-[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+
+plugins {
+  id 'java'
+  id 'eclipse' // optional (to generate Eclipse project files)
+  id 'idea' // optional (to generate IntelliJ IDEA project files)
+}
+
+repositories {
+  mavenCentral()
+}
+
+tasks.withType(JavaCompile) {
+  options.encoding = 'UTF-8'
+}
+
 eclipse.project.name = appName + '-core'
+
 
 dependencies {
   api "com.badlogicgames.box2dlights:box2dlights:$box2dlightsVersion"
@@ -10,4 +25,16 @@ dependencies {
   if(enableGraalNative == 'true') {
     implementation "io.github.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"
   }
+  // JUnit 5 testing framework
+  testImplementation "org.junit.jupiter:junit-jupiter:5.10.0"
+  testImplementation 'org.mockito:mockito-core:5.4.0'
+
+}
+
+test {
+  useJUnitPlatform()
+  testLogging {
+    events "passed", "skipped", "failed"
+  }
+
 }
