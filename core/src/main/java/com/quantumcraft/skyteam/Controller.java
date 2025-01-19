@@ -14,6 +14,7 @@ public class Controller {
 
     private Game game;
 
+// objects for handling the whole game
 
     private GameScreen gameScreen;
 private Player player;
@@ -32,15 +33,16 @@ protected ArrayList<Integer> indices;
 
     public Controller(Game game) {
 this.game=game;
-indices= new ArrayList<>();
+indices= new ArrayList<>();  // arraylist storing the dices that need to be reroll
     }
 
-
+// getting the instance of the game
     public Game getGame() {
         System.out.println("game was called");
         return game;
     }
 
+    //
     public void setGameScreen(GameScreen gamescreen){
         this.gameScreen= gamescreen;
     }
@@ -51,15 +53,14 @@ indices= new ArrayList<>();
     }
 
 
+//setting the instances of objects similar to the instances in the GameScreen
 
     public void setPlayer(Player player) {
         this.player = player;
     }
-
     public void setPilot(Pilot pilot) {
         this.pilot = pilot;
     }
-
     public void setCopilot(Copilot copilot) {
         this.copilot = copilot;
     }
@@ -78,13 +79,17 @@ public void setBreaks(Breaks breaks){  this.breaks=breaks;}
         this.planeAngle = planeAngle;
     }
     public  void setAirport(Airport airport){this.airport=airport;}
-
     public  void setRadio(Radio radio){this.radio=radio;}
 public void setGameLogic(GameLogic gameLogic){  this.gameLogic=gameLogic;}
 
+
+
+
+    // first two functions calling the function of roll dice in pilot and copilot
+
     public void rollPilotDice() {
         if (pilot != null) {
-            pilot.makePilotValues(); // Assuming this method sets dice values
+            pilot.makePilotValues(); //  this method sets dice values
             System.out.println("Pilot rollState updated to: " + pilot.rollState);
         } else {
             System.out.println("Pilot instance is null. Cannot roll dice.");
@@ -109,7 +114,7 @@ public void setGameLogic(GameLogic gameLogic){  this.gameLogic=gameLogic;}
     }
 
 
-
+// calling orientation function
     public void pilotorientation(){
         pilot.place_orientation();
 
@@ -121,6 +126,7 @@ public void setGameLogic(GameLogic gameLogic){  this.gameLogic=gameLogic;}
     }
 
 
+    // calling engine function in pilot and copilot
     public void pilotengine(){
 
         pilot.place_engine();
@@ -133,7 +139,8 @@ public void setGameLogic(GameLogic gameLogic){  this.gameLogic=gameLogic;}
     }
 
 
-    public void pilotrocket(){
+    // calling rocket functions in pilot and copilot
+     public void pilotrocket(){
 
         pilot.place_rocket();
     }
@@ -165,6 +172,8 @@ public void setGameLogic(GameLogic gameLogic){  this.gameLogic=gameLogic;}
     }
 
 
+
+    // adding the dices that needs to be rerolled
     public void addreroll(int index){
         indices.add(index);
         System.out.println("reroll added");
@@ -195,6 +204,7 @@ public void setGameLogic(GameLogic gameLogic){  this.gameLogic=gameLogic;}
 
 
 
+//these functions are called in the respective fields like flaps , wheels, breaks
 
     public void partwheels(int field, int value, Boolean role){
 
@@ -261,6 +271,10 @@ copilot.useCoffeeFall(diceindex);
         airport.setcurrpos(i);
     }
 
+
+
+    // these function are the gamelogic function checking the conditions of winning or losing and also next round
+
 public void logicCheckRound(){
         gameLogic.checkconditionds();
 }
@@ -277,9 +291,7 @@ public void logicCheckRound(){
         gameLogic.winCheck();
     }
 
-    public void logicLastCheck(){
-        gameLogic.setLastCheck();
-    }
+
 
     public void nextRound(){
         pilot.resetAll();

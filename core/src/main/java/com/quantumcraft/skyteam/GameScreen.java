@@ -388,13 +388,6 @@ private int screenschange;
             cuppositions.add(new Vector2(1.3f,1.5f-(i*0.5f)));
         }
 
-       /* cupsprite.setPosition(1.3f,0.5f);   //cup position 2.58  0.30   ,3.28  0.30,   2.58f  0.91f
-        cupsprite.setSize(0.58f,0.42f);// starting pos 1.3f 1.5f,  1.3f 1.0f
-*/
-        /*dice1sprite.setPosition(-4.2f,5.5f);
-        dice1sprite.setSize(1.1f,1.1f);*/
-
-// camera
 
         touchPos = new Vector2();
         spriteBatch = new SpriteBatch(); // Create SpriteBatch for rendering
@@ -459,34 +452,27 @@ private int screenschange;
         cotickbutregion= new Rectangle(9.8f,3.35f,0.9f,0.9f);
 
 
-//(rerollbut,9.86f,7.44f,0.65f,0.65f);
-//(coffeebut,14.9f,7.5f,0.55f,0.55f);
-//icerollbut,12f,3.35f,1f,1f);
-//aw(plusbut,9.86f,4.05f,0.58f,0.58f);
-//w(minusbut,9.86f,2.9f,0.58f,0.58f);
-//aw(tickbut,9.8f,3.35f,0.9f,0.9f);
-
-        turn = true;
-        //initial pilot dice positions
-        replace = false;
-        incordec=true;
-        gameOver=false;
+        turn = true; // handling the turn in ui
+        replace = false; // checking the condition if REROLL is active
+        incordec=true;  // dice value increse or decrease
+        gameOver=false;   // checking game over condition , will be set in the game logic class
         gameWon=false;
-screenschange=0;
-
-        cupstate= new boolean[]{false,false,false};
+          screenschange=0; // handles thetransition of playes after placing dice and to prevent it during round change
+        cupstate= new boolean[]{false,false,false};// handling the position of coffee to check if empty or not
 
         pilotDicePositions = new ArrayList<>(4);
 
 
+        // initial positions of the components
+
         for (int i = 0; i < 4; i++) {
-            pilotDicePositions.add(new Vector2(-2.0f, 5.5f - (i * 1.4f))); // Example default positions
+            pilotDicePositions.add(new Vector2(-2.0f, 5.5f - (i * 1.4f))); //  default positions
         }
 
         //initial copilot dice positions
         copilotDicePositions = new ArrayList<>(4);
         for (int i = 0; i < 4; i++) {
-            copilotDicePositions.add(new Vector2(12.3f, 5.5f - (i * 1.4f))); // Example default positions
+            copilotDicePositions.add(new Vector2(12.3f, 5.5f - (i * 1.4f))); // default positions
         }
 
         wheelswitchposition = new ArrayList<>(3);
@@ -559,7 +545,7 @@ screenschange=0;
 
 
         if(gameLogic.gameOver && !gameOver){
-            System.out.println("Game is over my friend !!!!  Try Again");
+            System.out.println("Game is over !!!!  Try Again");
             gameOver=true;
             controller.getGame().setScreen(new GameOverScreen(controller.getGame()));
         }
@@ -570,16 +556,17 @@ screenschange=0;
             controller.getGame().setScreen(new GameWonScreen(controller.getGame()));
         }
 
-        // Check condition
+        // Check condition after all the dices are places
         if (allElementsAreNull(pilotDiceRegions) && allElementsAreNull(copilotDiceRegions) && pilotDiceRegions.size()!=0 && pilot.rollState) {
             System.out.println("All elements are null. Proceeding to next round.");
-            if(gameLogic.roundNumber==6){
-                controller.logicLastCheck();
+            if(gameLogic.roundNumber<6){
+                nextRound();
+            }else{
+                gameLogic.gameOver=true;
             }
-            nextRound();
         }
 
-
+// reroll token available or not
         if(gameLogic.reroll>0){
             rerolltokensprite.setPosition(2.34f,8.06f);
             rerolltokensprite.setSize(0.6f,0.6f);
@@ -587,6 +574,8 @@ screenschange=0;
             rerolltokensprite= new Sprite(rerolltoken);
         }
 
+
+        //pilot specic/relevant code
 
         if(turn==true) {
             if (Gdx.input.justTouched() && !pilot.rollState) {
@@ -692,7 +681,6 @@ if(dicerollbutregion.contains(touchPos.x, touchPos.y)){
                     System.out.println("Selected dice: " + pilot.diceValues.get(i));
                     System.out.println("selcted_pilotdice_index " + pilot.getSelectedDice());
 
-                    // Set flag to prevent further touch handling
                 }
 
 
@@ -742,6 +730,10 @@ if(dicerollbutregion.contains(touchPos.x, touchPos.y)){
             pilotDicePositions.get(selected).set(4.13f, 3.79f);
             controller.partengine(0,pilot.diceValues.get(selected),turn);
            if(engine.getWin()) {
+               if(gameLogic.roundNumber==6){
+                   controller.logicCheckWin();
+               }
+
                if (engine.getSpeed() == 1) {
 
                    strip1sprite.setPosition(3.3f, strip1sprite.getY() - 0.94f);
@@ -981,6 +973,7 @@ if(dicerollbutregion.contains(touchPos.x, touchPos.y)){
 
 
 
+        // copilot specific same functions as pilot  , code got repeated  ( had idea to better understand but redundancy is problem)
 
         if(turn==false) {
 
@@ -1144,6 +1137,10 @@ if(dicerollbutregion.contains(touchPos.x, touchPos.y)){
                     controller.partengine(1,copilot.diceValues.get(selected),turn);
 
                     if(engine.getWin()) {
+                        if(gameLogic.roundNumber==6){
+                            controller.logicCheckWin();
+                        }
+
                             if (engine.getSpeed() == 1) {
                                 strip1sprite.setPosition(3.3f, strip1sprite.getY() - 0.94f);
                                 for (int i = 0; i < planepositions.size(); i++) {

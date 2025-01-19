@@ -21,11 +21,9 @@ public class GameLogic {
     protected Round currentRound;
     protected ApproachTrack currentTrack;
     protected boolean gameWon;
-    protected boolean wincheckatend;
 
     GameLogic(Airport airport, PlaneAngle angle, Engine engine, Breaks breaks,
               Wheels wheels, Flaps flaps, Radio radio, Coffee coffee, Pilot pilot, Copilot copilot) {
-        wincheckatend = false;
         this.gameOver = false;
         this.gameWon = false;
         this.airport = airport;
@@ -96,9 +94,6 @@ public class GameLogic {
 
         if (roundNumber == 6) {
             checkLastRoundStart();
-            if(engine.fieldsFilled()){
-            winCheck();
-            }
         }
 
     }
@@ -157,6 +152,7 @@ public class GameLogic {
     /*Checks if it is last round*/
     public void checkLastRoundStart() {
         if (airport.getcurrpos() != 6) {
+            System.out.println("last round start check");
             gameOver = true;
         }
 
@@ -165,6 +161,8 @@ public class GameLogic {
     /*Checks win condition*/
 
     public void winCheck() {
+
+        System.out.println("win check executed");
         currentTrack = airport.getcurrtrack();
         boolean flapsmarker = true;
         boolean breaksmarker = true;
@@ -198,17 +196,14 @@ public class GameLogic {
             System.out.println("you won the game");
             gameWon = true;
         } else {
-            if (wincheckatend) {
                 gameOver = true;
-            }
         }
 
 
     }
 
-    public void setLastCheck(){
-        wincheckatend=true;
-    }
+
+
 
 }
 
