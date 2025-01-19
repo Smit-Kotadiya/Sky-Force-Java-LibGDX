@@ -18,6 +18,7 @@ private Airport airport;
 
     }
 
+    /*Checks if the diceValue is suitable for the field*/
     public boolean placeDice(int fieldIndex, int diceValue, boolean playerRole/*, ApproachTrack nearestPlane*/)
     {
         if(fieldIndex < 0 || fieldIndex > fields.length){ return false; }
@@ -42,11 +43,13 @@ private Airport airport;
 
     public Field[] getFields() { return fields; }
 
+    /*Checks if there is another dices*/
     public boolean isOccupied(int i)
     {
         return fields[i].isOccupied();
     }
 
+    /*
     public void unsetRadio()
     {
         for(int i=0; i<3; i++)
@@ -54,13 +57,15 @@ private Airport airport;
             fields[i].unsetFieldDiceValue();
         }
     }
+     */
 
-
-public void resetRound(){
-    fields[0] = new Field(1 , 6 , null, true);
-    fields[1] = new Field(1 , 6 , null, false);
-    fields[2] = new Field(1 , 6 , null, false);
-}
+    /*Removes the dice after each round*/
+    public void resetRound()
+    {
+        fields[0] = new Field(1 , 6 , null, true);
+        fields[1] = new Field(1 , 6 , null, false);
+        fields[2] = new Field(1 , 6 , null, false);
+    }
 
 
 }

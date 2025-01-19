@@ -2,9 +2,9 @@ package com.quantumcraft.skyteam;
 
 public class Wheels {
 
-    private int currentPosition;
+    private int currentPosition; // postion of the wheels-piece
     private Field[] fields;
-    private Flaps flaps;
+    private Flaps flaps;    //needed flap-piece position for colition-testing
 
     public Wheels(){
         this.currentPosition = 5;
@@ -19,7 +19,7 @@ public class Wheels {
         fields[2] = new Field(5, 6, new Switch(), true);
     }
 
-    public boolean placeDice(int fieldIndex, int diceValue, Boolean playerRole){
+    public boolean placeDice(int fieldIndex, int diceValue, Boolean playerRole){  // checks if dice is allowed to be placed
         if (fieldIndex < 0 || fieldIndex >= fields.length) return false;
         System.out.println("succesfullyrun wheels");
         System.out.println(fieldIndex);
@@ -39,7 +39,7 @@ public class Wheels {
         return false;
     }
 
-    private void movePart(){ if(currentPosition < 9 /*&& currentPosition+1 < flaps.getCurrentPosition()*/){
+    private void movePart(){ if(currentPosition < 9 /*&& currentPosition+1 < flaps.getCurrentPosition()*/){ // increases current position of the wheel-piece
         System.out.println("movepart");
         currentPosition++;}
     }

@@ -1,7 +1,7 @@
 package com.quantumcraft.skyteam;
 
 public class Flaps {
-    private int currentPosition;
+    private int currentPosition; // postion of flaps-piece
     private Field[] fields;
 
     public Flaps() {
@@ -17,7 +17,7 @@ public class Flaps {
         fields[3] = new Field(5, 6, new Switch(), false);
     }
 
-    public boolean placeDice(int fieldIndex, int diceValue, Boolean playerRole) {
+    public boolean placeDice(int fieldIndex, int diceValue, Boolean playerRole) { //checks if dice is allowed to be placed
         if (fieldIndex < 0 || fieldIndex >= fields.length) return false;
         System.out.println("in flaps called");
         Field field = fields[fieldIndex];
@@ -33,7 +33,7 @@ public class Flaps {
         return false;
     }
 
-    private void movePart(){ if (currentPosition < 14) currentPosition++; }
+    private void movePart(){ if (currentPosition < 14) currentPosition++; } //increases value of current postion
 
     public int getCurrentPosition(){ return currentPosition; }
 

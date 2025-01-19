@@ -5,6 +5,7 @@ public class ApproachTrack {
         private int planes;
         private boolean isPlane , atAirport;
 
+        /*ApproachTrack takes three parameters: are there planes on the track, how many of them and are we on the last track*/
         public void setApproachTrack(boolean isPlane, int planes, boolean atAirport)
         {
             this.isPlane = isPlane;
@@ -13,6 +14,7 @@ public class ApproachTrack {
         }
 
 
+        /*Remove the plane from the track*/
         public void removePlane()
         {
             if(planes>0){
