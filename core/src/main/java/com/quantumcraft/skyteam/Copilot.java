@@ -24,6 +24,7 @@ public class Copilot extends Player {
         this.rollState = false;
     }
 
+// the functions specific to the copilot fields
 
     public void makeCoPilotValues() {
         if (this.rollState == false) {

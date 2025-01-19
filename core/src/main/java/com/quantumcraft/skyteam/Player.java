@@ -18,10 +18,10 @@ public class Player{
 
     protected Dice dice;
 
-    protected static boolean[] coffee = new boolean[]{false,false,false};
-    protected static boolean coffeestate= false;
+    protected static boolean[] coffee = new boolean[]{false,false,false}; // variable for coffee fields
+    protected static boolean coffeestate= false;   //coffee active or not
     protected boolean[] radio;
-protected boolean rollState;
+protected boolean rollState;  //dice rolled or not
 
 
 
@@ -57,7 +57,7 @@ protected boolean rollState;
 
 
 
-     //place teh dice on the engines
+     //place the dice on the engines
         public void place_engine () {
             if (placedDice.get(DiceSelected_index) == false && DiceSelected_index != -1  && engineState==0) {
              engineState=1;
@@ -78,7 +78,7 @@ protected boolean rollState;
             }
             }
 
-
+// to increase the value of the dice
             public void useCoffeeRise(int index) {
               if (coffeestate && diceValues.get(index)<6) {
                   diceValues.set(index,(diceValues.get(index)+1)); // Reroll the die
@@ -86,6 +86,8 @@ protected boolean rollState;
               }
             }
 
+
+            // to decrease the value of the dice
     public void useCoffeeFall(int index) {
         if (coffeestate && diceValues.get(index)>1) {
             diceValues.set(index,(diceValues.get(index)-1)); // Reroll the die
@@ -96,7 +98,7 @@ protected boolean rollState;
 
 
 
-
+//arraylist rolling the selected dice by calling the other function
     public void RerollState(ArrayList<Integer> indices) {
         for (int index : indices) {
             if (index >= 0 && index < RerollState.size()) {
@@ -137,7 +139,7 @@ protected boolean rollState;
         return this.DiceSelected_index;
     }
 
-    public void resetAll(){    //after every round
+    public void resetAll(){    //after every round reset the values
         // Reset players states
         diceValues.clear(); // Clear dice values
         rollState=false;

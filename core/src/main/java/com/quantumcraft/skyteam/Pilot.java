@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Pilot extends Player {
+    // pilot specific places
     protected boolean[] wheelsState;
     protected boolean[] brakesState;
 
@@ -29,7 +30,7 @@ public class Pilot extends Player {
         //this.brakes_seq = new ArrayList<>(Arrays.asList(false,false,false));
     }
 
-
+// getting values of the pilot dices
     public void makePilotValues() {
        if(this.rollState==false){
            this.diceValues.clear();
@@ -48,7 +49,9 @@ public class Pilot extends Player {
         System.out.println("Pilot selected dice index: " + this.DiceSelected_index);
     }
 
-    //place the dice on the wheels
+
+
+    //place the dice on the wheels (conditions)
 
     public void place_wheels(int field) {
         if (this.placedDice.get(this.DiceSelected_index) == false && this.DiceSelected_index != -1 && wheelsState[field] == false) {
@@ -77,7 +80,7 @@ public class Pilot extends Player {
     }
 
 
-
+// breaks conditions
     public void place_brakes(int field) {
         if (this.placedDice.get(this.DiceSelected_index) == false && this.DiceSelected_index != -1  && brakesState[field] == false) {
 
@@ -137,7 +140,7 @@ public class Pilot extends Player {
     public void resetAll() {
         super.resetAll(); // Call the Player's reset logic
 
-        rocketState = 0;
+        rocketState = 0; // resetting the pilot specific variable
     }
 
 
