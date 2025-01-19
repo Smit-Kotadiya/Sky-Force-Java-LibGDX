@@ -2,8 +2,8 @@ package com.quantumcraft.skyteam;
 
 public class Breaks {
 
-    private int currentPosition = 0;
-    private Field[] fields;
+    private int currentPosition = 0; // current position of break-piece
+    private Field[] fields; // dice-fields for break
 
     public Breaks(){
         this.currentPosition = 0;
@@ -31,12 +31,10 @@ public class Breaks {
         return false;
     }
 
-    private void movePart(){ if(currentPosition < 3) currentPosition++; }
+    private void movePart(){ if(currentPosition < 3) currentPosition++; } // increases value of current position
 
     public int getCurrentPosition(){ return currentPosition; }
 
     public Field[] getFields(){ return fields; }
     public Field getAField(int index){ return fields[index]; }
-
-
 }

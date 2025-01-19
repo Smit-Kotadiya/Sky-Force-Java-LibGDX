@@ -1,6 +1,6 @@
 package com.quantumcraft.skyteam;
 
-public class Switch {
+public class Switch {       //simple switch statment (on/off <-> true/false) for the Field-Switches on the board
     private boolean active;
 
     public Switch() {

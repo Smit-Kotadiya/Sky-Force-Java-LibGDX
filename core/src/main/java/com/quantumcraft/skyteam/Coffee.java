@@ -2,8 +2,8 @@ package com.quantumcraft.skyteam;
 import java.util.Arrays;
 
 public class Coffee {
-    private boolean[] coffeeSlots;
-    private Field[] fields;
+    private boolean[] coffeeSlots; // coffee-slot enabled/disabled
+    private Field[] fields; // dice-fields for coffee
 
     public Coffee(){
         this.coffeeSlots = new boolean[3];
@@ -24,7 +24,7 @@ public class Coffee {
         fields[2] = new Field(1, 6, null, null);
     }
 
-    public boolean placeDiceOnField(int fieldIndex, int diceValue) {
+    public boolean placeDiceOnField(int fieldIndex, int diceValue) { // checks if dice is allowed to be placed
         if (fieldIndex < 0 || fieldIndex >= fields.length) return false;
         System.out.println("place dice in coffee");
         Field field = fields[fieldIndex];
@@ -38,7 +38,7 @@ public class Coffee {
         //return false;
     }
 
-    public boolean activateCoffee(){
+    public boolean activateCoffee(){    // enables one more coffes-slot
         for(int i = 0; i < coffeeSlots.length; i++){
             if(!coffeeSlots[i]){
                 coffeeSlots[i] = true;
@@ -49,24 +49,24 @@ public class Coffee {
         return false;
     }
 
-    public void useCoffee(int diceValue, boolean increase){
-        if(!(diceValue == 1 && !increase || diceValue == 6 && increase)) {
-            System.out.println("usecoffee in coffee");
-            System.out.println("dice value in coffee" + diceValue);
-            System.out.println(increase);
-            if (coffeeSlots[0] || coffeeSlots[1] || coffeeSlots[2]) {
-                for (int i = 2; i >= 0; i--) {
-                    if (coffeeSlots[i]) {
-                        coffeeSlots[i] = false;
-                        break;
-                    }
+    public void useCoffee(int diceValue, boolean increase){ //enabled coffee-slot is use and diabled afterwarts
+        if((diceValue == 1 && !increase) || (diceValue == 6 && increase)) {
+            return;
+        }
+        System.out.println("usecoffee in coffee");
+        System.out.println("dice value in coffee" + diceValue);
+        System.out.println(increase);
+        if (coffeeSlots[0] || coffeeSlots[1] || coffeeSlots[2]) {
+            for (int i = 2; i >= 0; i--) {
+                if (coffeeSlots[i]) {
+                    coffeeSlots[i] = false;
+                    break;
                 }
             }
         }
-
     }
 
-    public boolean hasActiveCoffeeSlot() {
+    public boolean hasActiveCoffeeSlot() { //checks of coffee is available
         for (boolean slot : coffeeSlots) {
             if (slot) {
                 return true;
@@ -77,7 +77,7 @@ public class Coffee {
 
     public boolean[] getCoffeeSlotsStatus(){
         return Arrays.copyOf(coffeeSlots, coffeeSlots.length);
-    }
+    } // returns status of all coffee-slots
 
     public Field[] getFields(){ return fields; }
 }
