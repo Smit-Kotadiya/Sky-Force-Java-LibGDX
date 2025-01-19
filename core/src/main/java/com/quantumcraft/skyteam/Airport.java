@@ -29,68 +29,7 @@ public class Airport {
 
         findNearestPlane();
     }
-    public void setApproachTarck_Canada() //Difficulty Level: Intermediate
-    {
-        this.name = "YUL - Montreal-Tredeau";
-        this.approach = new ApproachTrack[7];
 
-        for(int i=0; i<7; i++)
-        {
-            approach[i] = new ApproachTrack();
-        }
-        this.approach[0].setApproachTrack(false,0, false);
-        this.approach[1].setApproachTrack(false,0, false);
-        this.approach[2].setApproachTrack(true, 1, false);
-        this.approach[3].setApproachTrack(true, 2, false);
-        this.approach[4].setApproachTrack(true, 1, false);
-        this.approach[5].setApproachTrack(true, 3, false);
-        this.approach[6].setApproachTrack(true, 2, true);
-        currpos=0;
-
-        findNearestPlane();
-    }
-
-    public void setApproachTrack_Auckland()  //Difficulty Level: Easy
-    {
-        this.name = "ACK - Auckland";
-        this.approach = new ApproachTrack[7];
-
-        for(int i=0; i<7; i++)
-        {
-            approach[i] = new ApproachTrack();
-        }
-        this.approach[0].setApproachTrack(false,0, false);
-        this.approach[1].setApproachTrack(false, 0, false);
-        this.approach[2].setApproachTrack(true, 1, false);
-        this.approach[3].setApproachTrack(true, 2, false);
-        this.approach[4].setApproachTrack(true, 1, false);
-        this.approach[5].setApproachTrack(false, 0, false);
-        this.approach[6].setApproachTrack(true, 1, true);
-        currpos=0;
-
-        findNearestPlane();
-    }
-
-    public void setApproachTrack_New_Delhi() //Difficulty Level: Hard
-    {
-        this.name = "DEL - New Delhi";
-        this.approach = new ApproachTrack[7];
-
-        for(int i=0; i<7; i++)
-        {
-            approach[i] = new ApproachTrack();
-        }
-        this.approach[0].setApproachTrack(false,0, false);
-        this.approach[1].setApproachTrack(true, 2, false);
-        this.approach[2].setApproachTrack(false, 0, false);
-        this.approach[3].setApproachTrack(true, 2, false);
-        this.approach[4].setApproachTrack(true, 4, false);
-        this.approach[5].setApproachTrack(true, 2, false);
-        this.approach[6].setApproachTrack(true, 2, true);
-        currpos=0;
-
-        findNearestPlane();
-    }
 
 
 
